@@ -341,21 +341,27 @@ fn seasons_open_a_month_before_and_hide_their_accessories() {
     for s in acc::Slot::ALL { assert!(!acc::ids_of(s).contains(&hat), "seasonal things are only in the special page"); }
     // Every season has things to wear, and a wrap for its presents.
     for s in acc::seasons() { assert!(!acc::ids_of_season(&s.name).is_empty(), "{} has accessories", s.name); }
-    assert_eq!(almighty24::ui::art::ALL_WRAPS, almighty24::ui::art::GIFT_WRAPS + acc::seasons().len());
     // Presents: outside a season they are plain; inside, half come from the season and are wrapped for it.
     let mut rng = almighty24::engine::rng::Rng::new(7);
     for _ in 0..200 { let id = acc::pick_gift(|_| false, &mut rng, d(2026, 11, 20)).unwrap(); assert!(acc::season_of(id).is_none()); }
     let seasonal = (0..400).filter(|_| acc::season_of(acc::pick_gift(|_| false, &mut rng, d(2026, 12, 10)).unwrap()).is_some()).count();
     assert!(seasonal > 100, "a good share of the presents are seasonal, got {seasonal}");
     assert!(acc::pick_gift(|_| true, &mut rng, d(2026, 12, 10)).is_none(), "nothing left to give");
-    assert_eq!(acc::wrap_for(hat, &mut rng), almighty24::ui::art::GIFT_WRAPS + acc::season_index("natal").unwrap());
-    assert!(acc::wrap_for(plain, &mut rng) < almighty24::ui::art::GIFT_WRAPS);
+    use almighty24::ui::art::{wrap_code, wrap_season, wrap_style};
+    assert_eq!(wrap_season(acc::wrap_for(hat, &mut rng)), acc::season_index("natal"));
+    assert_eq!(wrap_season(acc::wrap_for(plain, &mut rng)), None);
+    // Wraps are made on the spot: many different looks, every pattern shows up, seasonal ones keep their picture.
+    let looks: Vec<_> = (0..300).map(|_| wrap_style(wrap_code(rng.below(1 << 22) as usize, None))).collect();
+    assert!(looks.iter().map(|l| l.paper).collect::<std::collections::HashSet<_>>().len() > 200);
+    assert_eq!((0..6u8).filter(|p| looks.iter().any(|l| l.pattern == *p)).count(), 6);
+    assert!(looks.iter().all(|l| l.emblem < 0));
+    assert!(wrap_style(wrap_code(5, Some(0))).emblem >= 0);
 }
 
 #[test]
 fn the_accessory_catalogue_is_complete() {
     use almighty24::ui::acc::{self, Slot};
-    assert!(acc::count() >= 125, "many accessories to win");
+    assert!(acc::count() >= 162, "many accessories to win");
     let ids = acc::ids();
     let mut sorted = ids.clone(); sorted.sort(); sorted.dedup();
     assert_eq!(sorted.len(), ids.len(), "ids are unique");
@@ -400,4 +406,55 @@ fn both_languages_have_the_same_text_keys() {
     assert!(missing_en.is_empty(), "missing in English: {missing_en:?}");
     assert!(missing_pt.is_empty(), "missing in Portuguese: {missing_pt:?}");
     for (k, v) in pt.iter().chain(en.iter()) { assert!(v.as_str().map_or(false, |s| !s.trim().is_empty()), "empty text {k}"); }
+}
+
+#[test]
+fn accessory_lines_are_many_and_complete() {
+    use almighty24::ui::{acc, acc_say};
+    let c = almighty24::content::Content::base();
+    let mut rng = almighty24::engine::rng::Rng::new(3);
+    for lang in ["pt", "en"] {
+        let text = |k: &str| c.text(lang, k, &[]);
+        for a in acc::all() {
+            let wear = acc_say::wear_keys(a.id);
+            assert!(wear.len() >= 49, "accessory {} has {} wear lines", a.id, wear.len());
+            assert!(acc_say::off_keys(a.id).len() >= 36);
+            for k in wear.iter().chain(acc_say::off_keys(a.id).iter()) {
+                let raw = text(k);
+                assert_ne!(raw, *k, "missing text {k} in {lang}");
+                let line = acc_say::fill(&text, lang, &raw, a.id);
+                assert!(!line.contains('{') && !line.is_empty(), "{lang} {k}: {line}");
+            }
+            assert!(["m", "f", "mp", "fp"].contains(&text(&format!("acc_g_{}", a.id)).as_str()));
+        }
+        for k in acc_say::off_all_keys() { assert_ne!(text(&k), k, "missing {k}"); }
+        // Lines change from one tap to the next.
+        let seen: std::collections::HashSet<String> = (0..12).map(|_| acc_say::wear(&text, lang, 15, false, &mut rng)).collect();
+        assert!(seen.len() >= 10, "varied lines, got {}", seen.len());
+    }
+    // The right little word: o, a, os, as.
+    let t = |k: &str| c.text("pt", k, &[]);
+    assert_eq!(acc_say::fill(&t, "pt", "Com {o}!", 15), "Com o gorro de Natal!");
+    assert_eq!(acc_say::fill(&t, "pt", "{O} ao pescoço", 30), "A gravata ao pescoço");
+    assert_eq!(acc_say::fill(&t, "pt", "Reparaste {no} que trago?", 4), "Reparaste nos óculos que trago?");
+    assert_eq!(acc_say::fill(&t, "pt", "{do}", 17), "das orelhas de coelho");
+    let e = |k: &str| c.text("en", k, &[]);
+    assert_eq!(acc_say::fill(&e, "en", "{O} on!", 15), "The Santa hat on!");
+}
+
+#[test]
+fn unlock_all_gives_everything_and_reset_undoes_it() {
+    use almighty24::ui::acc::{self, days_from_civil as d};
+    use almighty24::content::Content;
+    let c = Content::base();
+    let mut p = almighty24::progress::Progress::open_mem(None, &c);
+    let skins: Vec<String> = c.skins.iter().map(|s| s.id.clone()).collect();
+    p.unlock_all(&skins);
+    assert_eq!(p.acc_count(), acc::count() as usize);
+    assert!(skins.iter().all(|s| p.owns(s)));
+    // Every season is open, even on a day with none.
+    assert_eq!(acc::visible_ids(d(2026, 11, 20)).len(), acc::count() as usize);
+    p.reset();
+    assert_eq!(p.acc_count(), 0);
+    assert!(acc::visible_ids(d(2026, 11, 20)).len() < acc::count() as usize);
 }

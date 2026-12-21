@@ -1,5 +1,6 @@
 //! The whole game on one canvas: screens, taps, animation. Same screens and rules as the Android app.
 use super::acc::{self, Slot};
+use super::acc_say;
 use super::art::{self, Act, Icon, Mood, Pose, BLUE, GREEN, ORANGE, RED};
 use super::gfx::{color, Align, Fonts, Gfx, Rgb};
 use crate::chirps::Kind;
@@ -66,7 +67,7 @@ pub enum Screen { Home, Worlds, Egg(i64, usize), Play { tier: i64, level: usize,
 #[derive(Clone)]
 enum Do {
     Go(Screen), Back, Card(usize), Op(usize), Undo, Restart, Help, Solution, CloseDialog, Noop, Answer(usize), AskAgain, Theme(u8), Lang(u8), Gender(bool), WearAcc(u8), LockedAcc, PutOn(u8), TapEgg, TapGift, WardSkin(i32), WardSlot(usize), WardSpecial, Strip,
-    Solutions(bool), StartTier(i64), ResetAsk, ResetDo, Gate(i64), Pick(String), Next, Practice, TabPick(usize), PlayNow, FreePlay, ChooseMascot,
+    Solutions(bool), StartTier(i64), ResetAsk, ResetDo, UnlockAsk, UnlockDo, Gate(i64), Pick(String), Next, Practice, TabPick(usize), PlayNow, FreePlay, ChooseMascot,
     Check, Install, AutoUpdate(bool), Open(String), ToggleMute, PetTap, PetHold,
 }
 
@@ -84,7 +85,7 @@ pub enum Title { None, Drag, Min, Max, Close }
 struct Hit { x: f32, y: f32, w: f32, h: f32, act: Do, long: Option<Do> }
 
 /// The box shown over a screen, if any.
-enum Dialog { None, Gift { id: u8, wrap: usize, taps: u32, need: u32, tap_at: f32, open_at: f32 }, Tabuada { tab: Tabuada, q: Question, result: Option<bool>, practice: bool }, Solution(String), Reset }
+enum Dialog { None, Unlock, Gift { id: u8, wrap: usize, taps: u32, need: u32, tap_at: f32, open_at: f32 }, Tabuada { tab: Tabuada, q: Question, result: Option<bool>, practice: bool }, Solution(String), Reset }
 
 /// The random small acts of one mascot (smile, hop, sing...) and the timing between them.
 struct Anim { act: Act, start: f32, hold: f32, next: f32, hop0: f32, tilt: f32, last: f32, mood: Mood, voice: Option<Act> }
@@ -558,7 +559,11 @@ impl App {
                 let slot = acc::slot_of(id).map_or(0, |s| s.index());
                 let on = self.progress.outfit(&skin)[slot] == id;
                 let now = self.now;
-                self.ward.text = if on { self.tr(&format!("acc_say_{id}")) } else { self.tr("ward_off") };
+                let (lang, male) = (self.lang(), self.progress.male);
+                let (c, lg) = (&self.content, lang.clone());
+                let text = |k: &str| c.text(&lg, k, &[]);
+                let line = if on { acc_say::wear(&text, &lang, id, male, &mut self.rng) } else { acc_say::off(&text, &lang, id, male, &mut self.rng) };
+                self.ward.text = line;
                 self.ward.text_at = now;
                 let acts = if on { [Act::Twirl, Act::Giggle, Act::Hop, Act::Wink, Act::Hearts, Act::Stars, Act::Bounce] } else { [Act::Nod, Act::Smile, Act::Wink, Act::Crest, Act::Smile, Act::Nod, Act::Smile] };
                 let a = self.pick(&acts);
@@ -581,7 +586,7 @@ impl App {
                     let now = self.now; self.ward.anim.cue(Act::Hop, now, &mut self.rng); self.v_tap();
                 }
             }
-            Do::Strip => { let skin = self.ward.skin.clone(); self.progress.strip(&skin); let now = self.now; self.ward.text = self.tr("ward_off"); self.ward.text_at = now; self.ward.anim.cue(Act::Shake, now, &mut self.rng); self.sound(Kind::Rustle); }
+            Do::Strip => { let skin = self.ward.skin.clone(); self.progress.strip(&skin); let now = self.now; let (lang, male) = (self.lang(), self.progress.male); let (c, lg) = (&self.content, lang.clone()); let text = |k: &str| c.text(&lg, k, &[]); self.ward.text = acc_say::off_all(&text, &lang, male, &mut self.rng); self.ward.text_at = now; self.ward.anim.cue(Act::Shake, now, &mut self.rng); self.sound(Kind::Rustle); }
             Do::TapGift => {
                 let now = self.now;
                 let mut opened = None;
@@ -608,7 +613,10 @@ impl App {
                 let skin = self.progress.selected_skin.clone();
                 self.progress.put_on(&skin, id);
                 self.dialog = Dialog::None;
-                let text = self.tr(&format!("acc_say_{id}"));
+                let (lang, male) = (self.lang(), self.progress.male);
+                let (c, lg) = (&self.content, lang.clone());
+                let tr = |k: &str| c.text(&lg, k, &[]);
+                let text = acc_say::wear(&tr, &lang, id, male, &mut self.rng);
                 let now = self.now;
                 if let Some(t) = &mut self.tabuada { t.text = text; t.text_at = now; }
                 self.tab_cue(&[Act::Twirl, Act::Giggle, Act::Hearts, Act::Bounce]);
@@ -617,6 +625,8 @@ impl App {
             Do::Solutions(on) => self.progress.set_show_solutions(on),
             Do::StartTier(t) => { let m = self.tiers(); self.progress.set_start_tier(t, m); }
             Do::ResetAsk => self.dialog = Dialog::Reset,
+            Do::UnlockAsk => self.dialog = Dialog::Unlock,
+            Do::UnlockDo => { let ids: Vec<String> = self.content.skins.iter().map(|k| k.id.clone()).collect(); self.progress.unlock_all(&ids); self.dialog = Dialog::None; self.go(Screen::Home); }
             Do::ResetDo => { self.progress.reset(); self.dialog = Dialog::None; self.go(Screen::Home); }
             Do::Gate(v) => { if v == self.parents.a * self.parents.b { self.parents.open = true; } else { self.go(Screen::Home); } }
             Do::Pick(id) => {

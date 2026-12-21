@@ -90,7 +90,7 @@ fun WardrobeScreen(p: Progress, onBack: () -> Unit) {
                 Box(Modifier.fillMaxWidth().height(70.dp), contentAlignment = Alignment.CenterStart) { Pop(shown) { Bubble(text) } }
                 Box(
                     Modifier.clip(RoundedCornerShape(12.dp)).background(C.card).border(1.dp, C.border, RoundedCornerShape(12.dp))
-                        .clickable { p.strip(skinId); rev++; say(T.get("ward_off")); cue = Cue(Act.Shake); Sounds.rustle() }
+                        .clickable { p.strip(skinId); rev++; say(AccSay.offAll(T, p.male)); cue = Cue(Act.Shake); Sounds.rustle() }
                         .semantics { contentDescription = T.get("ward_strip") }.padding(horizontal = 10.dp, vertical = 7.dp),
                 ) { Label(tr("ward_strip"), 12, FontWeight.SemiBold) }
             }
@@ -141,7 +141,7 @@ fun WardrobeScreen(p: Progress, onBack: () -> Unit) {
                                     if (own) {
                                         p.wear(skinId, id); rev++
                                         val on = p.outfit(skinId)[place.ordinal] == id
-                                        say(T.get(if (on) "acc_say_$id" else "ward_off"))
+                                        say(if (on) AccSay.wear(T, id, p.male) else AccSay.off(T, id, p.male))
                                         cue = Cue((if (on) listOf(Act.Twirl, Act.Giggle, Act.Hop, Act.Wink, Act.Hearts, Act.Stars, Act.Bounce) else listOf(Act.Nod, Act.Smile, Act.Wink, Act.Crest)).random())
                                         Sounds.rustle()
                                     } else { say(T.get("acc_locked")); Sounds.rustle() }

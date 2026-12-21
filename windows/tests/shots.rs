@@ -9,7 +9,7 @@ fn app(name: &str) -> App {
     almighty24::ui::acc::set_today(Some(plain_day()));
     let dir = std::env::temp_dir().join(format!("a24-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
-    App::new(&dir, false, "pt", "1.0.3").expect("fonts")
+    App::new(&dir, false, "pt", "1.0.4").expect("fonts")
 }
 
 fn shot(app: &mut App, name: &str, t: f32) {
@@ -33,6 +33,7 @@ fn every_screen_renders() {
     a.show(Screen::Collection); shot(&mut a, "collection", 1.0);
     a.show(Screen::Settings); shot(&mut a, "settings", 1.0);
     a.show(Screen::Parents); shot(&mut a, "parents-gate", 1.0);
+    a.force_parents_open(); shot(&mut a, "parents-open", 1.1);
     a.show(Screen::Tabuada);
     shot(&mut a, "tabuada", 1.0);
     shot(&mut a, "tabuada-later", 1.2);

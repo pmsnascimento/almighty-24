@@ -26,6 +26,8 @@ pub struct Progress {
     pub muted: bool,
     /// A boy cockatiel instead of a girl: other words in the texts and a lower voice.
     pub male: bool,
+    /// True after "unlock all" in the parents menu: everything is owned and every season is open.
+    pub unlocked: bool,
     /// The accessories she owns (ids from 1) and the one she wears (0 is none).
     acc_owned: BTreeSet<u8>,
     /// What each cockatiel wears: head, face, neck, wing (0 is nothing), by skin id.
@@ -58,7 +60,7 @@ impl Progress {
     fn blank(dir: &Path, content: &Content) -> Progress {
         let mut p = Progress {
             file: dir.join("progress.json"), bak: dir.join("progress.json.bak"), seeds: HashMap::new(), theme: 0, show_solutions: false, language: 0,
-            start_tier: 1, auto_update: true, muted: false, male: false, acc_owned: BTreeSet::new(), outfits: Default::default(), last_check: 0, owned: BTreeSet::new(), hatched: BTreeSet::new(), selected_skin: content.default_skin.clone(), answered: 0, correct: 0, default_skin: content.default_skin.clone(), seeds_cap: content.seeds_per_game as i64, mem: false, dirty: std::cell::RefCell::new(None),
+            start_tier: 1, auto_update: true, muted: false, male: false, unlocked: false, acc_owned: BTreeSet::new(), outfits: Default::default(), last_check: 0, owned: BTreeSet::new(), hatched: BTreeSet::new(), selected_skin: content.default_skin.clone(), answered: 0, correct: 0, default_skin: content.default_skin.clone(), seeds_cap: content.seeds_per_game as i64, mem: false, dirty: std::cell::RefCell::new(None),
         };
         p.owned.insert(p.default_skin.clone());
         p
@@ -168,6 +170,12 @@ impl Progress {
     /// For the picture tests only: owns a cockatiel without hatching it.
     #[doc(hidden)]
     pub fn give_skin(&mut self, id: &str) { self.owned.insert(id.into()); self.save(); }
+    /// For looking at everything: gives every accessory and the given cockatiels, and opens every season. Reset undoes it.
+    pub fn unlock_all(&mut self, skins: &[String]) {
+        for a in crate::ui::acc::all() { self.acc_owned.insert(a.id); }
+        for s in skins { self.owned.insert(s.clone()); }
+        self.unlocked = true; crate::ui::acc::set_show_all(true); self.save();
+    }
     /// Gives an accessory to the player.
     pub fn give_acc(&mut self, id: u8) { self.acc_owned.insert(id); self.save(); }
     /// What a cockatiel wears now: head, face, neck, wing.
@@ -201,13 +209,13 @@ impl Progress {
     /// Erases the progress and the cockatiels, and goes back to the start. Settings stay.
     pub fn reset(&mut self) {
         self.seeds.clear(); self.owned.clear(); self.owned.insert(self.default_skin.clone()); self.hatched.clear();
-        self.selected_skin = self.default_skin.clone(); self.start_tier = 1; self.answered = 0; self.correct = 0; self.acc_owned.clear(); self.outfits.clear(); self.save();
+        self.selected_skin = self.default_skin.clone(); self.start_tier = 1; self.answered = 0; self.correct = 0; self.acc_owned.clear(); self.outfits.clear(); self.unlocked = false; crate::ui::acc::set_show_all(false); self.save();
     }
 
     /// The progress as JSON text, ready to be saved.
     fn to_json(&self) -> String {
         let seeds: Map<String, Value> = self.seeds.iter().map(|(k, v)| (k.clone(), json!(v))).collect();
-        json!({"theme": self.theme, "language": self.language, "showSolutions": self.show_solutions, "startTier": self.start_tier, "autoUpdate": self.auto_update, "muted": self.muted, "male": self.male, "acc": self.acc_owned, "outfit": self.outfits, "lastCheck": self.last_check,
+        json!({"theme": self.theme, "language": self.language, "showSolutions": self.show_solutions, "startTier": self.start_tier, "autoUpdate": self.auto_update, "muted": self.muted, "unlocked": self.unlocked, "male": self.male, "acc": self.acc_owned, "outfit": self.outfits, "lastCheck": self.last_check,
             "answered": self.answered, "correct": self.correct, "skins": self.owned, "hatched": self.hatched, "selected": self.selected_skin, "seeds": seeds}).to_string()
     }
 
@@ -232,6 +240,7 @@ impl Progress {
             self.auto_update = o["autoUpdate"].as_bool().unwrap_or(true);
             self.muted = o["muted"].as_bool().unwrap_or(false);
             self.male = o["male"].as_bool().unwrap_or(false);
+            self.unlocked = o["unlocked"].as_bool().unwrap_or(false); crate::ui::acc::set_show_all(self.unlocked);
             for a in o["acc"].as_array().into_iter().flatten().filter_map(|a| a.as_u64()) { if crate::ui::acc::get(a as u8).is_some() { self.acc_owned.insert(a as u8); } }
             self.outfits.clear();
             if let Some(m) = o["outfit"].as_object() {

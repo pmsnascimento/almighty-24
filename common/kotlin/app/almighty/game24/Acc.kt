@@ -101,6 +101,8 @@ object Accessories {
     val seasons: List<Season> by lazy { Seasons.parse(text) }
     /** Gives today's date. Tests replace it to try other days. */
     var clock: () -> java.time.LocalDate = { java.time.LocalDate.now() }
+    /** When true every season counts as open (the unlock-all option of the parents menu, for looking at everything). */
+    var showAll = false
 
     /** How many accessories exist, seasonal ones included. */
     val count: Int get() = all.size
@@ -115,7 +117,7 @@ object Accessories {
     /** The number of a season in the file (the wrapping paper of its presents follows it). */
     fun seasonIndex(name: String): Int = seasons.indexOfFirst { it.name == name }
     /** The names of the seasons that are open on [d], in the order of the file. */
-    fun activeSeasons(d: java.time.LocalDate = clock()): List<String> = seasons.filter { it.isActive(d) }.map { it.name }
+    fun activeSeasons(d: java.time.LocalDate = clock()): List<String> = seasons.filter { showAll || it.isActive(d) }.map { it.name }
     /** True when the accessory can be seen today: it has no season, or its season is open. */
     fun isVisible(id: Int, d: java.time.LocalDate = clock()): Boolean { val s = seasonOf(id) ?: return true; return s in activeSeasons(d) }
     /** The ids that can be seen today. */
@@ -134,11 +136,9 @@ object Accessories {
         val seasonal = free.filter { seasonOf(it) != null }
         return if (seasonal.isNotEmpty() && rnd.nextInt(2) == 0) seasonal.random(rnd) else free.random(rnd)
     }
-    /** The wrapping paper of a present: a seasonal accessory comes wrapped for its season, the others in plain colours. */
-    fun wrapFor(id: Int, rnd: kotlin.random.Random = kotlin.random.Random): Int {
-        val s = seasonOf(id)?.let { seasonIndex(it) } ?: -1
-        return if (s >= 0) GIFT_WRAPS + s else rnd.nextInt(GIFT_WRAPS)
-    }
+    /** The wrapping paper of a present, made on the spot: a random seed, plus the season of a seasonal accessory (see [Wraps]). */
+    fun wrapFor(id: Int, rnd: kotlin.random.Random = kotlin.random.Random): Int =
+        Wraps.code(rnd.nextInt(1 shl 22), seasonOf(id)?.let { seasonIndex(it) } ?: -1)
 }
 
 /** Draws every step of an accessory. Steps marked as face go through [face], so they can follow the head turn. */

@@ -22,6 +22,9 @@ impl App {
         if let Some(id) = what.strip_prefix("wear:") { self.act(Do::WearAcc(id.parse().unwrap())); return; }
         match what { "tap_egg" => self.act(Do::TapEgg), "choose" => self.act(Do::ChooseMascot), _ => {} }
     }
+    /// For the picture tests only: the parents menu with the question already answered.
+    #[doc(hidden)]
+    pub fn force_parents_open(&mut self) { self.show(Screen::Parents); self.parents.open = true; }
     /// For the tests only: the cockatiel shown in the wardrobe.
     #[doc(hidden)]
     pub fn wardrobe_skin(&self) -> String { self.ward.skin.clone() }

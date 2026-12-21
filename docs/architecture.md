@@ -35,6 +35,7 @@ One crate, `windows/`, has a library (`almighty24`) and a program.
 | `src/ui/gfx.rs`, `art.rs` | Drawing with `tiny-skia` and `fontdue`: shapes, icons, text. |
 | `src/ui/app.rs` | App state, input, navigation, rendering. One child module for each screen in `src/ui/app/`: `title`, `menus`, `play`, `tabuada`, `wardrobe`, `settings`, `overlays`, `sound`, `testing`. |
 | `src/ui/acc.rs` | Accessories (reads `common/resources/accessories.txt`). |
+| `src/ui/acc_say.rs` | The lines the cockatiel says when an accessory is put on or taken off (Kotlin twin: `AccSay.kt`). |
 | `src/main.rs` | The Windows window (`winit` and `softbuffer`). The window has no system title bar, the game draws its own. |
 
 The picture is drawn on the CPU into one pixel buffer. The window redraws only while something moves (25 frames a second at most) and stops when it is not in focus.

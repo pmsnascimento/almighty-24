@@ -175,7 +175,7 @@ impl App {
             let y = BAR;
             let ix = x0 + 32.0;
             let iw = pw - 32.0;
-            self.panel(x0 + 16.0, y, pw, 280.0);
+            self.panel(x0 + 16.0, y, pw, 304.0);
             let t = self.tr("show_solutions");
             self.label(&t, ix, y + 28.0, 18.0, true, c.text, Align::Left);
             let labels = vec![self.tr("off"), self.tr("on")];
@@ -190,7 +190,9 @@ impl App {
             let st = self.trn("stats_fmt", &[&self.progress.correct.to_string(), &self.progress.answered.to_string()]);
             self.label(&st, ix, ty + 20.0 + h2 + 24.0, 15.0, false, c.sub, Align::Left);
             let b = self.tr("reset_progress");
-            self.btn(&b, x0 + 16.0, y + 280.0 + 16.0, pw, 2, Do::ResetAsk);
+            let u = self.tr("unlock_all");
+            self.btn(&u, x0 + 16.0, y + 304.0 + 16.0, pw, 1, Do::UnlockAsk);
+            self.btn(&b, x0 + 16.0, y + 304.0 + 16.0 + 64.0, pw, 2, Do::ResetAsk);
         }
         let title = self.tr("parents");
         self.top_bar(&title, true, "");

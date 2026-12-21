@@ -30,6 +30,7 @@ fun ParentsScreen(p: Progress, onBack: () -> Unit, onReset: () -> Unit) {
     var startTier by remember { mutableIntStateOf(p.startTier) }
     var solutions by remember { mutableStateOf(p.showSolutions) }
     var confirm by remember { mutableStateOf(false) }
+    var unlock by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize()) {
         TopBar(tr("parents"), onBack)
         if (!open) {
@@ -53,9 +54,15 @@ fun ParentsScreen(p: Progress, onBack: () -> Unit, onReset: () -> Unit) {
                 Spacer(Modifier.height(16.dp))
                 Label(tr("stats_fmt", p.correct, p.answered), 15, color = C.sub)
             }
+            Btn(tr("unlock_all"), Kind.Secondary, modifier = Modifier.fillMaxWidth()) { unlock = true }
             Btn(tr("reset_progress"), Kind.Danger, modifier = Modifier.fillMaxWidth()) { confirm = true }
             Spacer(Modifier.height(8.dp))
         }
+    }
+    if (unlock) Modal(onDismiss = { unlock = false }) {
+        Label(tr("unlock_confirm"), 18, FontWeight.SemiBold, align = TextAlign.Center)
+        Btn(tr("unlock_all"), modifier = Modifier.fillMaxWidth()) { p.unlockAll(); unlock = false; onReset(); onBack() }
+        Btn(tr("cancel"), Kind.Secondary, modifier = Modifier.fillMaxWidth()) { unlock = false }
     }
     if (confirm) Modal(onDismiss = { confirm = false }) {
         Label(tr("reset_confirm"), 20, FontWeight.SemiBold, align = TextAlign.Center)

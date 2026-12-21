@@ -35,21 +35,80 @@ import kotlin.math.exp
 import kotlin.math.sin
 import kotlin.math.truncate
 
-/** Paper, shade and ribbon colours of the gift wraps. The first six are plain; the others are for the seasons, in the order of the accessories file. */
-private val WRAPS = listOf(
-    Triple(0xFFE5484D, 0xFFB82F36, 0xFFF2C94C), Triple(0xFF2F6FED, 0xFF1F4FC0, 0xFFFFFFFF), Triple(0xFF2FB36D, 0xFF1F8650, 0xFFE5484D),
-    Triple(0xFF8E6BE8, 0xFF6B4AC4, 0xFFF9D84A), Triple(0xFFFF8FB8, 0xFFD96392, 0xFFFFFFFF), Triple(0xFFF2801F, 0xFFC66210, 0xFF2F6FED),
-    // natal, anonovo, reis, namorados, carnaval, pai, abril, pascoa, mae, santos, verao, halloween, smartinho
+/** Paper, shade and ribbon colours of the seasonal wraps, in the order of the accessories file (natal, anonovo, reis, namorados, carnaval, pai, abril, pascoa, mae, santos, verao, halloween, smartinho). */
+private val SEASON_WRAPS = listOf(
     Triple(0xFFC62F3A, 0xFF8F1F29, 0xFF2FB36D), Triple(0xFF1F2F66, 0xFF142048, 0xFFF2C94C), Triple(0xFFF2C94C, 0xFFD9A520, 0xFFE5484D),
     Triple(0xFFFF8FB8, 0xFFD96392, 0xFFE5484D), Triple(0xFF8E4FD6, 0xFF6B3AB0, 0xFFF2C94C), Triple(0xFF2F6FED, 0xFF1F4FC0, 0xFFFFFFFF),
     Triple(0xFFE5484D, 0xFFB82F36, 0xFF2FB36D), Triple(0xFFF9E27A, 0xFFD9BE3A, 0xFFFF8FB8), Triple(0xFFC9A6F2, 0xFF9B79D8, 0xFFFFFFFF),
     Triple(0xFF2FB36D, 0xFF1F8650, 0xFFE5484D), Triple(0xFF3FC3E0, 0xFF2A9AB5, 0xFFF2C94C), Triple(0xFFF2801F, 0xFFC66210, 0xFF2B2B33),
     Triple(0xFFA25C28, 0xFF7A4418, 0xFFF2C94C),
 )
-/** How many plain wraps there are. Wrap numbers from here on belong to the seasons. */
-const val GIFT_WRAPS = 6
 /** Which small picture decorates each seasonal wrap: 0 star, 1 heart, 2 dots, 3 egg, 4 pumpkin, 5 sun, 6 flower, 7 leaf, 8 crown. */
 private val EMBLEMS = intArrayOf(0, 2, 8, 1, 2, 0, 6, 3, 6, 2, 5, 4, 7)
+
+/**
+ * The wrapping paper of a present is made on the spot. A wrap code holds a random seed (upper bits) and the season of the accessory
+ * (lowest 5 bits: 0 for none, otherwise the season number plus 1). The seed decides colours, ribbon and pattern (plain, stripes, dots,
+ * checks or diamonds), so no two presents look the same. Same rules as the Windows app.
+ */
+object Wraps {
+    private const val SEASON_BITS = 5
+    /** Makes a wrap code from a seed and a season number (-1 for none). */
+    fun code(seed: Int, season: Int): Int = (seed shl SEASON_BITS) or (season + 1)
+    /** The season number inside a wrap code, or -1. */
+    fun season(code: Int): Int = (code and 31) - 1
+    /** The random part of a wrap code. */
+    fun seed(code: Int): Int = code ushr SEASON_BITS
+
+    /** A mixed whole number from a seed and a step number, always 0 or more. Same maths as the Windows app. */
+    internal fun mix(seed: Int, k: Int): Int {
+        var h = seed * 0x9E3779B1.toInt() + k * 0x85EBCA6B.toInt()
+        h = h xor (h ushr 15); h *= 0x2C1B3C6D; h = h xor (h ushr 12)
+        return h and 0x7FFFFFFF
+    }
+
+    /** What a wrap looks like: three colours (ARGB), the pattern (0 plain, 1 and 2 stripes, 3 dots, 4 checks, 5 diamonds), its colour and the seasonal picture (-1 for none). */
+    class Style(val paper: Long, val shade: Long, val ribbon: Long, val pattern: Int, val patColor: Long, val emblem: Int)
+
+    /** Turns hue (0 to 360), saturation and value (0 to 1) into an opaque ARGB colour. */
+    internal fun hsv(h: Float, s: Float, v: Float): Long {
+        val c = v * s; val hh = (h % 360f) / 60f
+        val x = c * (1f - kotlin.math.abs(hh % 2f - 1f)); val m = v - c
+        val (r, g, b) = when (hh.toInt()) { 0 -> Triple(c, x, 0f); 1 -> Triple(x, c, 0f); 2 -> Triple(0f, c, x); 3 -> Triple(0f, x, c); 4 -> Triple(x, 0f, c); else -> Triple(c, 0f, x) }
+        fun ch(f: Float) = ((f + m) * 255f + 0.5f).toInt().coerceIn(0, 255).toLong()
+        return 0xFF000000 or (ch(r) shl 16) or (ch(g) shl 8) or ch(b)
+    }
+
+    /** The look of a wrap code. */
+    fun style(code: Int): Style {
+        val seed = seed(code); val sea = season(code)
+        fun u(k: Int) = (mix(seed, k) % 1000) / 1000f
+        if (sea in SEASON_WRAPS.indices) {
+            val (p, s, r) = SEASON_WRAPS[sea]
+            return Style(p, s, r, intArrayOf(0, 1, 3)[mix(seed, 3) % 3], 0x38FFFFFF, EMBLEMS[sea])
+        }
+        val h = u(1) * 360f; val sat = 0.5f + 0.35f * u(4); val v = 0.82f + 0.15f * u(5)
+        val paper = hsv(h, sat, v); val shade = hsv(h, (sat + 0.1f).coerceAtMost(1f), v * 0.78f)
+        val ribbon = when (mix(seed, 2) % 3) { 0 -> hsv((h + 180f) % 360f, 0.65f, 0.95f); 1 -> 0xFFFFFFFF; else -> 0xFFF2C94C }
+        val pat = if (mix(seed, 6) % 2 == 0) 0x66FFFFFF else (0x59000000L or (shade and 0xFFFFFF))
+        return Style(paper, shade, ribbon, mix(seed, 3) % 6, pat, -1)
+    }
+}
+
+/** Draws a pattern inside the rectangle (x, y, w, h) of a present, in the 100 x 100 space. */
+private fun DrawScope.wrapPattern(kind: Int, x: Float, y: Float, w: Float, h: Float, c: Color) {
+    when (kind) {
+        1 -> { val n = 6; val sw = w / n; for (i in 1 until n step 2) drawRect(c, Offset(x + i * sw, y), Size(sw, h)) }
+        2 -> { val n = maxOf(2, (h / 8f).toInt()); val sh = h / n; for (i in 1 until n step 2) drawRect(c, Offset(x, y + i * sh), Size(w, sh)) }
+        3 -> { val cols = 7; val rows = maxOf(1, (h / 11f).toInt()); val cw = w / cols; val ch = h / rows
+            for (j in 0 until rows) for (i in 0 until cols) drawCircle(c, minOf(cw, ch) * 0.22f, Offset(x + (i + 0.5f + (if (j % 2 == 1) 0.5f else 0f)) * cw, y + (j + 0.5f) * ch).let { if (it.x > x + w) Offset(it.x - w, it.y) else it }) }
+        4 -> { val cols = 8; val rows = maxOf(1, (h / 9f).toInt()); val cw = w / cols; val ch = h / rows
+            for (j in 0 until rows) for (i in 0 until cols) if ((i + j) % 2 == 1) drawRect(c, Offset(x + i * cw, y + j * ch), Size(cw, ch)) }
+        5 -> { val cols = 5; val rows = maxOf(1, (h / 14f).toInt()); val cw = w / cols; val ch = h / rows; val r = minOf(cw, ch) * 0.36f
+            for (j in 0 until rows) for (i in 0 until cols) { val cx = x + (i + 0.5f) * cw; val cy = y + (j + 0.5f) * ch
+                drawPath(Path().apply { moveTo(cx, cy - r); lineTo(cx + r, cy); lineTo(cx, cy + r); lineTo(cx - r, cy); close() }, c) } }
+    }
+}
 
 /** Draws the little picture of a seasonal wrap on the front of the box (the 100 x 100 space of the present). */
 private fun DrawScope.emblem(kind: Int, cx: Float, cy: Float, a: Float) {
@@ -79,7 +138,8 @@ private fun rr(x: Float, y: Float, w: Float, h: Float, r: Float, c: Color, d: Dr
  * [openT] the seconds since it opened (negative while it is closed). [locked] draws it in grey. Same drawing as the Windows app.
  */
 fun DrawScope.drawGift(x: Float, y: Float, size: Float, wrap: Int, shake: Float, loose: Float, openT: Float, locked: Boolean) {
-    val (p, s, r) = if (locked) Triple(0xFFC9CED8, 0xFFA9B0BC, 0xFFE3E6EC) else WRAPS[wrap.coerceAtLeast(0) % WRAPS.size]
+    val st = if (locked) null else Wraps.style(wrap)
+    val (p, s, r) = if (st == null) Triple(0xFFC9CED8, 0xFFA9B0BC, 0xFFE3E6EC) else Triple(st.paper, st.shade, st.ribbon)
     val fade = if (openT > 0.9f) (1f - (openT - 0.9f) / 0.5f).coerceIn(0f, 1f) else 1f
     if (fade <= 0f) return
     val outline = Color(0xFF7A5A3A)
@@ -89,10 +149,11 @@ fun DrawScope.drawGift(x: Float, y: Float, size: Float, wrap: Int, shake: Float,
     withTransform({ translate(x, y); rotate(shake, Offset(size / 2f, size * 0.92f)); scale(size / 100f, Offset.Zero) }) {
         drawOval(Color.Black.copy(alpha = 0.14f * fade), Offset(14f, 90f), Size(72f, 8f))
         rr(14f, 46f, 72f, 46f, 4f, col(p, fade), this, outline.copy(alpha = fade))
+        if (st != null && st.pattern != 0) wrapPattern(st.pattern, 16f, 48f, 68f, 32f, Color(st.patColor).let { it.copy(alpha = it.alpha * fade) })
         rr(14f, 80f, 72f, 12f, 4f, col(s, fade), this)
         rr(44f, 46f, 12f, 46f, 0f, col(r, fade), this)
-        if (!locked && wrap >= GIFT_WRAPS) {
-            val k = EMBLEMS[(wrap - GIFT_WRAPS) % EMBLEMS.size]
+        if (st != null && st.emblem >= 0) {
+            val k = st.emblem
             withTransform({ translate(-20f, 0f) }) { emblem(k, 50f, 62f, fade) }
             withTransform({ translate(20f, 0f) }) { emblem(k, 50f, 62f, fade) }
         }
@@ -104,6 +165,7 @@ fun DrawScope.drawGift(x: Float, y: Float, size: Float, wrap: Int, shake: Float,
             } else translate(0f, -loose * 4f)
         }) {
             rr(10f, 32f, 80f, 16f, 3.5f, col(p, lf), this, outline.copy(alpha = lf))
+            if (st != null && st.pattern != 0) wrapPattern(st.pattern, 12f, 34f, 76f, 8f, Color(st.patColor).let { it.copy(alpha = it.alpha * lf) })
             rr(10f, 42f, 80f, 6f, 3f, col(s, lf), this)
             rr(44f, 32f, 12f, 16f, 0f, col(r, lf), this)
             val droop = loose * 28f
@@ -166,11 +228,10 @@ fun GiftDialog(id: Int, wrap: Int, need: Int, onOpen: () -> Unit, onWear: () -> 
     val showName by remember { derivedStateOf { opened && time.value - openAt > 0.6f } }
     val showButtons by remember { derivedStateOf { opened && time.value - openAt > 0.9f } }
     val quiet by remember { derivedStateOf { taps == 0 || time.value - tapAt > 2.5f } }
-    Dialog(onDismissRequest = { if (opened) onClose() }, properties = DialogProperties(dismissOnBackPress = opened, dismissOnClickOutside = opened)) {
-        Box(Modifier.clip(RoundedCornerShape(32.dp)).background(C.bg).border(1.dp, C.border, RoundedCornerShape(32.dp))) {
-            // A clear way out as soon as the present is open.
-            if (opened) Tile(40.dp, Modifier.align(Alignment.TopEnd).padding(10.dp), desc = tr("close"), onClick = onClose) { Label("✕", 16, FontWeight.SemiBold, C.sub) }
-            Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    // A full screen, with no cross: when the present is open there are two clear choices, keep going or use it now.
+    Dialog(onDismissRequest = {}, properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = false, dismissOnClickOutside = false)) {
+        Box(Modifier.fillMaxSize().background(C.bg)) {
+            Column(Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
                 if (showName) {
                     Label(tr("acc_$id"), 24, FontWeight.Bold, Pal.Blue, TextAlign.Center)
                     Label(tr("acc_say_$id"), 15, color = C.sub, align = TextAlign.Center)
@@ -179,7 +240,7 @@ fun GiftDialog(id: Int, wrap: Int, need: Int, onOpen: () -> Unit, onWear: () -> 
                     Label(if (quiet) tr("gift_tap") else tr("gift_t${1 + (taps - 1) % 5}"), 15, color = C.sub, align = TextAlign.Center)
                 }
                 Canvas(
-                    Modifier.size(minOf(250, (LocalConfiguration.current.screenHeightDp - 330).coerceAtLeast(140)).dp).clickable(enabled = !opened, indication = null, interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }) {
+                    Modifier.size(minOf(LocalConfiguration.current.screenWidthDp - 48, LocalConfiguration.current.screenHeightDp - 300, 380).coerceAtLeast(160).dp).clickable(enabled = !opened, indication = null, interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }) {
                         taps++; tapAt = time.value
                         if (taps >= need) { openAt = time.value; Sounds.win(); onOpen() } else Sounds.rustle()
                     },
@@ -201,8 +262,8 @@ fun GiftDialog(id: Int, wrap: Int, need: Int, onOpen: () -> Unit, onWear: () -> 
                     }
                 }
                 if (showButtons) {
-                    Btn(tr("acc_wear"), modifier = Modifier.fillMaxWidth(), onClick = onWear)
-                    Btn(tr("acc_keep"), Kind.Secondary, modifier = Modifier.fillMaxWidth(), onClick = onClose)
+                    Btn(tr("acc_wear"), modifier = Modifier.fillMaxWidth().widthIn(max = 420.dp), onClick = onWear)
+                    Btn(tr("acc_keep"), Kind.Secondary, modifier = Modifier.fillMaxWidth().widthIn(max = 420.dp), onClick = onClose)
                 }
             }
         }

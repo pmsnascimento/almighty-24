@@ -87,7 +87,7 @@ fn parse(text: &str) -> Vec<Acc> {
 }
 
 /// All accessories. They are read once, the first time they are needed.
-fn all() -> &'static Vec<Acc> {
+pub fn all() -> &'static Vec<Acc> {
     static LIST: OnceLock<Vec<Acc>> = OnceLock::new();
     LIST.get_or_init(|| parse(include_str!("../../../common/resources/accessories.txt")))
 }
@@ -188,7 +188,12 @@ pub fn today() -> i64 { TODAY.with(|t| t.get()).unwrap_or_else(crate::engine::rn
 pub fn set_today(days: Option<i64>) { TODAY.with(|t| t.set(days)); }
 
 /// The names of the seasons that are open on a day, in the order of the file.
-pub fn active_seasons(days: i64) -> Vec<&'static str> { seasons().iter().filter(|s| s.is_active(days)).map(|s| s.name.as_str()).collect() }
+pub fn active_seasons(days: i64) -> Vec<&'static str> { let all = show_all(); seasons().iter().filter(|s| all || s.is_active(days)).map(|s| s.name.as_str()).collect() }
+
+static SHOW_ALL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+/// When on, every season counts as open (the unlock-all option of the parents menu, for looking at everything).
+pub fn set_show_all(on: bool) { SHOW_ALL.store(on, std::sync::atomic::Ordering::Relaxed); }
+fn show_all() -> bool { SHOW_ALL.load(std::sync::atomic::Ordering::Relaxed) }
 
 /// The season of an accessory, or None when it belongs to every day of the year.
 pub fn season_of(id: u8) -> Option<&'static str> { get(id).and_then(|a| a.season.as_deref()) }
@@ -215,9 +220,9 @@ pub fn pick_gift(owned: impl Fn(u8) -> bool, rng: &mut crate::engine::rng::Rng, 
     Some(pool[rng.below(pool.len() as i64) as usize])
 }
 
-/// The wrapping paper of a present: a seasonal accessory comes wrapped for its season, the others in plain colours.
+/// The wrapping paper of a present, made on the spot: a random seed, plus the season of a seasonal accessory (see `art::wrap_style`).
 pub fn wrap_for(id: u8, rng: &mut crate::engine::rng::Rng) -> usize {
-    match season_of(id).and_then(season_index) { Some(s) => super::art::GIFT_WRAPS + s, None => rng.below(super::art::GIFT_WRAPS as i64) as usize }
+    super::art::wrap_code(rng.below(1 << 22) as usize, season_of(id).and_then(season_index))
 }
 
 /// Draws all steps of an accessory. Steps in face space follow the head.

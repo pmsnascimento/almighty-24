@@ -48,6 +48,13 @@ cd windows && cargo test --release   # windows/target/shots/*.png (Windows and b
 
 The pictures in `docs/screenshots/` are copied from these folders at release time.
 
+The short clips in `docs/media/` (egg hatching, chirping, a win, a present; GIF without sound and MP4 with sound) are recorded from the Windows app by `windows/tests/videos.rs`, which is slow and only runs on request:
+
+```sh
+cd windows && cargo test --release --test videos -- --ignored   # pictures and sound in windows/target/videos
+cd .. && sh tools/make-videos.sh                                 # needs ffmpeg; writes docs/media/*.gif and *.mp4
+```
+
 ## Not covered by automatic tests
 
 Real devices (touch swipe, installing and updating the APK), listening to the sounds, a real Windows or Edge window, installing the Microsoft Store package, and the Partner Center review. These are checked by hand before a release.

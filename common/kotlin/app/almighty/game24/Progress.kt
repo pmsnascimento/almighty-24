@@ -24,6 +24,8 @@ class Progress(dir: File) {
     var muted = false; private set
     /** A boy cockatiel instead of a girl: other words in the texts and a lower voice. */
     var male = false; private set
+    /** True after "unlock all" in the parents menu: everything is owned and every season is open. */
+    var unlocked = false; private set
     private val accOwned = linkedSetOf<Int>()
     /** What each cockatiel wears: head, face, neck, wing (0 is nothing), by skin id. */
     private val outfits = linkedMapOf<String, IntArray>()
@@ -116,6 +118,12 @@ class Progress(dir: File) {
     fun setMale(on: Boolean) { male = on; Look.male = on; save() }
     /** True when the player has this accessory. */
     fun ownsAcc(id: Int) = id in accOwned
+    /** For looking at everything: gives every accessory and every cockatiel, and opens every season. Reset undoes it. */
+    fun unlockAll() {
+        for (a in Accessories.all) accOwned += a.id
+        for (s in Skins.all) owned += s.id
+        unlocked = true; Accessories.showAll = true; publish(); save()
+    }
     /** Adds an accessory to the player's wardrobe. */
     fun giveAcc(id: Int) { accOwned += id; save() }
     /** How many accessories the player has. */
@@ -150,12 +158,12 @@ class Progress(dir: File) {
     /** Saves the first world the player starts in (1 to 10). */
     fun setStartTier(t: Int) { startTier = t.coerceIn(1, Tier.COUNT); save() }
     /** Deletes all progress and goes back to the first start. */
-    fun reset() { seeds.clear(); owned.clear(); owned += Skins.DEFAULT; hatched.clear(); selectedSkin = Skins.DEFAULT; startTier = 1; answered = 0; correct = 0; accOwned.clear(); outfits.clear(); publish(); save() }
+    fun reset() { seeds.clear(); owned.clear(); owned += Skins.DEFAULT; hatched.clear(); selectedSkin = Skins.DEFAULT; startTier = 1; answered = 0; correct = 0; accOwned.clear(); outfits.clear(); unlocked = false; Accessories.showAll = false; publish(); save() }
 
     /** Writes all saved values as one JSON text. */
     private fun toJson(): String {
         val o = JSONObject()
-        o.put("theme", theme).put("language", language).put("showSolutions", showSolutions).put("startTier", startTier).put("autoUpdate", autoUpdate).put("muted", muted).put("male", male).put("acc", JSONArray(accOwned.toList())).put("outfit", JSONObject().also { j -> outfits.forEach { (k, v) -> if (v.any { it != 0 }) j.put(k, JSONArray(v.toList())) } }).put("lastCheck", lastCheck)
+        o.put("theme", theme).put("language", language).put("showSolutions", showSolutions).put("startTier", startTier).put("autoUpdate", autoUpdate).put("muted", muted).put("unlocked", unlocked).put("male", male).put("acc", JSONArray(accOwned.toList())).put("outfit", JSONObject().also { j -> outfits.forEach { (k, v) -> if (v.any { it != 0 }) j.put(k, JSONArray(v.toList())) } }).put("lastCheck", lastCheck)
         o.put("answered", answered).put("correct", correct)
         o.put("skins", JSONArray(owned.toList())).put("hatched", JSONArray(hatched.toList())).put("selected", selectedSkin)
         o.put("seeds", JSONObject(seeds as Map<*, *>))
@@ -168,7 +176,7 @@ class Progress(dir: File) {
             try {
                 if (!f.exists()) continue
                 val o = JSONObject(f.readText())
-                theme = o.optInt("theme", 0); language = o.optInt("language", 0); showSolutions = o.optBoolean("showSolutions", false); startTier = o.optInt("startTier", 1); autoUpdate = o.optBoolean("autoUpdate", true); muted = o.optBoolean("muted", false); male = o.optBoolean("male", false); lastCheck = o.optLong("lastCheck", 0L)
+                theme = o.optInt("theme", 0); language = o.optInt("language", 0); showSolutions = o.optBoolean("showSolutions", false); startTier = o.optInt("startTier", 1); autoUpdate = o.optBoolean("autoUpdate", true); unlocked = o.optBoolean("unlocked", false); Accessories.showAll = unlocked; muted = o.optBoolean("muted", false); male = o.optBoolean("male", false); lastCheck = o.optLong("lastCheck", 0L)
                 answered = o.optInt("answered", 0); correct = o.optInt("correct", 0)
                 o.optJSONArray("skins")?.let { a -> for (i in 0 until a.length()) owned += a.getString(i) }
                 o.optJSONArray("acc")?.let { a -> for (i in 0 until a.length()) a.getInt(i).takeIf { Accessories.get(it) != null }?.let { accOwned += it } }

@@ -39,7 +39,7 @@ class ScreenshotTest {
 
     @Composable
     private fun Frame(colors: Colors, content: @Composable () -> Unit) {
-        CompositionLocalProvider(LocalColors provides colors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.3") { Box(Modifier.fillMaxSize().background(colors.bg)) { content() } }
+        CompositionLocalProvider(LocalColors provides colors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.4") { Box(Modifier.fillMaxSize().background(colors.bg)) { content() } }
     }
 
     private fun play(colors: Colors, p: Progress = progress()) {
@@ -50,7 +50,7 @@ class ScreenshotTest {
     private fun tap(vararg d: String) = d.forEach { rule.onNodeWithContentDescription(it).performClick(); rule.waitForIdle() }
 
     @Test fun homeLight() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, null, {}) {} } }; shot("home-light") }
-    @Test fun homeUpdate() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, app.almighty.game24.engine.Updates.Info("1.0.4", "https://github.com/x", null), {}) {} } }; shot("home-update") }
+    @Test fun homeUpdate() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, app.almighty.game24.engine.Updates.Info("1.0.5", "https://github.com/x", null), {}) {} } }; shot("home-update") }
     @Test fun homeDark() { val p = progress(); rule.setContent { Frame(DarkColors) { HomeScreen(p, null, {}) {} } }; shot("home-dark") }
 
     @Test fun worldsAmoled() {
@@ -150,7 +150,7 @@ class ScreenshotTest {
 
     @Test fun settings() {
         val p = progress()
-        rule.setContent { Frame(LightColors) { SettingsScreen(p, "1.0.3", {}, {}, {}, {}) } }
+        rule.setContent { Frame(LightColors) { SettingsScreen(p, "1.0.4", {}, {}, {}, {}) } }
         shot("settings")
     }
 
@@ -268,7 +268,7 @@ class ScreenshotTest {
         p.putOn(sk, 3); kotlin.test.assertContentEquals(IntArray(4), p.outfit("other"))
         p.strip(sk); kotlin.test.assertContentEquals(IntArray(4), p.outfit(sk))
         p.setMale(true)
-        kotlin.test.assertTrue(Accessories.count >= 125)
+        kotlin.test.assertTrue(Accessories.count >= 162)
         for (s in Slot.entries) kotlin.test.assertTrue(Accessories.idsOf(s).size >= 8)
         kotlin.test.assertEquals(Accessories.count, Accessories.ids().max())
     }
@@ -295,8 +295,51 @@ class ScreenshotTest {
         val seasonal = (0 until 400).count { Accessories.seasonOf(Accessories.pickGift({ false }, rnd, d(2026, 12, 10))!!) != null }
         kotlin.test.assertTrue(seasonal > 100, "got $seasonal")
         kotlin.test.assertNull(Accessories.pickGift({ true }, rnd, d(2026, 12, 10)))
-        kotlin.test.assertEquals(GIFT_WRAPS + Accessories.seasonIndex("natal"), Accessories.wrapFor(106, rnd))
-        kotlin.test.assertTrue(Accessories.wrapFor(1, rnd) < GIFT_WRAPS)
+        kotlin.test.assertEquals(Accessories.seasonIndex("natal"), Wraps.season(Accessories.wrapFor(106, rnd)))
+        kotlin.test.assertEquals(-1, Wraps.season(Accessories.wrapFor(1, rnd)))
+        // Wraps are made on the spot: many different looks, all drawable.
+        val looks = (0 until 300).map { Wraps.style(Wraps.code(rnd.nextInt(1 shl 22), -1)) }
+        kotlin.test.assertTrue(looks.map { it.paper }.toSet().size > 200 && looks.map { it.pattern }.toSet() == setOf(0, 1, 2, 3, 4, 5))
+    }
+
+    /** Dozens of lines for every accessory, in both languages, with the right little word in Portuguese. Same checks as the Windows tests. */
+    @Test fun accessoryLinesAreManyAndComplete() {
+        for (lang in listOf("pt", "en")) {
+            val t = Texts(lang)
+            for (a in Accessories.all) {
+                val wear = AccSay.wearKeys(a.id)
+                kotlin.test.assertTrue(wear.size >= 49, "accessory ${a.id} has ${wear.size} wear lines")
+                kotlin.test.assertTrue(AccSay.offKeys(a.id).size >= 36)
+                for (k in wear + AccSay.offKeys(a.id)) {
+                    val raw = t.get(k)
+                    kotlin.test.assertNotEquals(k, raw, "missing text $k in $lang")
+                    val line = AccSay.fill(t, raw, a.id)
+                    kotlin.test.assertTrue(!line.contains('{') && line.isNotEmpty(), "$lang $k: $line")
+                }
+                kotlin.test.assertTrue(t.get("acc_g_${a.id}") in listOf("m", "f", "mp", "fp"))
+            }
+            for (k in AccSay.offAllKeys()) kotlin.test.assertNotEquals(k, t.get(k))
+            val rnd = kotlin.random.Random(3)
+            kotlin.test.assertTrue((0 until 12).map { AccSay.wear(t, 15, false, rnd) }.toSet().size >= 10)
+        }
+        val pt = Texts("pt")
+        kotlin.test.assertEquals("Com o gorro de Natal!", AccSay.fill(pt, "Com {o}!", 15))
+        kotlin.test.assertEquals("A gravata ao pescoço", AccSay.fill(pt, "{O} ao pescoço", 30))
+        kotlin.test.assertEquals("Reparaste nos óculos que trago?", AccSay.fill(pt, "Reparaste {no} que trago?", 4))
+        kotlin.test.assertEquals("das orelhas de coelho", AccSay.fill(pt, "{do}", 17))
+        kotlin.test.assertEquals("The Santa hat on!", AccSay.fill(Texts("en"), "{O} on!", 15))
+    }
+
+    /** Unlock all gives every accessory and cockatiel and opens every season; reset undoes it. */
+    @Test fun unlockAllGivesEverything() {
+        val p = progress()
+        p.unlockAll()
+        kotlin.test.assertEquals(Accessories.count, p.accCount())
+        kotlin.test.assertTrue(Skins.all.all { p.owns(it.id) })
+        kotlin.test.assertEquals(Accessories.count, Accessories.visibleIds(java.time.LocalDate.of(2026, 11, 20)).size)
+        p.reset()
+        kotlin.test.assertEquals(0, p.accCount())
+        kotlin.test.assertTrue(Accessories.visibleIds(java.time.LocalDate.of(2026, 11, 20)).size < Accessories.count)
     }
 
     @Test fun wardrobeSpecialPage() {

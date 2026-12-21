@@ -150,7 +150,7 @@ fun TabuadaScreen(p: Progress, onBack: () -> Unit) {
     gift?.let { (id, wrap, need) ->
         GiftDialog(id, wrap, need, onOpen = { p.giveAcc(id) }, onClose = { gift = null }, onWear = {
             p.putOn(p.selectedSkin, id); gift = null
-            text = texts.get("acc_say_$id"); speakId++; cue = Cue(listOf(Act.Twirl, Act.Giggle, Act.Hearts, Act.Bounce).random()); Sounds.rustle()
+            text = AccSay.wear(texts, id, p.male); speakId++; cue = Cue(listOf(Act.Twirl, Act.Giggle, Act.Hearts, Act.Bounce).random()); Sounds.rustle()
         })
     }
 }

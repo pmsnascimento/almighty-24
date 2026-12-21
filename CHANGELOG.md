@@ -2,6 +2,28 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.4
+
+**Português**
+- Os ovos estão mais claros, num tom bege, e continuam a ver-se bem no fundo branco.
+- As prendas têm um papel feito na hora, com cores, riscas, bolinhas, quadrados ou losangos ao acaso: nunca há duas iguais. As prendas das épocas especiais mantêm as cores e o desenho da época.
+- Ao abrir uma prenda, o ecrã é inteiro e já não há cruz: escolhe-se **Continuar** ou **Usar já**. Se a caturrinha já tinha um adereço no mesmo sítio, o novo fica no lugar do anterior. Nos ovos, o mesmo: **Usar já como mascote** ou **Seguinte**.
+- Agora há 162 adereços (37 novos): mais para a cara, para o pescoço e para cada época (25 de Abril, Dia da Mãe, Dia do Pai, Dia de Reis, Ano Novo, Dia dos Namorados, Santos Populares, S. Martinho).
+- A caturrinha tem dezenas de frases para cada adereço, ao vestir e ao tirar, e 40 frases para quando fica só com as penas.
+- Menu dos pais: novo botão **Desbloquear tudo**, para ver todos os adereços, todas as caturrinhas e caturrinhos e todas as épocas. Apagar o progresso desfaz.
+- Documentação com capturas novas, ícones novos, as várias festinhas à caturrinha e vídeos curtos (com som) do ovo a rachar, dos pios, de um 24 conseguido e de um presente.
+- Igual no Android, no Windows e no navegador.
+
+**English**
+- Eggs are lighter, in a beige tone, and still show up well on the white background.
+- Presents have wrapping paper made on the spot, with random colours, stripes, dots, checks or diamonds: no two are the same. Presents of special seasons keep the season's colours and picture.
+- Opening a present is now full screen with no cross: choose **Keep going** or **Use it now**. If the cockatiel already wore something in the same place, the new accessory replaces it. Eggs work the same way: **Use now as mascot** or **Next**.
+- There are now 162 accessories (37 new): more for the face, the neck and every season (Freedom Day, Mother's Day, Father's Day, Three Kings' Day, New Year, Valentine's Day, Saints' Festivals, St Martin's Day).
+- The cockatiel has dozens of lines for each accessory, when putting it on and when taking it off, and 40 lines for when she is just feathers again.
+- Parents menu: a new **Unlock everything** button, to see every accessory, every cockatiel and every season. Erasing progress undoes it.
+- Documentation with new screenshots, new icons, the different ways to pet the cockatiel, and short clips (with sound) of the egg cracking, the chirps, a made 24 and a present.
+- The same on Android, Windows and the browser.
+
 ## 1.0.3
 
 **Português**

@@ -53,7 +53,7 @@ Uma caturrinha simpática joga contigo. Ela fica contente quando acertas, anima-
 
 ## Tabuada
 
-Gostas de contas? Treina a **tabuada** num jogo sem fim, sem sementes, sem ajuda e sem pressa. A caturrinha sabe que é outro jogo e fala das tabuadas, com muitas frases diferentes. De 10 em 10 respostas certas há uma festa. Com 10 a 20 respostas certas seguidas aparece um **presente**: toca nele (3 a 6 vezes) para o desembrulhar.
+Gostas de contas? Treina a **tabuada** num jogo sem fim, sem sementes, sem ajuda e sem pressa. A caturrinha sabe que é outro jogo e fala das tabuadas, com muitas frases diferentes. De 10 em 10 respostas certas há uma festa. Com 10 a 20 respostas certas seguidas aparece um **presente**: toca nele (3 a 6 vezes) para o desembrulhar. O papel é feito na hora, com cores, riscas, bolinhas, quadrados ou losangos ao acaso, por isso nunca há dois presentes iguais. O presente abre em **ecrã inteiro** e não tem cruz para fechar: há duas escolhas, **Continuar** (o adereço fica no guarda-roupa) ou **Usar já** (a caturrinha veste-o logo; se já tinha outro adereço no mesmo sítio, o novo fica no lugar do anterior). Os ovos funcionam da mesma maneira: ao nascer, escolhe-se **Usar já como mascote** ou **Seguinte**.
 
 <p align="center">
 <img src="docs/screenshots/android-tabuada.png" width="200" alt="Tabuada">
@@ -62,16 +62,39 @@ Gostas de contas? Treina a **tabuada** num jogo sem fim, sem sementes, sem ajuda
 
 ## Guarda-roupa
 
-Há **125 acessórios** (chapéus, óculos, laços, colares, lápis, régua, livro e muito mais) e cada um se ganha num presente. Alguns só aparecem na época certa (Natal, Carnaval, Páscoa, Halloween, Santos Populares e mais), cerca de um mês antes da data, num botão **Especial** do Guarda-roupa, e as prendas dessa altura vêm embrulhadas com o papel da época. No **Guarda-roupa** (o ícone do cabide no início) cada caturrinha veste o que quiser: uma coisa na cabeça, uma na cara, uma ao pescoço e uma na asa. **Desliza o dedo para o lado** para trocar de caturrinha ou caturrinho (uns pontos mostram em qual estás). De vez em quando ela espreita para o lado, pia e sugere que deslizes. Vestir, tirar e desembrulhar fazem só um ruído suave, sem pios.
+Há **162 acessórios** (chapéus, óculos, laços, colares, lápis, régua, livro e muito mais) e cada um se ganha num presente. Alguns só aparecem na época certa (Natal, Carnaval, Páscoa, Halloween, Santos Populares e mais), cerca de um mês antes da data, num botão **Especial** do Guarda-roupa, e as prendas dessa altura vêm embrulhadas com o papel da época. No **Guarda-roupa** (o ícone do cabide no início) cada caturrinha veste o que quiser: uma coisa na cabeça, uma na cara, uma ao pescoço e uma na asa. **Desliza o dedo para o lado** para trocar de caturrinha ou caturrinho (uns pontos mostram em qual estás). De vez em quando ela espreita para o lado, pia e sugere que deslizes. Vestir, tirar e desembrulhar fazem só um ruído suave, sem pios.
 
 <p align="center">
 <img src="docs/screenshots/android-wardrobe.png" width="200" alt="Guarda-roupa">
 <img src="docs/screenshots/windows-wardrobe.png" width="200" alt="Deslizar para trocar de caturrinha ou caturrinho">
 <img src="docs/screenshots/android-dressed.png" width="200" alt="Caturrinhas e caturrinhos vestidos">
 </p>
-<p align="center"><img src="docs/screenshots/android-accessories.png" width="420" alt="Os 125 acessórios"></p>
+<p align="center"><img src="docs/screenshots/android-accessories.png" width="600" alt="Os 162 acessórios"></p>
 
 <p align="center"><img src="docs/screenshots/android-special.png" width="200" alt="O botão Especial do Guarda-roupa"> <img src="docs/screenshots/windows-special.png" width="200" alt="Special button in the Wardrobe"></p>
+
+### A caturrinha comenta tudo o que vestes
+
+Cada adereço tem dezenas de frases só dele (mais de 49 ao vestir e 36 ao tirar), em português de Portugal e em inglês: umas gerais, outras para o sítio do corpo (cabeça, cara, pescoço, asa) e, nas épocas especiais, outras da festa. Ao tirar um adereço ou todos de uma vez, ela também diz coisas diferentes (há 40 frases para quando fica só com as penas). As frases não se repetem logo a seguir.
+
+## Festinhas à caturrinha
+
+No ecrã inicial a caturrinha reage de várias maneiras (e cada reação escolhe um pio ou canto diferente):
+
+- **Um toque:** pisca o olho, sorri, dá um saltinho, acena, ri-se ou fica de boca aberta.
+- **Dois toques seguidos:** faz uma pirueta, dança ou salta de alegria.
+- **Manter premido:** aconchega-se na tua mão (um pio baixinho de gosto).
+- **Passar o dedo por cima (ecrãs de toque):** faz festinhas de volta, com corações e risinhos.
+- **Deixá-la em paz:** de vez em quando pia ou fala sozinha, e depois fica quieta para poupar bateria.
+
+## Vê e ouve
+
+Pequenos vídeos da versão Windows, com som (abrir o ficheiro MP4 para ouvir os pios):
+
+| Ovo a rachar | A chilrear | 24 conseguido | Presente |
+|---|---|---|---|
+| <img src="docs/media/egg-hatching.gif" width="170" alt="O ovo rachar e nascer"> | <img src="docs/media/chirping.gif" width="170" alt="A caturrinha a chilrear"> | <img src="docs/media/win-24.gif" width="170" alt="Festa quando se faz 24"> | <img src="docs/media/gift-opening.gif" width="170" alt="Presente a abrir"> |
+| [MP4 com som](docs/media/egg-hatching.mp4) | [MP4 com som](docs/media/chirping.mp4) | [MP4 com som](docs/media/win-24.mp4) | [MP4 com som](docs/media/gift-opening.mp4) |
 
 ## Sons
 
@@ -90,7 +113,7 @@ Tema automático, claro, escuro e AMOLED. Língua automática, Português (Portu
 ## Para os pais
 
 - Sem anúncios, sem contas, sem compras, sem recolha de dados. O progresso fica no aparelho, num ficheiro só.
-- **Menu dos pais:** manter premido o botão das Definições e responder a uma conta. Tem o tema, mostrar soluções (desligado por defeito), a dificuldade inicial e apagar o progresso.
+- **Menu dos pais:** manter premido o botão das Definições e responder a uma conta. Tem mostrar soluções (desligado por defeito), a dificuldade inicial, **Desbloquear tudo** (dá todos os adereços e todas as caturrinhas e caturrinhos e abre todas as épocas, só para ver; apagar o progresso desfaz) e apagar o progresso.
 - A única ligação à internet é a verificação diária de versões novas deste repositório (pode ser desligada nas Definições). Não envia dados.
 - Português de Portugal e inglês. Funciona sem internet.
 
@@ -144,11 +167,34 @@ A card game that makes maths fun! You get **four number cards** and you must rea
 
 ### Times table
 
-Like sums? Practise the **times table** in an endless game with no seeds, no help and no rush. The cockatiel knows it is a different game and talks about the tables, with many different phrases. Every 10 right answers there is a party. After 10 to 20 right answers in a row a **present** appears: tap it (3 to 6 times) to unwrap it.
+Like sums? Practise the **times table** in an endless game with no seeds, no help and no rush. The cockatiel knows it is a different game and talks about the tables, with many different phrases. Every 10 right answers there is a party. After 10 to 20 right answers in a row a **present** appears: tap it (3 to 6 times) to unwrap it. The paper is made on the spot, with random colours, stripes, dots, checks or diamonds, so no two presents look the same. The present opens **full screen** and has no cross to close it: there are two choices, **Keep going** (the accessory goes to the wardrobe) or **Use it now** (the cockatiel puts it on at once; if she already wears something in the same place, the new one replaces it). Eggs work the same way: when one hatches, choose **Use now as mascot** or **Next**.
 
 ### Wardrobe
 
-There are **125 accessories** (hats, glasses, bows, necklaces, a pencil, a ruler, a book and much more), and each one is won in a present. Some only show up at the right time of year (Christmas, Carnival, Easter, Halloween, Saints' Festivals and more), about a month before the date, in a **Special** button in the Wardrobe, and the presents of that time come wrapped in paper for the season. In the **Wardrobe** (the hanger icon on the home screen) each cockatiel wears what you like: one thing on the head, one on the face, one on the neck and one on the wing. **Swipe sideways** to change the cockatiel (dots show which one you are on). From time to time she peeks to the side, chirps and suggests the swipe. Wearing, removing and unwrapping make only a soft rustle, no chirps.
+There are **162 accessories** (hats, glasses, bows, necklaces, a pencil, a ruler, a book and much more), and each one is won in a present. Some only show up at the right time of year (Christmas, Carnival, Easter, Halloween, Saints' Festivals and more), about a month before the date, in a **Special** button in the Wardrobe, and the presents of that time come wrapped in paper for the season. In the **Wardrobe** (the hanger icon on the home screen) each cockatiel wears what you like: one thing on the head, one on the face, one on the neck and one on the wing. **Swipe sideways** to change the cockatiel (dots show which one you are on). From time to time she peeks to the side, chirps and suggests the swipe. Wearing, removing and unwrapping make only a soft rustle, no chirps.
+
+### The cockatiel comments on everything you put on
+
+Every accessory has dozens of lines of its own (more than 49 when putting it on and 36 when taking it off), in European Portuguese and in English: some general, some for the place on the body (head, face, neck, wing) and, in special seasons, some about the celebration. When you take one off, or everything at once, she also says different things (40 lines for when she is just feathers again). A line never repeats right after itself.
+
+### Petting the cockatiel
+
+On the home screen the cockatiel reacts in several ways (and each reaction picks a different chirp or song):
+
+- **One tap:** she winks, smiles, hops, nods, giggles or gasps.
+- **Two quick taps:** she twirls, dances or bounces with joy.
+- **Press and hold:** she nuzzles into your hand (a soft happy chirp).
+- **Stroke over her (touch screens):** she pets you back, with hearts and giggles.
+- **Leave her alone:** now and then she chirps or talks to herself, then goes quiet to save battery.
+
+### See and hear
+
+Short clips of the Windows version, with sound (open the MP4 file to hear the chirps):
+
+| Egg cracking | Chirping | 24 made | Present |
+|---|---|---|---|
+| <img src="docs/media/egg-hatching.gif" width="170" alt="The egg cracks and hatches"> | <img src="docs/media/chirping.gif" width="170" alt="The cockatiel chirping"> | <img src="docs/media/win-24.gif" width="170" alt="Party when 24 is made"> | <img src="docs/media/gift-opening.gif" width="170" alt="A present opening"> |
+| [MP4 with sound](docs/media/egg-hatching.mp4) | [MP4 with sound](docs/media/chirping.mp4) | [MP4 with sound](docs/media/win-24.mp4) | [MP4 with sound](docs/media/gift-opening.mp4) |
 
 ### Sounds
 
@@ -161,7 +207,7 @@ Automatic, light, dark and AMOLED themes. Language: automatic, European Portugue
 ### For parents
 
 - No ads, no accounts, no purchases, no data collected. Progress stays on the device, in one file.
-- **Parents menu:** press and hold the Settings button and answer a sum. It holds the theme, show solutions (off by default), the starting difficulty and erase progress.
+- **Parents menu:** press and hold the Settings button and answer a sum. It holds show solutions (off by default), the starting difficulty, **Unlock everything** (gives every accessory and every cockatiel and opens every season, just to look; erase progress undoes it) and erase progress.
 - The only internet use is a daily check for a new version of this repository (it can be turned off in Settings). It sends no data.
 - European Portuguese and English. It works offline.
 

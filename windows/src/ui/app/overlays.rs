@@ -29,20 +29,22 @@ impl App {
         let c = self.cols();
         if matches!(self.dialog, Dialog::None) { return; }
         self.hits.clear();
-        self.gfx.rrect(0.0, 0.0, self.lw, self.lh, 0.0, Some(color([0, 0, 0], 0.55)), None);
-        // Tapping outside the box closes it.
-        self.hit(0.0, 0.0, self.lw, self.lh, Do::CloseDialog);
+        let is_gift = matches!(self.dialog, Dialog::Gift { .. });
+        // A present covers the whole window (opaque, no cross); other dialogs dim it, and a tap outside closes them.
+        self.gfx.rrect(0.0, 0.0, self.lw, self.lh, 0.0, Some(color(if is_gift { c.bg } else { [0, 0, 0] }, if is_gift { 1.0 } else { 0.55 })), None);
+        self.hit(0.0, 0.0, self.lw, self.lh, if is_gift { Do::Noop } else { Do::CloseDialog });
         let (x0, cw) = self.column();
         let mw = cw - 48.0;
         let mx = x0 + 24.0;
         let cx = x0 + cw / 2.0;
         // The modal content is measured first, then drawn centred.
-        let height = match &self.dialog { Dialog::Tabuada { result, .. } => if result.is_some() { 380.0 } else { 260.0 }, Dialog::Solution(_) => 200.0, Dialog::Gift { .. } => 480.0, _ => 240.0 };
+        let height = match &self.dialog { Dialog::Tabuada { result, .. } => if result.is_some() { 380.0 } else { 260.0 }, Dialog::Solution(_) => 200.0, Dialog::Gift { .. } => 540.0f32.min(self.lh - 16.0).max(470.0), _ => 240.0 };
         let top = ((self.lh - height) / 2.0).max(8.0);
-        self.gfx.rrect(mx, top, mw, height, 32.0, Some(color(c.bg, 1.0)), Some((color(c.border, 1.0), 1.0)));
-        self.hit(mx, top, mw, height, Do::Noop);
-        let gift_open = matches!(self.dialog, Dialog::Gift { open_at, .. } if open_at >= 0.0);
-        if gift_open || !matches!(self.dialog, Dialog::Reset | Dialog::Gift { .. }) {
+        if !is_gift {
+            self.gfx.rrect(mx, top, mw, height, 32.0, Some(color(c.bg, 1.0)), Some((color(c.border, 1.0), 1.0)));
+            self.hit(mx, top, mw, height, Do::Noop);
+        }
+        if !matches!(self.dialog, Dialog::Reset | Dialog::Unlock | Dialog::Gift { .. }) {
             self.tile(mx + mw - 52.0, top + 12.0, 40.0, 40.0, c.card, c.border, 1.0, Some(Do::CloseDialog));
             self.label("x", mx + mw - 32.0, top + 31.0, 20.0, true, c.sub, Align::Center);
         }
@@ -113,14 +115,23 @@ impl App {
                     acc::draw_icon(&mut self.gfx, id, cx - isz / 2.0, iy - isz / 2.0, isz);
                     if ot > 0.9 {
                         let b = self.tr("acc_wear");
-                        self.btn(&b, ix, top + 340.0, iw, 0, Do::PutOn(id));
+                        self.btn(&b, ix, top + 392.0, iw, 0, Do::PutOn(id));
                         let b = self.tr("acc_keep");
-                        self.btn(&b, ix, top + 406.0, iw, 1, Do::CloseDialog);
+                        self.btn(&b, ix, top + 458.0, iw, 1, Do::CloseDialog);
                     }
                 } else {
                     self.hit(bx, by, size, size, Do::TapGift);
                 }
                 self.dialog = Dialog::Gift { id, wrap, taps, need, tap_at, open_at };
+            }
+            Dialog::Unlock => {
+                let t = self.tr("unlock_confirm");
+                for (k, l) in self.gfx.wrap(&t, 18.0, true, iw).iter().take(3).enumerate() { self.label(l, cx, top + 40.0 + k as f32 * 24.0, 18.0, true, c.text, Align::Center); }
+                let b = self.tr("unlock_all");
+                self.btn(&b, ix, top + 120.0, iw, 0, Do::UnlockDo);
+                let b = self.tr("cancel");
+                self.btn(&b, ix, top + 184.0, iw, 1, Do::CloseDialog);
+                self.dialog = Dialog::Unlock;
             }
             Dialog::Reset => {
                 let t = self.tr("reset_confirm");

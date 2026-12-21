@@ -192,7 +192,7 @@ fun rememberSeconds(): State<Float> {
 }
 
 /**
- * An egg wrapped in mystery: a deep violet shell with speckles, a glowing question mark and a glint that travels around it.
+ * An egg wrapped in mystery: a light beige shell with speckles, a glowing question mark and a glint that travels around it.
  * [crack] is 0 to 1: more cracks appear as she is tapped. [time] moves the glint (0 for a still picture in lists).
  */
 @Composable
@@ -209,25 +209,25 @@ fun EggMystery(modifier: Modifier = Modifier, crack: Float = 0f, wobble: Float =
             cubicTo(w * 0.03f, h * 0.45f, w * 0.22f, h * 0.04f, w * 0.5f, h * 0.04f)
             close()
         }
-        drawPath(path, Color(0xFF3B2F6B))
-        drawPath(path, Color(0xFF241B45), style = Stroke(width = w * 0.03f))
+        drawPath(path, Color(0xFFF3E8D2))
+        drawPath(path, Color(0xFF7A5A3A), style = Stroke(width = w * 0.03f))
         // Light from the top left, shade at the bottom right.
-        drawPath(path, androidx.compose.ui.graphics.Brush.radialGradient(0f to Color.White.copy(alpha = 0.30f), 0.5f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.14f), center = Offset(w * 0.35f, h * 0.3f), radius = w * 0.9f))
+        drawPath(path, androidx.compose.ui.graphics.Brush.radialGradient(0f to Color.White.copy(alpha = 0.45f), 0.5f to Color.Transparent, 1f to Color(0xFF9A7A4A).copy(alpha = 0.22f), center = Offset(w * 0.35f, h * 0.3f), radius = w * 0.9f))
         val spots = listOf(Triple(0.3f, 0.35f, 0.045f), Triple(0.68f, 0.3f, 0.03f), Triple(0.55f, 0.78f, 0.05f), Triple(0.25f, 0.68f, 0.03f), Triple(0.78f, 0.62f, 0.04f), Triple(0.42f, 0.2f, 0.025f))
         for ((i, sp) in spots.withIndex()) {
             val tw = 0.5f + 0.5f * sin(tm * 2f + i * 1.7f)
-            drawCircle(Color(0xFFC9B8FF).copy(alpha = 0.35f + 0.4f * tw), w * sp.third, Offset(w * sp.first, h * sp.second))
+            drawCircle(Color(0xFFC9A66B).copy(alpha = 0.35f + 0.3f * tw), w * sp.third, Offset(w * sp.first, h * sp.second))
         }
         // The question mark.
-        val style = TextStyle(fontSize = (w * 0.5f).toSp(), fontWeight = FontWeight.Bold, color = Color(0xFFFFE98A))
+        val style = TextStyle(fontSize = (w * 0.5f).toSp(), fontWeight = FontWeight.Bold, color = Color(0xFFD98A2B))
         val r = measurer.measure("?", style)
         drawText(r, topLeft = Offset(w * 0.5f - r.size.width / 2f, h * 0.54f - r.size.height / 2f))
         // A glint travels around the shell.
         val a = tm * 1.3f
         val g = Offset(w * (0.5f + 0.3f * cos(a)), h * (0.5f + 0.34f * sin(a)))
         val k = abs(sin(a))
-        drawLine(Color.White.copy(alpha = 0.5f * k), Offset(g.x - w * 0.06f, g.y), Offset(g.x + w * 0.06f, g.y), strokeWidth = w * 0.02f)
-        drawLine(Color.White.copy(alpha = 0.5f * k), Offset(g.x, g.y - w * 0.06f), Offset(g.x, g.y + w * 0.06f), strokeWidth = w * 0.02f)
+        drawLine(Color.White.copy(alpha = 0.9f * k), Offset(g.x - w * 0.06f, g.y), Offset(g.x + w * 0.06f, g.y), strokeWidth = w * 0.02f)
+        drawLine(Color.White.copy(alpha = 0.9f * k), Offset(g.x, g.y - w * 0.06f), Offset(g.x, g.y + w * 0.06f), strokeWidth = w * 0.02f)
         // Cracks: a zigzag line from the top, with a branch when the egg is nearly open.
         val main = listOf(0.5f to 0.06f, 0.44f to 0.17f, 0.56f to 0.27f, 0.42f to 0.38f, 0.57f to 0.49f, 0.45f to 0.6f, 0.56f to 0.71f, 0.48f to 0.82f)
         val branch = listOf(0.56f to 0.27f, 0.7f to 0.34f, 0.66f to 0.46f, 0.82f to 0.55f, 0.76f to 0.66f)
@@ -240,7 +240,7 @@ fun EggMystery(modifier: Modifier = Modifier, crack: Float = 0f, wobble: Float =
                 if (f <= 0f) break
                 val (p0, p1) = pts[i] to pts[i + 1]
                 val e = Offset(p0.first + (p1.first - p0.first) * f, p0.second + (p1.second - p0.second) * f)
-                drawLine(Color(0xFFFFF3C8), Offset(w * p0.first, h * p0.second), Offset(w * e.x, h * e.y), strokeWidth = w * 0.035f)
+                drawLine(Color(0xFF7A5A3A), Offset(w * p0.first, h * p0.second), Offset(w * e.x, h * e.y), strokeWidth = w * 0.035f)
             }
         }
         if (crack > 0f) line(main, (crack * 1.4f).coerceAtMost(1f))

@@ -21,7 +21,7 @@ TABUADA
 Treina a tabuada num jogo sem fim e sem pressa. A cada 10 a 20 respostas certas seguidas aparece um presente para desembrulhar.
 
 GUARDA-ROUPA
-125 acessórios (chapéus, óculos, laços, colares, lápis, régua, livro e muito mais) para cada caturrinha vestir. Desliza o dedo para trocar de caturrinha ou caturrinho.
+162 acessórios (chapéus, óculos, laços, colares, lápis, régua, livro e muito mais) para cada caturrinha vestir. Desliza o dedo para trocar de caturrinha ou caturrinho.
 
 PARA OS PAIS
 • Sem anúncios, sem contas, sem compras e sem recolha de dados. A aplicação não usa a internet.
@@ -49,7 +49,7 @@ TIMES TABLE
 Practise the times table in an endless game with no rush. After every 10 to 20 right answers in a row a present appears to unwrap.
 
 WARDROBE
-125 accessories (hats, glasses, bows, necklaces, a pencil, a ruler, a book and much more) for each cockatiel to wear. Swipe sideways to change the cockatiel.
+162 accessories (hats, glasses, bows, necklaces, a pencil, a ruler, a book and much more) for each cockatiel to wear. Swipe sideways to change the cockatiel.
 
 FOR PARENTS
 • No ads, no accounts, no purchases and no data collection. The app does not use the internet.

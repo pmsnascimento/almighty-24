@@ -249,7 +249,7 @@ pub fn egg(g: &mut Gfx, x: f32, y: f32, w: f32, h: f32, shell: Rgb, alpha: f32, 
     g.path(&p, t, Some(color(shell, alpha)), Some((color(BROWN, 0.9 * alpha), w * 0.03)), false);
 }
 
-/// An egg wrapped in mystery: a deep violet shell with speckles, a glowing question mark and a glint that travels around it.
+/// An egg wrapped in mystery: a light beige shell with speckles, a glowing question mark and a glint that travels around it.
 /// `crack` is 0 to 1: more cracks appear as she is tapped. `wobble` is the tilt in degrees.
 pub fn egg_mystery(g: &mut Gfx, x: f32, y: f32, w: f32, h: f32, crack: f32, wobble: f32, time: f32) {
     let mut b = PathBuilder::new();
@@ -261,25 +261,25 @@ pub fn egg_mystery(g: &mut Gfx, x: f32, y: f32, w: f32, h: f32, crack: f32, wobb
     b.close();
     let t = Transform::from_translate(x, y).pre_rotate_at(wobble, w / 2.0, h / 2.0);
     let p = b.finish().unwrap();
-    g.path(&p, t, Some(color([0x3B, 0x2F, 0x6B], 1.0)), Some((color([0x24, 0x1B, 0x45], 1.0), w * 0.03)), false);
+    g.path(&p, t, Some(color([0xF3, 0xE8, 0xD2], 1.0)), Some((color(BROWN, 1.0), w * 0.03)), false);
     // Light from the top left, shade at the bottom right.
     g.shade(&p, t, (w * 0.35, h * 0.3), w * 0.9);
     for (i, (fx, fy, r)) in [(0.3f32, 0.35f32, 0.045f32), (0.68, 0.3, 0.03), (0.55, 0.78, 0.05), (0.25, 0.68, 0.03), (0.78, 0.62, 0.04), (0.42, 0.2, 0.025)].into_iter().enumerate() {
         let tw = 0.5 + 0.5 * (time * 2.0 + i as f32 * 1.7).sin();
-        g.path(&PathBuilder::from_circle(w * fx, h * fy, w * r).unwrap(), t, Some(color([0xC9, 0xB8, 0xFF], 0.35 + 0.4 * tw)), None, false);
+        g.path(&PathBuilder::from_circle(w * fx, h * fy, w * r).unwrap(), t, Some(color([0xC9, 0xA6, 0x6B], 0.35 + 0.3 * tw)), None, false);
     }
     // The question mark glows softly.
     let pulse = 0.75 + 0.25 * (time * 3.0).sin();
     let cx = x + w * 0.5;
     let cy = y + h * 0.54;
-    g.text("?", cx, cy, w * 0.5, true, [0xFF, 0xE9, 0x8A], Align::Center);
+    g.text("?", cx, cy, w * 0.5, true, [0xD9, 0x8A, 0x2B], Align::Center);
     let _ = pulse;
     // A glint travels around the shell.
     let a = time * 1.3;
     let (gx, gy) = (w * (0.5 + 0.3 * a.cos()), h * (0.5 + 0.34 * a.sin()));
     let k = (a * 1.0).sin().abs();
-    g.line((gx - w * 0.06, gy), (gx + w * 0.06, gy), color([255, 255, 255], 0.5 * k), w * 0.02, t);
-    g.line((gx, gy - w * 0.06), (gx, gy + w * 0.06), color([255, 255, 255], 0.5 * k), w * 0.02, t);
+    g.line((gx - w * 0.06, gy), (gx + w * 0.06, gy), color([255, 255, 255], 0.9 * k), w * 0.02, t);
+    g.line((gx, gy - w * 0.06), (gx, gy + w * 0.06), color([255, 255, 255], 0.9 * k), w * 0.02, t);
     // Cracks: a zigzag line from the top, with a branch when the egg is nearly open.
     let main = [(0.5f32, 0.06f32), (0.44, 0.17), (0.56, 0.27), (0.42, 0.38), (0.57, 0.49), (0.45, 0.6), (0.56, 0.71), (0.48, 0.82)];
     let branch = [(0.56f32, 0.27f32), (0.7, 0.34), (0.66, 0.46), (0.82, 0.55), (0.76, 0.66)];
@@ -291,7 +291,7 @@ pub fn egg_mystery(g: &mut Gfx, x: f32, y: f32, w: f32, h: f32, crack: f32, wobb
             if f <= 0.0 { break; }
             let (a, b) = (pts[i], pts[i + 1]);
             let e = (a.0 + (b.0 - a.0) * f, a.1 + (b.1 - a.1) * f);
-            g.line((w * a.0, h * a.1), (w * e.0, h * e.1), color([0xFF, 0xF3, 0xC8], 1.0), w * 0.035, t);
+            g.line((w * a.0, h * a.1), (w * e.0, h * e.1), color(BROWN, 1.0), w * 0.035, t);
         }
     };
     if crack > 0.0 { line(g, &main, (crack * 1.4).min(1.0)); }
@@ -574,15 +574,8 @@ pub fn icon(g: &mut Gfx, ic: Icon, x: f32, y: f32, c: Rgb, t: f32) {
     }
 }
 
-/// Paper, shade and ribbon colours of the gift wraps. The first six are plain; the others are for the seasons, in the order of the accessories file.
-const WRAPS: [(Rgb, Rgb, Rgb); 19] = [
-    ([0xE5, 0x48, 0x4D], [0xB8, 0x2F, 0x36], [0xF2, 0xC9, 0x4C]),
-    ([0x2F, 0x6F, 0xED], [0x1F, 0x4F, 0xC0], [0xFF, 0xFF, 0xFF]),
-    ([0x2F, 0xB3, 0x6D], [0x1F, 0x86, 0x50], [0xE5, 0x48, 0x4D]),
-    ([0x8E, 0x6B, 0xE8], [0x6B, 0x4A, 0xC4], [0xF9, 0xD8, 0x4A]),
-    ([0xFF, 0x8F, 0xB8], [0xD9, 0x63, 0x92], [0xFF, 0xFF, 0xFF]),
-    ([0xF2, 0x80, 0x1F], [0xC6, 0x62, 0x10], [0x2F, 0x6F, 0xED]),
-    // natal, anonovo, reis, namorados, carnaval, pai, abril, pascoa, mae, santos, verao, halloween, smartinho
+/// Paper, shade and ribbon colours of the seasonal wraps, in the order of the accessories file (natal, anonovo, reis, namorados, carnaval, pai, abril, pascoa, mae, santos, verao, halloween, smartinho).
+const SEASON_WRAPS: [(Rgb, Rgb, Rgb); 13] = [
     ([0xC6, 0x2F, 0x3A], [0x8F, 0x1F, 0x29], [0x2F, 0xB3, 0x6D]),
     ([0x1F, 0x2F, 0x66], [0x14, 0x20, 0x48], [0xF2, 0xC9, 0x4C]),
     ([0xF2, 0xC9, 0x4C], [0xD9, 0xA5, 0x20], [0xE5, 0x48, 0x4D]),
@@ -597,12 +590,67 @@ const WRAPS: [(Rgb, Rgb, Rgb); 19] = [
     ([0xF2, 0x80, 0x1F], [0xC6, 0x62, 0x10], [0x2B, 0x2B, 0x33]),
     ([0xA2, 0x5C, 0x28], [0x7A, 0x44, 0x18], [0xF2, 0xC9, 0x4C]),
 ];
-/// How many plain wraps there are. Wrap numbers from here on belong to the seasons.
-pub const GIFT_WRAPS: usize = 6;
-/// How many wraps there are in all (plain and seasonal).
-pub const ALL_WRAPS: usize = WRAPS.len();
 /// Which small picture decorates each seasonal wrap: 0 star, 1 heart, 2 dots, 3 egg, 4 pumpkin, 5 sun, 6 flower, 7 leaf, 8 crown.
 const EMBLEMS: [u8; 13] = [0, 2, 8, 1, 2, 0, 6, 3, 6, 2, 5, 4, 7];
+
+/// What a wrap looks like: three colours, the pattern (0 plain, 1 and 2 stripes, 3 dots, 4 checks, 5 diamonds),
+/// the pattern colour with its strength (0 to 1) and the seasonal picture (-1 for none).
+pub struct WrapStyle { pub paper: Rgb, pub shade: Rgb, pub ribbon: Rgb, pub pattern: u8, pub pat: Rgb, pub pat_a: f32, pub emblem: i8 }
+
+const SEASON_BITS: usize = 5;
+/// Makes a wrap code from a random seed and a season number (None for no season).
+pub fn wrap_code(seed: usize, season: Option<usize>) -> usize { (seed << SEASON_BITS) | season.map_or(0, |s| s + 1) }
+/// The season number inside a wrap code.
+pub fn wrap_season(code: usize) -> Option<usize> { (code & 31).checked_sub(1) }
+
+/// A mixed whole number from a seed and a step number, always 0 or more. Same maths as the Android app.
+fn mix(seed: usize, k: i32) -> i32 {
+    let mut h = (seed as u32 as i32).wrapping_mul(0x9E3779B1u32 as i32).wrapping_add(k.wrapping_mul(0x85EBCA6Bu32 as i32)) as u32;
+    h ^= h >> 15; h = h.wrapping_mul(0x2C1B3C6D); h ^= h >> 12;
+    (h & 0x7FFF_FFFF) as i32
+}
+
+/// Turns hue (0 to 360), saturation and value (0 to 1) into a colour.
+fn hsv(h: f32, s: f32, v: f32) -> Rgb {
+    let c = v * s; let hh = (h % 360.0) / 60.0;
+    let x = c * (1.0 - (hh % 2.0 - 1.0).abs()); let m = v - c;
+    let (r, g, b) = match hh as i32 { 0 => (c, x, 0.0), 1 => (x, c, 0.0), 2 => (0.0, c, x), 3 => (0.0, x, c), 4 => (x, 0.0, c), _ => (c, 0.0, x) };
+    let ch = |f: f32| ((f + m) * 255.0 + 0.5).clamp(0.0, 255.0) as u8;
+    [ch(r), ch(g), ch(b)]
+}
+
+/// The look of a wrap code: a seasonal one keeps its season colours and picture; the others get random colours, ribbon and pattern.
+pub fn wrap_style(code: usize) -> WrapStyle {
+    let seed = code >> SEASON_BITS;
+    let u = |k: i32| (mix(seed, k) % 1000) as f32 / 1000.0;
+    if let Some(sea) = wrap_season(code).filter(|s| *s < SEASON_WRAPS.len()) {
+        let (paper, shade, ribbon) = SEASON_WRAPS[sea];
+        return WrapStyle { paper, shade, ribbon, pattern: [0u8, 1, 3][(mix(seed, 3) % 3) as usize], pat: [255, 255, 255], pat_a: 0x38 as f32 / 255.0, emblem: EMBLEMS[sea] as i8 };
+    }
+    let h = u(1) * 360.0; let sat = 0.5 + 0.35 * u(4); let v = 0.82 + 0.15 * u(5);
+    let paper = hsv(h, sat, v); let shade = hsv(h, (sat + 0.1).min(1.0), v * 0.78);
+    let ribbon = match mix(seed, 2) % 3 { 0 => hsv((h + 180.0) % 360.0, 0.65, 0.95), 1 => [255, 255, 255], _ => [0xF2, 0xC9, 0x4C] };
+    let (pat, pat_a) = if mix(seed, 6) % 2 == 0 { ([255, 255, 255], 0x66 as f32 / 255.0) } else { (shade, 0x59 as f32 / 255.0) };
+    WrapStyle { paper, shade, ribbon, pattern: (mix(seed, 3) % 6) as u8, pat, pat_a, emblem: -1 }
+}
+
+/// Draws a pattern inside the rectangle (x, y, w, h) of a present, in the 100 x 100 space.
+fn wrap_pattern(g: &mut Gfx, base: Transform, kind: u8, (x, y, w, h): (f32, f32, f32, f32), c: tiny_skia::Color) {
+    let rect = |g: &mut Gfx, rx: f32, ry: f32, rw: f32, rh: f32| { if let Some(r) = tiny_skia::Rect::from_xywh(rx, ry, rw, rh) { g.path(&PathBuilder::from_rect(r), base, Some(c), None, false); } };
+    match kind {
+        1 => { let n = 6; let sw = w / n as f32; for i in (1..n).step_by(2) { rect(g, x + i as f32 * sw, y, sw, h); } }
+        2 => { let n = ((h / 8.0) as i32).max(2); let sh = h / n as f32; for i in (1..n).step_by(2) { rect(g, x, y + i as f32 * sh, w, sh); } }
+        3 => { let cols = 7; let rows = ((h / 11.0) as i32).max(1); let (cw, ch) = (w / cols as f32, h / rows as f32);
+            for j in 0..rows { for i in 0..cols { let mut cx = x + (i as f32 + 0.5 + if j % 2 == 1 { 0.5 } else { 0.0 }) * cw; if cx > x + w { cx -= w; }
+                if let Some(p) = PathBuilder::from_circle(cx, y + (j as f32 + 0.5) * ch, cw.min(ch) * 0.22) { g.path(&p, base, Some(c), None, false); } } } }
+        4 => { let cols = 8; let rows = ((h / 9.0) as i32).max(1); let (cw, ch) = (w / cols as f32, h / rows as f32);
+            for j in 0..rows { for i in 0..cols { if (i + j) % 2 == 1 { rect(g, x + i as f32 * cw, y + j as f32 * ch, cw, ch); } } } }
+        5 => { let cols = 5; let rows = ((h / 14.0) as i32).max(1); let (cw, ch) = (w / cols as f32, h / rows as f32); let r = cw.min(ch) * 0.36;
+            for j in 0..rows { for i in 0..cols { let (cx, cy) = (x + (i as f32 + 0.5) * cw, y + (j as f32 + 0.5) * ch);
+                g.path(&poly(&[(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)]), base, Some(c), None, false); } } }
+        _ => {}
+    }
+}
 
 /// Draws a small yellow star with five points (the special button of the wardrobe).
 pub fn gold_star(g: &mut Gfx, cx: f32, cy: f32, r: f32) {
@@ -633,7 +681,8 @@ fn emblem(g: &mut Gfx, base: Transform, kind: u8, cx: f32, cy: f32, a: f32) {
 /// A present drawn in the square at (x, y). `shake` is a tilt in degrees, `loose` (0 to 1) how much the bow
 /// has come undone, `open_t` the seconds since it opened (negative while it is closed). `locked` draws it in grey.
 pub fn gift(g: &mut Gfx, x: f32, y: f32, size: f32, wrap: usize, shake: f32, loose: f32, open_t: f32, locked: bool) {
-    let (paper, shade, ribbon) = if locked { ([0xC9, 0xCE, 0xD8], [0xA9, 0xB0, 0xBC], [0xE3, 0xE6, 0xEC]) } else { WRAPS[wrap % WRAPS.len()] };
+    let st = if locked { None } else { Some(wrap_style(wrap)) };
+    let (paper, shade, ribbon) = match &st { None => ([0xC9, 0xCE, 0xD8], [0xA9, 0xB0, 0xBC], [0xE3, 0xE6, 0xEC]), Some(s) => (s.paper, s.shade, s.ribbon) };
     let fade = if open_t > 0.9 { (1.0 - (open_t - 0.9) / 0.5).clamp(0.0, 1.0) } else { 1.0 };
     if fade <= 0.0 { return; }
     let outline = [0x7A, 0x5A, 0x3A];
@@ -646,10 +695,10 @@ pub fn gift(g: &mut Gfx, x: f32, y: f32, size: f32, wrap: usize, shake: f32, loo
     if let Some(p) = sh.finish() { g.path(&p, base, Some(color([0, 0, 0], 0.14 * fade)), None, false); }
     // body and its ribbon
     g.path(&Gfx::rrect_path(14.0, 46.0, 72.0, 46.0, 4.0), base, Some(pc), line, false);
+    if let Some(s) = st.as_ref().filter(|s| s.pattern != 0) { wrap_pattern(g, base, s.pattern, (16.0, 48.0, 68.0, 32.0), color(s.pat, s.pat_a * fade)); }
     g.path(&Gfx::rrect_path(14.0, 80.0, 72.0, 12.0, 4.0), base, Some(sc), None, false);
     g.path(&Gfx::rrect_path(44.0, 46.0, 12.0, 46.0, 0.0), base, Some(rc), None, false);
-    if !locked && wrap >= GIFT_WRAPS {
-        let k = EMBLEMS[(wrap - GIFT_WRAPS) % EMBLEMS.len()];
+    if let Some(k) = st.as_ref().filter(|s| s.emblem >= 0).map(|s| s.emblem as u8) {
         emblem(g, base, k, 30.0, 62.0, fade);
         emblem(g, base, k, 70.0, 62.0, fade);
     }
@@ -669,6 +718,7 @@ pub fn gift(g: &mut Gfx, x: f32, y: f32, size: f32, wrap: usize, shake: f32, loo
     let lf = if open_t >= 0.0 { (1.0 - open_t / 0.8).clamp(0.0, 1.0) * fade } else { fade };
     let (pc, sc, rc, oc) = (color(paper, lf), color(shade, lf), color(ribbon, lf), color(outline, lf));
     g.path(&Gfx::rrect_path(10.0, 32.0, 80.0, 16.0, 3.5), lt, Some(pc), Some((oc, 1.6)), false);
+    if let Some(s) = st.as_ref().filter(|s| s.pattern != 0) { wrap_pattern(g, lt, s.pattern, (12.0, 34.0, 76.0, 8.0), color(s.pat, s.pat_a * lf)); }
     g.path(&Gfx::rrect_path(10.0, 42.0, 80.0, 6.0, 3.0), lt, Some(sc), None, false);
     g.path(&Gfx::rrect_path(44.0, 32.0, 12.0, 16.0, 0.0), lt, Some(rc), None, false);
     let droop = loose * 28.0;
