@@ -1,0 +1,108 @@
+// Home screen: the mascot, the main buttons and the update notice.
+package app.almighty.game24
+
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.unit.dp
+import app.almighty.game24.engine.*
+import kotlinx.coroutines.delay
+import kotlin.random.Random
+
+/** Space between tiles on every screen. */
+val GAP = 12.dp
+
+/** The highest world the player has opened. */
+fun maxOpenTier(p: Progress) = (Tier.COUNT downTo 1).first { p.worldOpen(it) }
+
+/** The start screen: mascot to play with, the buttons that lead to every other screen and the update notice. */
+@Composable
+fun HomeScreen(p: Progress, update: app.almighty.game24.engine.Updates.Info?, onUpdate: (app.almighty.game24.engine.Updates.Info) -> Unit, onGo: (Screen) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val side = minOf(maxWidth - 48.dp, 360.dp)
+        val tile = (side - GAP) / 2
+        // Settings: tap for the settings, press and hold for the parents menu. The mascot is for playing with.
+        Tile(48.dp, Modifier.align(Alignment.TopEnd).padding(16.dp).size(48.dp), desc = tr("settings"), onLongClick = { onGo(Screen.Parents) }, onClick = { onGo(Screen.Settings) }) { GlyphIcon(Icon.Settings, C.text) }
+        Tile(48.dp, Modifier.align(Alignment.TopEnd).padding(end = 196.dp, top = 16.dp).size(48.dp), desc = tr("wardrobe"), onClick = { onGo(Screen.Wardrobe) }) { GlyphIcon(Icon.Hanger, C.text) }
+        Tile(48.dp, Modifier.align(Alignment.TopEnd).padding(end = 136.dp, top = 16.dp).size(48.dp), desc = tr("collection"), onClick = { onGo(Screen.Collection) }) { GlyphIcon(Icon.Egg, C.text) }
+        var cue by remember { mutableStateOf<Cue?>(null) }
+        // She chirps on her own on the home screen: soon after it opens, then every few seconds.
+        LaunchedEffect(Unit) {
+            delay(Random.nextLong(1200, 3000))
+            // Nobody touching: a few chirps, then she waits quietly.
+            repeat(5) {
+                Sounds.idle()
+                if (Random.nextInt(3) == 0) cue = Cue(listOf(Act.Smile, Act.Nod, Act.Crest, Act.Hop, Act.Wink).random())
+                delay(Random.nextLong(15000, 35000))
+            }
+        }
+        var muted by remember { mutableStateOf(p.muted) }
+        Tile(48.dp, Modifier.align(Alignment.TopEnd).padding(end = 76.dp, top = 16.dp).size(48.dp), desc = tr(if (muted) "sound_on" else "sound_off"), onClick = {
+            muted = !muted; p.setMuted(muted); Sounds.muted = muted
+            if (!muted) Sounds.play(app.almighty.game24.engine.Chirps.Kind.Piu)
+        }) { GlyphIcon(if (muted) Icon.Mute else Icon.Sound, C.text, active = false) }
+        if (update != null) {
+            Row(Modifier.align(Alignment.TopCenter).padding(top = 76.dp).height(44.dp).clip(RoundedCornerShape(24.dp)).background(Pal.Blue)
+                .clickable { onUpdate(update) }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Label(tr("update_available", update.version) + " · " + tr("update_get"), 14, FontWeight.SemiBold, Color.White)
+            }
+        }
+        Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Spacer(Modifier.weight(1f))
+            // Playing with her: a tap, a double tap, a long press and a stroke each get a different reaction.
+            Mascot(
+                160.dp, cue = cue,
+                modifier = Modifier.pointerInput(Unit) {
+                    detectTapGestures(
+                        onTap = { cue = Cue(listOf(Act.Wink, Act.Smile, Act.Hop, Act.Nod, Act.Giggle, Act.Wow).random()); Sounds.tap() },
+                        onDoubleTap = { cue = Cue(listOf(Act.Twirl, Act.Dance, Act.Bounce).random()); Sounds.delight() },
+                        onLongPress = { cue = Cue(Act.Nuzzle); Sounds.pet() },
+                    )
+                }.pointerInput(Unit) {
+                    var walked = 0f
+                    var last = 0L
+                    detectDragGestures(onDragStart = { walked = 0f }, onDrag = { change, amount ->
+                        change.consume()
+                        walked += amount.getDistance()
+                        val now = System.currentTimeMillis()
+                        if (walked > size.width * 0.8f && now - last > 900) {
+                            walked = 0f; last = now
+                            cue = Cue(listOf(Act.Nuzzle, Act.Hearts, Act.Giggle, Act.Smile).random()); Sounds.pet()
+                        }
+                    })
+                },
+            )
+            Label("24", 56, FontWeight.Bold, Pal.Blue)
+            Label(tr("seeds_fmt", p.totalSeeds()), 15, color = C.sub)
+            Spacer(Modifier.weight(1f))
+            Row(horizontalArrangement = Arrangement.spacedBy(GAP)) {
+                // Play: go to the first open game that is not complete, or to a free game when all are done.
+                Tile(tile, bg = Pal.Blue, borderColor = Pal.Blue, onClick = {
+                    var go: Screen? = null
+                    loop@ for (t in p.startTier..Tier.COUNT) for (l in 1..Worlds.of(t).games) {
+                        if (p.levelOpen(t, l) && p.seedsFor(t, l) < Worlds.SEEDS_PER_GAME) { go = Screen.Play(t, l, t * 100000L + l); break@loop }
+                    }
+                    onGo(go ?: Screen.Play(maxOpenTier(p), 0, System.nanoTime()))
+                }) { Label(tr("play"), 24, FontWeight.Bold, Color.White) }
+                Tile(tile, onClick = { onGo(Screen.Tabuada) }) { Label(tr("practice"), 20, FontWeight.SemiBold) }
+            }
+            Spacer(Modifier.height(GAP))
+            Row(horizontalArrangement = Arrangement.spacedBy(GAP)) {
+                Tile(tile, onClick = { onGo(Screen.Worlds) }) { Label(tr("worlds"), 20, FontWeight.SemiBold) }
+                Tile(tile, onClick = { onGo(Screen.Play(Random.nextInt(p.startTier, maxOpenTier(p) + 1), 0, System.nanoTime())) }) { Label(tr("free_play"), 20, FontWeight.SemiBold) }
+            }
+            Spacer(Modifier.height(16.dp))
+        }
+    }
+}

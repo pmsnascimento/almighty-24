@@ -1,0 +1,141 @@
+# Alterações / Changelog
+
+As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
+
+## 1.0.3
+
+**Português**
+- Adereços de épocas especiais: aparecem escondidos e só surgem cerca de um mês antes da data (Natal, Ano Novo, Dia de Reis, Dia dos Namorados, Carnaval, Dia do Pai, 25 de Abril, Páscoa, Dia da Mãe, Santos Populares, Verão, Halloween e S. Martinho), num botão novo "Especial" no Guarda-roupa. Nessas alturas, as prendas vêm embrulhadas com o papel da época. Agora há 125 adereços. Entre os novos: Natal (chifres de rena, bengala, luzes, boneco de neve, estrela), Carnaval (máscara, chapéu de bobo, serpentina, corneta, peruca), Páscoa (cesto, pintainho), Halloween (chapéu de bruxa, abóbora, fantasminha), verão (máscara de mergulho, melancia), Santos Populares (manjerico, sardinha), S. Martinho (castanhas), Dia dos Namorados (rosa), Dia de Reis (bolo-rei), Ano Novo (chapéu, estrelinha) e bolo de anos.
+- Frases da caturrinha reescritas só com tom positivo e em português de Portugal com expressões bem nossas, em todas as línguas.
+- Textos dos adereços novos e antigos mais naturais.
+- Documentação e fichas das lojas com foco no que o jogo oferece.
+- Ícones novos, mais bonitos, na app, no instalador e nas lojas (a caturra continua lá, agora com um céu de manhã e um selo 24).
+- As versões da Play e da Microsoft Store não têm ligações para fora da app.
+- O histórico de versões anteriores foi apagado: esta é a base do repositório.
+- Igual no Android, no Windows e no navegador.
+
+**English**
+- Accessories for special times of the year stay hidden and only appear about a month before the date (Christmas, New Year, Three Kings' Day, Valentine's Day, Carnival, Father's Day, Freedom Day, Easter, Mother's Day, Saints' Festivals, Summer, Halloween and St Martin's Day), in a new "Special" button in the Wardrobe. At those times, presents come wrapped in paper for the season. There are now 125 accessories. Among the new ones: Christmas (reindeer antlers, candy cane, lights, snowman, star), Carnival (mask, jester hat, streamer, party horn, wig), Easter (basket, chick), Halloween (witch hat, pumpkin, little ghost), summer (snorkel mask, watermelon), Saints' festivals (basil plant, sardine), St Martin's Day (chestnuts), Valentine's Day (rose), Epiphany (king cake), New Year (hat, sparkler) and a birthday cake.
+- The cockatiel's lines were rewritten with a positive tone only, and natural European Portuguese with local expressions, in every language.
+- Accessory texts, old and new, sound more natural.
+- Documentation and store listings now focus on what the game offers.
+- New, prettier icons in the app, the installer and the stores (the cockatiel is still there, now with a morning sky and a 24 badge).
+- The Play and Microsoft Store builds have no links to the outside.
+- The history of earlier versions was erased: this is the base of the repository.
+- The same on Android, Windows and the browser.
+
+## 1.0.1
+
+**Português**
+- Mais adereços: agora há 80 (eram 52). Há chapéus (pirata, viking, boné de hélice, auscultadores, orelhas de gato, corno de unicórnio, capacete de obras, pato de borracha, fita de desporto), coisas para a cara (nariz de palhaço, tapa-olho, óculos de natação e de aviador, barba branca, corações nas bochechas), para o pescoço (colar de conchas, máquina fotográfica, apito, estetoscópio, babete, pendente de diamante) e para a asa (guarda-chuva, taça de campeão, ursinho, avião de papel, notas de música, maçã, cenoura). Cada um tem nome e uma frase da caturrinha.
+- Desenhos mais fáceis de perceber: a máscara de herói, as sardas, a gravata e a mochila foram redesenhadas.
+- O presente já aberto fecha com facilidade: há um botão ✕, também se pode tocar fora da caixa ou usar "Continuar", e os botões aparecem mais cedo.
+- Textos e documentação corrigidos: os níveis chamam-se níveis (não mundos) e são caturrinhas e caturrinhos.
+- Igual no Android, no Windows e no navegador.
+
+**English**
+- More accessories: there are now 80 (there were 52). New hats (pirate, viking, propeller cap, headphones, cat ears, unicorn horn, hard hat, rubber duck, sweatband), face items (clown nose, eye patch, swim and aviator glasses, white beard, heart cheeks), neck items (shell necklace, camera, whistle, stethoscope, bib, diamond pendant) and wing items (umbrella, trophy, teddy bear, paper plane, music notes, apple, carrot). Each has a name and a line from the cockatiel.
+- Easier to understand: the hero mask, the freckles, the tie and the backpack were redrawn.
+- An opened present is easy to close: there is a ✕ button, you can also tap outside the box or use "Continuar", and the buttons appear sooner.
+- Texts and documentation fixed: levels are called levels (not worlds), and the cockatiels are girls and boys.
+- The same on Android, Windows and the browser.
+
+## 1.0.0
+
+**Português**
+- Preparação para a Google Play: versão `play` sem internet e sem procura de atualizações (a Play trata disso), nível de API 36, pacote `.aab`, ficha da loja, ícone, gráfico e capturas de ecrã em `store/play`, e guia em `docs/play-store.md`.
+- Ecrãs largos (tablets): o jogo fica centrado com largura máxima de 560 dp.
+- A política de privacidade passa a mencionar a versão da Google Play.
+- Primeira versão estável. Android, Windows (também na Microsoft Store) e navegador são iguais em ecrãs, textos, sons e regras.
+- Documentação nova e completa: o que a aplicação faz, arquitetura, testes e como construir. Fotografias de ecrã novas, do Android e do Windows.
+- Todos os testes correm com um só comando (`tools/test-all.sh`), no próprio computador. Não há CI online.
+- Código comentado por todo o lado, em inglês simples.
+- Correção: no Windows e no navegador, o ecrã "Sobre" mostrava a licença MIT por engano. Agora diz "Uso pessoal gratuito", como no Android.
+- Novos testes: os textos do Windows/navegador são iguais aos do Android, e o português e o inglês têm as mesmas chaves, sem nenhuma vazia.
+
+**English**
+- Google Play preparation: a `play` build with no internet and no update check (Play handles that), API level 36, `.aab` bundle, store listing, icon, graphic and screenshots in `store/play`, and a guide in `docs/play-store.md`.
+- Wide screens (tablets): the game stays centred with a maximum width of 560 dp.
+- The privacy policy now mentions the Google Play version.
+- First stable release. Android, Windows (also on the Microsoft Store) and the browser are the same in screens, texts, sounds and rules.
+- New, complete documentation: what the app does, architecture, testing and how to build. New screenshots from Android and Windows.
+- All tests run with one command (`tools/test-all.sh`) on your own machine. There is no online CI.
+- Code is commented everywhere, in simple English.
+- Fix: on Windows and in the browser the About screen showed the MIT licence by mistake. It now says "Free for personal use", as on Android.
+- New tests: the Windows/browser texts equal the Android ones, and Portuguese and English have the same keys, none empty.
+
+## 0.9.4
+
+**Português**
+- Ronda de qualidade. Quando ninguém toca no ecrã, a caturra pia e pensa em voz alta só umas quantas vezes e depois fica quieta até haver um toque (poupa bateria e ouvidos). Também deixa de cantar sozinha ao fim de um minuto e meio sem toques.
+- Contagem de sementes: ao repetir um jogo com ajuda, o ecrã de vitória mostra as sementes que o jogo realmente tem (nunca menos). Números de sementes alterados num ficheiro de progresso são trazidos de volta ao máximo permitido.
+- O código ficou dividido em módulos mais pequenos (um por ecrã) no Windows/navegador e no Android. Nada muda para quem joga.
+- Novos testes: toques aleatórios em todos os ecrãs (sem falhas), a caturra a ficar quieta sozinha e os limites das sementes.
+
+**English**
+- Quality round. When nobody touches the screen, the cockatiel chirps and thinks out loud only a few times and then waits quietly until the next touch (saves battery and ears). She also stops singing on her own after a minute and a half without touches.
+- Seed count: when a game is replayed with help, the win screen shows the seeds the game really holds (never fewer). Seed numbers changed in a progress file are brought back to the allowed maximum.
+- The code is now split into smaller modules (one per screen) on Windows/browser and on Android. Nothing changes for the player.
+- New tests: random taps on every screen (no crashes), the cockatiel going quiet by herself, and the seed limits.
+
+## 0.9.3
+
+**Português**
+- O ovo já não chilreia quando se toca nele: faz um estalido de casca a rachar. A caturra só se alegra depois de o ovo abrir. O número de toques continua sorteado, entre 5 e 12.
+- Os adereços e os presentes também deixaram de fazer a caturra piar: vestir, tirar ou tocar num presente faz só o ruído do tecido ou do papel.
+- O ícone do Guarda-roupa é agora um cabide, mais fácil de perceber.
+- No Guarda-roupa, as setas deram lugar a um deslize do dedo para o lado para trocar de caturra. Uns pontos mostram quantas há e qual está a ser vista. De vez em quando a caturra espreita para o lado, pia e diz uma frase (há 10) a sugerir que se deslize.
+- Quando nasce uma caturra nova e se escolhe como mascote, agora há resposta: o botão muda para "Já é a tua mascote!", a caturra faz corações e pia de contente. Na Coleção, escolher outra caturra mostra um aviso e também pia.
+- Igual no Android, no Windows e no navegador.
+
+**English**
+- The egg no longer chirps when it is tapped: it makes the click of a shell cracking. The cockatiel is only glad after the egg opens. The number of taps is still random, between 5 and 12.
+- Accessories and presents no longer make the cockatiel chirp either: putting on, taking off or tapping a present makes only the sound of cloth or paper.
+- The Wardrobe icon is now a clothes hanger, easier to understand.
+- In the Wardrobe, the arrows are gone: swipe sideways to change the cockatiel. Dots show how many there are and which one is on. From time to time she peeks to the side, peeps and says a line (there are 10) that suggests swiping.
+- When a new cockatiel hatches and is chosen as the mascot, there is now an answer: the button changes to "She is your mascot now!", she makes hearts and chirps happily. In the Collection, choosing another cockatiel shows a notice and she chirps too.
+- The same on Android, Windows and in the browser.
+
+## 0.9.2
+
+**Português**
+- Muitos mais acessórios: 52 no total, para a cabeça (gorros, bonés, chapéus, coroas, orelhas de coelho…), a cara (óculos de vários feitios, máscara, bigode, sardas…), o pescoço (gravatas, cachecol, medalha, colares…) e a asa (lápis, régua, livro, mochila, lupa, calculadora, balão, girassol…).
+- Na Tabuada, a cada 10 a 20 respostas certas seguidas, aparece um presente. Toca-se no presente 3 a 6 vezes para o desembrulhar: abana, o laço desfaz-se, a tampa voa num chuveiro de papelinhos e o acessório sobe da caixa.
+- Novo Guarda-roupa (ícone do chapéu no início): cada caturra tem a sua roupa, com uma coisa em cada sítio (cabeça, cara, pescoço, asa). Escolhe-se a caturra, o sítio e o acessório, e ela reage. Os que ainda faltam aparecem como presentes fechados.
+- Textos revistos: já não aparece "tabela", só "tabuada" e "contas". Outras frases mais próprias de uma caturra, e uma frase nova para cada acessório.
+- Igual no Android, no Windows e no navegador.
+
+**English**
+- Many more accessories: 52 in total, for the head (woolly hats, caps, hats, crowns, bunny ears…), the face (glasses of many shapes, a mask, a moustache, freckles…), the neck (ties, a scarf, a medal, necklaces…) and the wing (pencil, ruler, book, backpack, magnifier, calculator, balloon, sunflower…).
+- In the times table, after 10 to 20 right answers in a row, a present shows up. Tap it 3 to 6 times to unwrap it: it shakes, the bow comes undone, the lid flies off in a burst of paper and the accessory rises out of the box.
+- New Wardrobe (hat icon on the home screen): each cockatiel has her own clothes, one thing in each place (head, face, neck, wing). Pick the cockatiel, the place and the accessory, and she reacts. The ones still missing show as closed presents.
+- Texts reviewed: no more literal "table" wording, only natural Portuguese and English. More bird-like lines, and a new line for every accessory.
+- The same on Android, Windows and in the browser.
+
+## 0.9.1
+
+**Português**
+- Caturrinha ou caturrinho, à escolha nas Definições (caturrinha por defeito): os textos passam para o masculino e o piu fica um pouco mais grave.
+- Acessórios para vestir (laço, chapéu alto, coroa, óculos, flor, chapéu de festa, óculos de sol e gravata-borboleta): ganham-se na Tabuada, a cada 10 a 20 respostas certas seguidas (o número é sorteado). Vestem-se na coleção.
+- Os ovos são agora um mistério: mexem-se, e a cada toque racham um pouco mais. Abrem entre 5 e 12 toques, com uma animação a mostrar a caturra nova.
+- A caturra estica menos ao saltar.
+- Igual no Android, no Windows e no navegador.
+
+**English**
+- Girl or boy cockatiel, your choice in Settings (girl by default): the texts change to the masculine forms and the chirps are a little lower.
+- Accessories to wear (bow, top hat, crown, glasses, flower, party hat, sunglasses and bow tie): earned in the times table, every 10 to 20 right answers in a row (the number is random). You put them on in the collection.
+- Eggs are now a mystery: they move, and each tap cracks them a bit more. They open after 5 to 12 taps, with an animation that shows the new cockatiel.
+- She stretches less when she jumps.
+- The same on Android, Windows and in the browser.
+
+## 0.9.0
+
+**Português**
+- Primeira versão pública do Almighty 24: jogo do 24 e Tabuada para crianças, em português de Portugal e inglês, com a caturra, 48 festas de vitória, sons e atualização pela app.
+- Também se joga no navegador, sem instalar, igual às apps (ver o README).
+- Licença: uso pessoal gratuito; não é permitido uso comercial nem copiar o código.
+
+**English**
+- First public version of Almighty 24: the game of 24 and a times table game for children, in European Portuguese and English, with the cockatiel, 48 win parties, sounds and in-app updates.
+- Also playable in the browser, with nothing to install, the same as the apps (see the README).
+- Licence: free for personal use; no commercial use and no copying of the code.

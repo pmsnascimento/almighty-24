@@ -1,0 +1,23 @@
+[package]
+name = "almighty24-web"
+version = "1.0.3"
+edition = "2021"
+license-file = "../LICENSE"
+description = "Almighty 24 in the browser"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+almighty24 = { path = "../windows" }
+wasm-bindgen = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = false
+
+# This crate is built on its own, not as a part of the Windows crate.
+[workspace]

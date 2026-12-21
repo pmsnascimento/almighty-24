@@ -1,0 +1,15 @@
+.gradle/
+build/
+local.properties
+*.keystore
+*.jks
+.idea/
+CLAUDE.md
+AGENTS.md
+.claude/
+.mcp.json
+app/build/shots/
+windows/target/
+web/dist/
+web/target/
+store/out/

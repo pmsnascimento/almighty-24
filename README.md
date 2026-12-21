@@ -1,0 +1,238 @@
+# Almighty 24 🐦
+
+<p align="center"><img src="docs/screenshots/launcher-icon.png" width="120" alt="Caturrinha"></p>
+
+**Português** · [English below](#english)
+
+## O que é?
+
+Um jogo de cartas para aprender a fazer contas! Tens **quatro cartas com números** e tens de chegar ao **24**, juntando as cartas com **+ − × ÷**.
+
+Uma caturrinha simpática joga contigo. Ela fica contente quando acertas, anima-te a tentar outra vez, pensa em voz alta e canta quando ganhas. É sempre simpática! Em vez de voz falada, ela fala em balões de texto e com pios de passarinho.
+
+<p align="center">
+<img src="docs/screenshots/android-home-light.png" width="200" alt="Início">
+<img src="docs/screenshots/android-play.png" width="200" alt="A jogar">
+<img src="docs/screenshots/android-win.png" width="200" alt="Ganhaste!">
+</p>
+
+## Como se joga?
+
+1. Toca numa carta, depois numa conta (+ − × ÷), depois noutra carta.
+2. As duas cartas juntam-se numa só. Repete até sobrar uma carta.
+3. Se der **24**, ganhaste! 🎉
+
+- **Desfazer** volta um passo atrás e **Recomeçar** põe as cartas como estavam. Os dois são grátis, sempre.
+- **Ajuda** (uma por jogo): responde a uma pergunta da tabuada e a caturrinha mostra um bom passo seguinte. Se o 24 já não der, ela sugere desfazer.
+- As divisões que não dão certo ficam em fração (por exemplo 8/3), nunca arredondadas.
+- Jogas ao teu ritmo, com todo o tempo do mundo, e podes tentar quantas vezes quiseres.
+- Os jogos são criados por um algoritmo: nunca são iguais e ficam mais difíceis aos poucos (10 graus de dificuldade). A caturrinha reage ao que está mesmo certo ou errado nas cartas, não a uma resposta guardada.
+
+<p align="center">
+<img src="docs/screenshots/windows-help.png" width="200" alt="Pergunta da ajuda">
+<img src="docs/screenshots/android-play-curious.png" width="200" alt="A caturrinha curiosa">
+</p>
+
+## Sementes, ovos e caturrinhas e caturrinhos
+
+- Cada jogo dá até **3 sementes** 🌻 (3 sem ajuda, 2 com ajuda). Repetir um jogo nunca tira sementes.
+- Há **22 níveis** e cada nível é um **ovo** com 6 jogos (12 nos quatro últimos níveis, os de metal). Quanto mais avanças, mais difíceis são os jogos (10 graus de dificuldade). Com 90% das sementes de um nível já podes passar ao seguinte.
+- Com todas as sementes, o ovo **choca**! É um **ovo misterioso**: toca nele muitas vezes (o número é sorteado, entre 5 e 12). Cada toque faz o estalido da casca a rachar e só depois de abrir é que a caturrinha se alegra.
+- Há **23 caturrinhas e caturrinhos** para colecionar: a lutina (a primeira), 18 cores diferentes e as de **bronze, prata, ouro e platina**. Quando nasce uma nova, podes escolhê-la como **mascote**: o botão muda para "Já é a tua mascote!", e ela faz corações e pia de contente. Na Coleção também se troca de mascote.
+- Podes escolher caturrinha (menina) ou caturrinho (menino) nas Definições. Os textos e a voz mudam.
+
+<p align="center">
+<img src="docs/screenshots/android-worlds.png" width="200" alt="Níveis">
+<img src="docs/screenshots/android-eggs.png" width="200" alt="Jogos de um ovo">
+<img src="docs/screenshots/android-collection.png" width="200" alt="As caturrinhas e caturrinhos">
+</p>
+<p align="center">
+<img src="docs/screenshots/windows-egg.png" width="200" alt="Ovo misterioso">
+<img src="docs/screenshots/windows-hatch.png" width="200" alt="Nasceu uma caturrinha">
+</p>
+
+## Tabuada
+
+Gostas de contas? Treina a **tabuada** num jogo sem fim, sem sementes, sem ajuda e sem pressa. A caturrinha sabe que é outro jogo e fala das tabuadas, com muitas frases diferentes. De 10 em 10 respostas certas há uma festa. Com 10 a 20 respostas certas seguidas aparece um **presente**: toca nele (3 a 6 vezes) para o desembrulhar.
+
+<p align="center">
+<img src="docs/screenshots/android-tabuada.png" width="200" alt="Tabuada">
+<img src="docs/screenshots/windows-gift.png" width="200" alt="Presente">
+</p>
+
+## Guarda-roupa
+
+Há **125 acessórios** (chapéus, óculos, laços, colares, lápis, régua, livro e muito mais) e cada um se ganha num presente. Alguns só aparecem na época certa (Natal, Carnaval, Páscoa, Halloween, Santos Populares e mais), cerca de um mês antes da data, num botão **Especial** do Guarda-roupa, e as prendas dessa altura vêm embrulhadas com o papel da época. No **Guarda-roupa** (o ícone do cabide no início) cada caturrinha veste o que quiser: uma coisa na cabeça, uma na cara, uma ao pescoço e uma na asa. **Desliza o dedo para o lado** para trocar de caturrinha ou caturrinho (uns pontos mostram em qual estás). De vez em quando ela espreita para o lado, pia e sugere que deslizes. Vestir, tirar e desembrulhar fazem só um ruído suave, sem pios.
+
+<p align="center">
+<img src="docs/screenshots/android-wardrobe.png" width="200" alt="Guarda-roupa">
+<img src="docs/screenshots/windows-wardrobe.png" width="200" alt="Deslizar para trocar de caturrinha ou caturrinho">
+<img src="docs/screenshots/android-dressed.png" width="200" alt="Caturrinhas e caturrinhos vestidos">
+</p>
+<p align="center"><img src="docs/screenshots/android-accessories.png" width="420" alt="Os 125 acessórios"></p>
+
+<p align="center"><img src="docs/screenshots/android-special.png" width="200" alt="O botão Especial do Guarda-roupa"> <img src="docs/screenshots/windows-special.png" width="200" alt="Special button in the Wardrobe"></p>
+
+## Sons
+
+Os pios, os cantos e as festas são sons de passarinho criados na hora (12 tipos, mais o estalido do ovo e o ruído dos adereços), por isso nunca se repetem. Há um botão para **silenciar** ao lado das Definições. Quando ninguém toca no ecrã, a caturrinha só pia e fala sozinha umas poucas vezes e depois fica quieta (poupa bateria). Não há voz falada.
+
+## Definições e temas
+
+Tema automático, claro, escuro e AMOLED. Língua automática, Português (Portugal) ou inglês. Caturrinha ou caturrinho. Procurar versões novas ligado ou desligado.
+
+<p align="center">
+<img src="docs/screenshots/android-home-dark.png" width="200" alt="Tema escuro">
+<img src="docs/screenshots/android-settings.png" width="200" alt="Definições">
+<img src="docs/screenshots/windows-about.png" width="200" alt="Sobre">
+</p>
+
+## Para os pais
+
+- Sem anúncios, sem contas, sem compras, sem recolha de dados. O progresso fica no aparelho, num ficheiro só.
+- **Menu dos pais:** manter premido o botão das Definições e responder a uma conta. Tem o tema, mostrar soluções (desligado por defeito), a dificuldade inicial e apagar o progresso.
+- A única ligação à internet é a verificação diária de versões novas deste repositório (pode ser desligada nas Definições). Não envia dados.
+- Português de Portugal e inglês. Funciona sem internet.
+
+<p align="center"><img src="docs/screenshots/windows-parents.png" width="200" alt="Menu dos pais"></p>
+
+## Onde jogar
+
+- **Android:** descarrega o `.apk` na página de [Releases](../../releases).
+- **Windows:** descarrega o `.exe` em [Releases](../../releases): um ficheiro pequeno, sem instalação. A caturrinha tem a sua própria barra de título. Atualiza-se sozinho (confirma o SHA-256) quando há versão nova. Também há uma versão para a **Microsoft Store**, que é atualizada pela própria loja.
+- **Navegador:** **https://pmsnascimento.github.io/almighty-24/**. É o mesmo jogo. No Edge ou no Chrome, usa **Instalar aplicação** no menu para ficar com um ícone; funciona sem internet. O progresso fica só nesse navegador.
+
+<p align="center">
+<img src="docs/screenshots/windows-home.png" width="170" alt="Windows">
+<img src="docs/screenshots/windows-play.png" width="170" alt="Windows">
+<img src="docs/screenshots/windows-hatch.png" width="170" alt="Windows">
+</p>
+
+## Licença
+
+Todos os direitos reservados. Uso pessoal gratuito. Ver [LICENSE](LICENSE).
+
+---
+
+<a id="english"></a>
+
+## English
+
+# Almighty 24 🐦
+
+A card game that makes maths fun! You get **four number cards** and you must reach **24** by joining them with **+ − × ÷**. A friendly cockatiel plays with you: she cheers when you do well, cheers you on to try again, thinks out loud and sings when you win. She is always kind! Instead of a spoken voice, she talks in text bubbles and bird chirps.
+
+### How to play
+
+1. Tap a card, then an operation (+ − × ÷), then another card.
+2. The two cards become one. Keep going until one card is left.
+3. If it is **24**, you win! 🎉
+
+- **Undo** goes one step back and **Restart** puts the cards back as they were. Both are free, always.
+- **Help** (one per game): answer a times-table question and the cockatiel shows a good next step. If 24 can no longer be reached, she suggests Undo.
+- Divisions that do not come out whole stay as fractions (for example 8/3), never rounded.
+- You play at your own pace, with all the time in the world, and can try as many times as you like.
+- Games are made by an algorithm, so they are never the same and slowly get harder (10 difficulty steps). The cockatiel reacts to what is really right or wrong on the table, not to a stored answer.
+
+### Seeds, eggs and cockatiels
+
+- Every game gives up to **3 seeds** 🌻 (3 without help, 2 with help). Replaying a game never takes seeds away.
+- There are **22 levels** and each level is an **egg** with 6 games (12 in the last four levels, the metal ones). The further you go, the harder the games get (10 difficulty steps). With 90% of a level's seeds you can already go to the next one.
+- With all the seeds the egg **hatches**! It is a **mystery egg**: tap it many times (the number is random, between 5 and 12). Every tap makes the click of a shell cracking, and only after it opens is the cockatiel glad.
+- There are **23 cockatiels** to collect (girls and boys): the lutino (the first one), 18 different colours, and **bronze, silver, gold and platinum** ones. When a new one hatches you can choose her as your **mascot**: the button changes to "Já é a tua mascote!" (She is your mascot now!), and she shows hearts and chirps happily. You can also change the mascot in the Collection.
+- In Settings you can choose a girl or a boy cockatiel. The texts and the voice change.
+
+### Times table
+
+Like sums? Practise the **times table** in an endless game with no seeds, no help and no rush. The cockatiel knows it is a different game and talks about the tables, with many different phrases. Every 10 right answers there is a party. After 10 to 20 right answers in a row a **present** appears: tap it (3 to 6 times) to unwrap it.
+
+### Wardrobe
+
+There are **125 accessories** (hats, glasses, bows, necklaces, a pencil, a ruler, a book and much more), and each one is won in a present. Some only show up at the right time of year (Christmas, Carnival, Easter, Halloween, Saints' Festivals and more), about a month before the date, in a **Special** button in the Wardrobe, and the presents of that time come wrapped in paper for the season. In the **Wardrobe** (the hanger icon on the home screen) each cockatiel wears what you like: one thing on the head, one on the face, one on the neck and one on the wing. **Swipe sideways** to change the cockatiel (dots show which one you are on). From time to time she peeks to the side, chirps and suggests the swipe. Wearing, removing and unwrapping make only a soft rustle, no chirps.
+
+### Sounds
+
+The chirps, songs and cheers are bird sounds made on the spot (12 kinds, plus the egg crack and the rustle of props), so they never repeat. A **mute** button sits next to Settings. When nobody touches the screen she chirps and talks to herself only a few times and then goes quiet (it saves battery). There is no spoken voice.
+
+### Settings and themes
+
+Automatic, light, dark and AMOLED themes. Language: automatic, European Portuguese or English. Girl or boy cockatiel. Check for new versions on or off.
+
+### For parents
+
+- No ads, no accounts, no purchases, no data collected. Progress stays on the device, in one file.
+- **Parents menu:** press and hold the Settings button and answer a sum. It holds the theme, show solutions (off by default), the starting difficulty and erase progress.
+- The only internet use is a daily check for a new version of this repository (it can be turned off in Settings). It sends no data.
+- European Portuguese and English. It works offline.
+
+### Where to play
+
+- **Android:** download the `.apk` from [Releases](../../releases).
+- **Windows:** download the `.exe` from [Releases](../../releases): one small file, no install. The cockatiel draws her own title bar. It updates itself (SHA-256 checked) when a new version exists. There is also a **Microsoft Store** build, which the Store updates.
+- **Browser:** **https://pmsnascimento.github.io/almighty-24/**. It is the same game. In Edge or Chrome use **Install app** in the menu to get an icon; it works offline. Progress is kept only in that browser.
+
+### Licence
+
+All rights reserved. Free for personal use. See [LICENSE](LICENSE).
+
+---
+
+## For developers
+
+The technical part is in English.
+
+### Layout
+
+| Folder | What it holds |
+|---|---|
+| `engine/` | Kotlin game logic: exact fractions, solver, difficulty score, tiers, seeded generator, game state, hints, times-table questions, phrases, chirp synthesis. No Android classes. |
+| `common/` | Jetpack Compose app code (one file for each screen), plus the shared data: interface texts (`resources/strings`) and the accessory list. |
+| `app/` | The Android shell (manifest, icons, build files, screenshot tests). |
+| `windows/` | Rust crate: the same engine and screens, drawn with `tiny-skia`; the Windows program (`winit`) and the library used by the browser. |
+| `web/` | The browser version: the Rust library compiled to WebAssembly, plus a thin page (`site/`) with offline support. |
+| `store/` | Store builds: Microsoft Store (manifest template, logos, listing, packing script) and Google Play (`store/play`: listing texts, graphics, screenshots). |
+| `levels/` | The content pack, its schema, validator and the test vectors. |
+| `docs/` | `app-spec.md` (what the app does), `architecture.md`, `testing.md`, `content-packs.md`, research notes, screenshots. |
+| `tools/` | `test-all.sh` (all tests) and `build-web.sh`. |
+
+Read [docs/architecture.md](docs/architecture.md) for how the parts fit together.
+
+### Test everything
+
+```
+sh tools/test-all.sh              # content packs, Android and Windows/web tests
+sh tools/test-all.sh --no-android # without the Android part
+```
+
+Needs JDK 17+, the Android SDK, `gradle`, Rust and `python3`. The tests include engine unit tests in Kotlin and Rust, regression tests that keep the Kotlin and Rust code equal (shared puzzle vectors, text parity, pinned sound lengths), random-tap robustness tests and screenshot tests of every screen. No online CI is used: everything runs on your machine. See [docs/testing.md](docs/testing.md).
+
+### Build
+
+```
+# Android (JDK 17+, Android SDK platform 35)
+gradle :app:assembleDirectRelease            # unsigned APK for GitHub Releases (checks for updates)
+gradle :app:bundlePlayRelease                # unsigned bundle for Google Play (no internet, no update check)
+gradle :app:recordRoborazziDebug             # screenshots in app/build/shots
+
+# Windows (Rust)
+cd windows && cargo build --release          # the program
+cd windows && cargo build --release --features store   # Microsoft Store build
+cd windows && cargo test --release           # tests, screenshots in windows/target/shots
+
+# Browser (needs the wasm32-unknown-unknown target and wasm-bindgen-cli)
+sh tools/build-web.sh                        # result in web/dist
+```
+
+The APK is signed and the Store package is packed outside this repository, with keys that are not stored here.
+
+### Privacy
+
+Progress is stored on the device in one JSON file (atomic write, backup copy). The only network use is the daily check of the latest release of this repository (can be turned off in Settings). No data is sent; there is no report form or telemetry, so children cannot send anything by mistake.
+
+### Updates
+
+Android and Windows ask `api.github.com` for the latest release of this repository. Android shows a banner and opens the download in the browser. Windows downloads the new `.exe`, checks its SHA-256 against `SHA256SUMS.txt` from the same release, swaps the file and restarts. Only links inside this repository are accepted. The Store build never checks, and the browser version updates through its service worker.
+
+### More
+
+[Changelog](CHANGELOG.md) · [App spec](docs/app-spec.md) · [Architecture](docs/architecture.md) · [Testing](docs/testing.md) · [Google Play](docs/play-store.md) · [Content packs](docs/content-packs.md) · [Research](docs/research.md)

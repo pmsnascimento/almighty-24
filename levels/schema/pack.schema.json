@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Almighty 24 content pack, schema 1",
+  "type": "object",
+  "required": ["schema", "id", "version", "minApp", "engine"],
+  "properties": {
+    "schema": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]{1,32}$" },
+    "name": { "$ref": "#/$defs/text" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "minApp": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "engine": { "type": "integer", "minimum": 1, "description": "Version of the difficulty score. Apps skip packs with a newer engine." },
+    "languages": { "type": "object", "additionalProperties": { "type": "string" } },
+    "defaultSkin": { "type": "string" },
+    "seedsPerGame": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "tiers": { "type": "array", "items": { "$ref": "#/$defs/tier" } },
+    "skins": { "type": "array", "items": { "$ref": "#/$defs/skin" } },
+    "worlds": { "type": "array", "items": { "$ref": "#/$defs/world" } },
+    "perks": { "type": "array", "items": { "$ref": "#/$defs/perk" } },
+    "phrases": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": { "$ref": "#/$defs/phraseSet" } } },
+    "strings": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } }
+  },
+  "$defs": {
+    "text": { "type": "object", "additionalProperties": { "type": "string", "maxLength": 200 } },
+    "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "tier": {
+      "type": "object",
+      "required": ["id", "ops", "cards", "band"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "ops": { "type": "array", "items": { "enum": ["add", "sub", "mul", "div"] }, "minItems": 1 },
+        "cards": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 99 }, "minItems": 2, "maxItems": 2 },
+        "negative": { "type": "boolean" }, "fraction": { "type": "boolean" }, "pairShape": { "type": "boolean" },
+        "minSolutions": { "type": "integer", "minimum": 1 },
+        "band": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2 },
+        "sampled": { "type": "boolean" }
+      }
+    },
+    "skin": {
+      "type": "object",
+      "required": ["id", "name", "head", "crest", "cheek"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]{1,24}$" }, "name": { "$ref": "#/$defs/text" },
+        "head": { "$ref": "#/$defs/color" }, "crest": { "$ref": "#/$defs/color" }, "mask": { "anyOf": [{ "$ref": "#/$defs/color" }, { "type": "null" }] },
+        "cheek": { "$ref": "#/$defs/color" }, "outline": { "$ref": "#/$defs/color" }, "eye": { "$ref": "#/$defs/color" }, "metal": { "type": "boolean" }
+      }
+    },
+    "world": {
+      "type": "object",
+      "required": ["id", "tier", "name", "eggs"],
+      "properties": {
+        "id": { "type": "string" }, "tier": { "type": "integer", "minimum": 1 }, "name": { "$ref": "#/$defs/text" },
+        "eggs": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "type": "object", "required": ["skin", "games"], "properties": { "skin": { "type": "string" }, "games": { "type": "integer", "minimum": 1, "maximum": 30 } } } }
+      }
+    },
+    "perk": {
+      "type": "object",
+      "required": ["id", "name", "kind", "value"],
+      "properties": {
+        "id": { "type": "string" }, "name": { "$ref": "#/$defs/text" },
+        "kind": { "enum": ["extra_help", "extra_seed", "start_hint"], "description": "What the app does. Unknown kinds are ignored." },
+        "value": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "unlock": { "type": "object", "properties": { "egg": { "type": "string", "description": "world id and egg number, for example w3e2" } } }
+      }
+    },
+    "phraseSet": { "type": "object", "required": ["openers", "middles", "closers"], "properties": { "openers": { "type": "array", "items": { "type": "string" } }, "middles": { "type": "array", "items": { "type": "string" } }, "closers": { "type": "array", "items": { "type": "string" } } } }
+  }
+}
