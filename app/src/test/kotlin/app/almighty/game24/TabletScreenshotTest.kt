@@ -32,7 +32,7 @@ class TabletScreenshotTest {
 
     @Composable
     private fun Frame(left: Boolean = false, size: Int = 1, content: @Composable () -> Unit) {
-        CompositionLocalProvider(LocalColors provides LightColors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.6") {
+        CompositionLocalProvider(LocalColors provides LightColors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.7") {
             Box(Modifier.fillMaxSize().background(LightColors.bg)) { UiScale(size) { Adaptive(left) { content() } } }
         }
     }
@@ -61,7 +61,7 @@ class TabletScreenshotTest {
 
     @Test fun tabuada() { val p = progress(); rule.setContent { Frame { TabuadaScreen(p, {}) } }; rule.waitForIdle(); Thread.sleep(1500); rule.waitForIdle(); shot("tabuada") }
 
-    @Test fun settings() { val p = progress(); rule.setContent { Frame { SettingsScreen(p, "1.0.6", {}, {}, {}, {}) } }; shot("settings") }
+    @Test fun settings() { val p = progress(); rule.setContent { Frame { SettingsScreen(p, "1.0.7", {}, {}, {}, {}) } }; shot("settings") }
 
     @Test fun wardrobe() { val p = progress(); rule.setContent { Frame { WardrobeScreen(p, {}) } }; rule.waitForIdle(); shot("wardrobe") }
 

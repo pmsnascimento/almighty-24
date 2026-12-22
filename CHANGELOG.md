@@ -2,6 +2,14 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.7
+
+**Português**
+- Corrigido no Android: ao abrir uma prenda, os botões **Usar já** e **Continuar** não apareciam. Agora aparecem logo a seguir ao adereço.
+
+**English**
+- Fixed on Android: after opening a present, the **Use it now** and **Keep going** buttons did not appear. They now show right after the accessory.
+
 ## 1.0.6
 
 **Português**

@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
+import kotlinx.coroutines.delay
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -225,9 +226,12 @@ fun GiftDialog(id: Int, wrap: Int, need: Int, onOpen: () -> Unit, onWear: () -> 
     var tapAt by remember { mutableFloatStateOf(-10f) }
     var openAt by remember { mutableFloatStateOf(-1f) }
     val opened = openAt >= 0f
-    val showName by remember { derivedStateOf { opened && time.value - openAt > 0.6f } }
-    val showButtons by remember { derivedStateOf { opened && time.value - openAt > 0.9f } }
-    val quiet by remember { derivedStateOf { taps == 0 || time.value - tapAt > 2.5f } }
+    // Timed with an effect (not a remembered derived value, which would keep the first value of `opened` for ever).
+    var showName by remember { mutableStateOf(false) }
+    var showButtons by remember { mutableStateOf(false) }
+    var quiet by remember { mutableStateOf(true) }
+    LaunchedEffect(opened) { if (opened) { delay(600); showName = true; delay(300); showButtons = true } }
+    LaunchedEffect(taps) { if (taps > 0) { quiet = false; delay(2500); quiet = true } }
     // A full screen, with no cross: when the present is open there are two clear choices, keep going or use it now.
     Dialog(onDismissRequest = {}, properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Box(Modifier.fillMaxSize().background(C.bg)) {

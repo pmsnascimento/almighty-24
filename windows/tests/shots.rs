@@ -9,7 +9,7 @@ fn app(name: &str) -> App {
     almighty24::ui::acc::set_today(Some(plain_day()));
     let dir = std::env::temp_dir().join(format!("a24-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
-    App::new(&dir, false, "pt", "1.0.6").expect("fonts")
+    App::new(&dir, false, "pt", "1.0.7").expect("fonts")
 }
 
 fn shot(app: &mut App, name: &str, t: f32) { shot_at(app, name, t, 520, 900); }
