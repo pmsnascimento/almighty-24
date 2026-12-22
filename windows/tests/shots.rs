@@ -9,11 +9,12 @@ fn app(name: &str) -> App {
     almighty24::ui::acc::set_today(Some(plain_day()));
     let dir = std::env::temp_dir().join(format!("a24-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
-    App::new(&dir, false, "pt", "1.0.5").expect("fonts")
+    App::new(&dir, false, "pt", "1.0.6").expect("fonts")
 }
 
-fn shot(app: &mut App, name: &str, t: f32) {
-    let (w, h) = (520u32, 900u32);
+fn shot(app: &mut App, name: &str, t: f32) { shot_at(app, name, t, 520, 900); }
+
+fn shot_at(app: &mut App, name: &str, t: f32, w: u32, h: u32) {
     let pm = app.render(w, h, t);
     let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/shots");
     std::fs::create_dir_all(&dir).unwrap();
@@ -333,4 +334,28 @@ fn she_goes_quiet_when_nobody_touches_the_screen() {
         assert!(early > 0 && early < 30, "{name}: {early} sounds in the first two minutes");
         assert_eq!(late, 0, "{name}: still making sounds after 220 seconds of nothing");
     }
+}
+
+/// A tablet held sideways: the cockatiel on one side, the game and menus on the other (right hand first, then left hand).
+#[test]
+fn shot_wide_window_and_hand_and_size() {
+    let mut a = app("wide");
+    let (w, h) = (1280u32, 800u32);
+    shot_at(&mut a, "tablet-home", 1.0, w, h);
+    a.show(Screen::Worlds); shot_at(&mut a, "tablet-worlds", 1.0, w, h);
+    a.show(Screen::Settings); shot_at(&mut a, "tablet-settings", 1.0, w, h);
+    a.show(Screen::Wardrobe); shot_at(&mut a, "tablet-wardrobe", 1.0, w, h);
+    a.show(Screen::Tabuada); shot_at(&mut a, "tablet-tabuada", 1.0, w, h);
+    a.show(Screen::Play { tier: 1, level: 1, seed: 77 }); shot_at(&mut a, "tablet-play", 2.0, w, h);
+    a.progress.set_left_handed(true);
+    a.show(Screen::Home); shot_at(&mut a, "tablet-home-left", 3.0, w, h);
+    a.show(Screen::Play { tier: 1, level: 1, seed: 77 }); shot_at(&mut a, "tablet-play-left", 4.0, w, h);
+    a.progress.set_left_handed(false);
+    a.progress.set_ui_size(3);
+    a.show(Screen::Home); shot_at(&mut a, "tablet-home-huge", 5.0, w, h);
+    a.progress.set_ui_size(0);
+    shot_at(&mut a, "tablet-home-small", 6.0, w, h);
+    // A short and narrow window never puts the cockatiel over the buttons.
+    a.progress.set_ui_size(1);
+    shot_at(&mut a, "short-home", 7.0, 420, 560);
 }

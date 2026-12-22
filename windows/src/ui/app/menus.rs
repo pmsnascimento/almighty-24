@@ -11,7 +11,8 @@ impl App {
         let side = (cw - 48.0).min(360.0);
         let tile = (side - GAP) / 2.0;
         let sx = x0 + (cw - side) / 2.0;
-        let tiles_top = self.lh - 16.0 - (tile * 2.0 + GAP);
+        // A wide window has no mascot in the column, so the buttons sit in the middle of it.
+        let tiles_top = if self.wide { ((self.lh + BAR - (tile * 2.0 + GAP)) / 2.0).max(BAR + 8.0) } else { self.lh - 16.0 - (tile * 2.0 + GAP) };
         if let Upd::Found(i) = self.upd.clone() {
             let t = self.trn("update_available", &[&i.version]);
             let tw = self.gfx.text_width(&t, 14.0, true) + 32.0;
@@ -39,18 +40,25 @@ impl App {
             self.home_chirp_at = self.now + 15.0 + self.rng.below(20000) as f32 / 1000.0;
         }
         // mascot block
-        let block = 160.0 + 70.0 + 24.0;
-        let top = (70.0 + (tiles_top - 70.0 - block) / 2.0).max(70.0);
+        // In a wide window she goes big to the free side; otherwise she is above the buttons and shrinks if the window is short.
+        let (ms, mx, top) = if self.wide {
+            let ms = (self.lw * 0.5 - 48.0).min(self.lh * 0.5).min(300.0);
+            (ms, self.side_cx(), (self.lh - (ms + 110.0)) / 2.0)
+        } else {
+            let ms = (tiles_top - BAR - 24.0 - 94.0).clamp(96.0, 160.0);
+            (ms, x0 + cw / 2.0, BAR + (tiles_top - BAR - (ms + 94.0)) / 2.0)
+        };
+        self.side_drawn = true;
         let skin_id = self.progress.selected_skin.clone();
         let sing = self.sing_ok();
         let pose = self.home_anim.pose(self.now, Mood::Idle, &mut self.rng, sing);
-        self.mascot(&skin_id, x0 + (cw - 160.0) / 2.0, top, 160.0, pose);
+        self.mascot(&skin_id, mx - ms / 2.0, top, ms, pose);
         // Playing with her: a click, a double click, a long press and a stroke with the pointer each get a different reaction.
-        self.mascot_rect = (x0 + (cw - 160.0) / 2.0, top, 160.0);
-        self.hits.push(Hit { x: x0 + (cw - 160.0) / 2.0, y: top, w: 160.0, h: 160.0, act: Do::PetTap, long: Some(Do::PetHold) });
-        self.label("24", x0 + cw / 2.0, top + 160.0 + 36.0, 56.0, true, BLUE, Align::Center);
+        self.mascot_rect = (mx - ms / 2.0, top, ms);
+        self.hits.push(Hit { x: mx - ms / 2.0, y: top, w: ms, h: ms, act: Do::PetTap, long: Some(Do::PetHold) });
+        self.label("24", mx, top + ms + 36.0, 56.0, true, BLUE, Align::Center);
         let seeds = self.trn("seeds_fmt", &[&self.progress.total_seeds().to_string()]);
-        self.label(&seeds, x0 + cw / 2.0, top + 160.0 + 82.0, 15.0, false, c.sub, Align::Center);
+        self.label(&seeds, mx, top + ms + 82.0, 15.0, false, c.sub, Align::Center);
         // buttons
         let rows = [
             [("play", Do::PlayNow, true, 24.0), ("practice", Do::Practice, false, 20.0)],

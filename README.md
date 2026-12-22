@@ -100,9 +100,19 @@ Pequenos vídeos da versão Windows, com som (abrir o ficheiro MP4 para ouvir os
 
 Os pios, os cantos e as festas são sons de passarinho criados na hora (12 tipos, mais o estalido do ovo e o ruído dos adereços), por isso nunca se repetem. Há um botão para **silenciar** ao lado das Definições. Quando ninguém toca no ecrã, a caturrinha só pia e fala sozinha umas poucas vezes e depois fica quieta (poupa bateria). Não há voz falada.
 
+## Tablet e ecrã largo
+
+Quando o ecrã é largo (um tablet deitado, uma janela larga no Windows ou no navegador), a caturrinha fica **grande de um lado** e o jogo e os menus **do outro**. Nos jogos, é ao lado dela que aparecem as frases. Em Definições escolhe-se a **mão com que se joga**: com a direita (por defeito) os menus ficam à direita e a caturrinha à esquerda; com a esquerda, ao contrário. O **Tamanho** (pequeno a enorme) ajusta tudo a ecrãs de densidades diferentes. Num ecrã baixo, a caturrinha encolhe e já não fica por cima dos botões. O Guarda-roupa fica ao centro, sem lado.
+
+<p align="center">
+<img src="docs/screenshots/tablet-home.png" width="330" alt="Tablet: início">
+<img src="docs/screenshots/tablet-play.png" width="330" alt="Tablet: jogo">
+<img src="docs/screenshots/tablet-play-left.png" width="330" alt="Tablet: mão esquerda">
+</p>
+
 ## Definições e temas
 
-Tema automático, claro, escuro e AMOLED. Língua automática, Português (Portugal) ou inglês. Caturrinha ou caturrinho. Procurar versões novas ligado ou desligado.
+Tema automático, claro, escuro e AMOLED. Língua automática, Português (Portugal) ou inglês. Caturrinha ou caturrinho. **Mão com que se joga** (direita ou esquerda) e **Tamanho** (pequeno, normal, grande ou enorme). Procurar versões novas ligado ou desligado.
 
 <p align="center">
 <img src="docs/screenshots/android-home-dark.png" width="200" alt="Tema escuro">
@@ -200,9 +210,13 @@ Short clips of the Windows version, with sound (open the MP4 file to hear the ch
 
 The chirps, songs and cheers are bird sounds made on the spot (12 kinds, plus the egg crack and the rustle of props), so they never repeat. A **mute** button sits next to Settings. When nobody touches the screen she chirps and talks to herself only a few times and then goes quiet (it saves battery). There is no spoken voice.
 
+### Tablet and wide screen
+
+When the screen is wide (a tablet on its side, a wide window on Windows or in the browser), the cockatiel is **big on one side** and the game and menus are **on the other**. In the games her words appear beside her. In Settings you choose the **hand used to play**: with the right hand (default) the menus are on the right and the cockatiel on the left; with the left hand, the other way round. **Size** (small to huge) fits everything to screens with different densities. On a short screen the cockatiel shrinks and no longer sits on top of the buttons. The Wardrobe is centred, with no side.
+
 ### Settings and themes
 
-Automatic, light, dark and AMOLED themes. Language: automatic, European Portuguese or English. Girl or boy cockatiel. Check for new versions on or off.
+Automatic, light, dark and AMOLED themes. Language: automatic, European Portuguese or English. Girl or boy cockatiel. **Hand used to play** (right or left) and **Size** (small, normal, large or huge). Check for new versions on or off.
 
 ### For parents
 

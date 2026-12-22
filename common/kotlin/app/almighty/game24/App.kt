@@ -54,6 +54,8 @@ fun App(
     var theme by remember { mutableIntStateOf(progress.theme) }
     var lang by remember { mutableIntStateOf(progress.language) }
     var skinId by remember { mutableStateOf(progress.selectedSkin) }
+    var leftHanded by remember { mutableStateOf(progress.leftHanded) }
+    var uiSize by remember { mutableIntStateOf(progress.uiSize) }
     val colors = when (theme) { 1 -> LightColors; 2 -> DarkColors; 3 -> AmoledColors; else -> if (systemDark) DarkColors else LightColors }
     val texts = remember(lang) { Texts(Strings.language(lang)) }
     SideEffect { onColors(colors); Sounds.muted = progress.muted }
@@ -74,10 +76,10 @@ fun App(
         content(modifier.fillMaxSize().background(colors.bg).pointerInput(Unit) {
             awaitPointerEventScope { while (true) { awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial); Sounds.touched() } }
         }) {
-            ContentWidth { key(rev) {
+            UiScale(uiSize) { Adaptive(leftHanded) { key(rev) {
                 when (val s = screen) {
                     Screen.Home -> HomeScreen(progress, update, onUpdate = { u -> openUrl(u.url) }, onGo = { screen = it })
-                    Screen.Settings -> SettingsScreen(progress, version, openUrl, onBack = { screen = Screen.Home }, onTheme = { theme = it }, onLanguage = { progress.setLanguage(it); lang = it })
+                    Screen.Settings -> SettingsScreen(progress, version, openUrl, onBack = { screen = Screen.Home }, onTheme = { theme = it }, onLanguage = { progress.setLanguage(it); lang = it }, onHand = { progress.setLeftHanded(it); leftHanded = it }, onSize = { progress.setUiSize(it); uiSize = it })
                     Screen.Tabuada -> TabuadaScreen(progress, onBack = { screen = Screen.Home })
                     Screen.Collection -> CollectionScreen(progress, onBack = { screen = Screen.Home }, onPick = { skinId = it }, onWardrobe = { screen = Screen.Wardrobe })
                     Screen.Wardrobe -> WardrobeScreen(progress, onBack = { screen = Screen.Home })
@@ -86,7 +88,7 @@ fun App(
                     Screen.Parents -> ParentsScreen(progress, onBack = { screen = Screen.Home }, onReset = { skinId = progress.selectedSkin; rev++ })
                     is Screen.Play -> PlayScreen(progress, s, onGo = { screen = it }, onSkin = { skinId = it }, onExit = { screen = backOf(s) })
                 }
-            } }
+            } } }
             ToastHost()
         }
     }

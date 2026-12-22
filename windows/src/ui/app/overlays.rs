@@ -16,7 +16,7 @@ impl App {
         let age = self.now - at;
         if age > 3.0 { self.toast = None; return; }
         let k = (age / 0.2).min(1.0).min((3.0 - age) / 0.4).max(0.0);
-        let (x0, cw) = self.column();
+        let (x0, cw) = self.column_full();
         let size = 15.0;
         let w = (self.gfx.text_width(&text, size, true) + 40.0).min(cw - 24.0);
         let y = self.lh - 84.0 + (1.0 - k) * 16.0;
@@ -33,7 +33,7 @@ impl App {
         // A present covers the whole window (opaque, no cross); other dialogs dim it, and a tap outside closes them.
         self.gfx.rrect(0.0, 0.0, self.lw, self.lh, 0.0, Some(color(if is_gift { c.bg } else { [0, 0, 0] }, if is_gift { 1.0 } else { 0.55 })), None);
         self.hit(0.0, 0.0, self.lw, self.lh, if is_gift { Do::Noop } else { Do::CloseDialog });
-        let (x0, cw) = self.column();
+        let (x0, cw) = self.column_full();
         let mw = cw - 48.0;
         let mx = x0 + 24.0;
         let cx = x0 + cw / 2.0;

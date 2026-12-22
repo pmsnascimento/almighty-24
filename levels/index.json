@@ -4,9 +4,9 @@
     {
       "id": "base",
       "file": "packs/base.json",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "minApp": "0.9.0",
-      "sha256": "532bc4e647989260f4d5635fbe4b422dfe5b13c869baf0bd457deae93891a3ed"
+      "sha256": "7db64eedede7f7d30e111ed922e9cbb2189bb271da8391f27cf8ed8ec4a441c4"
     }
   ]
 }

@@ -59,7 +59,7 @@ impl App {
 
     /// Moving the pointer over the mascot on the home screen is a stroke: after enough movement she enjoys it.
     pub(super) fn stroke(&mut self, x: f32, y: f32) {
-        if self.screen != Screen::Home || !matches!(self.dialog, Dialog::None) { return; }
+        if !(self.screen == Screen::Home || (self.wide && self.screen != Screen::Wardrobe)) || !matches!(self.dialog, Dialog::None) { return; }
         let (lx, ly) = (x / self.gfx.scale, (y - self.tb_px as f32) / self.gfx.scale);
         let (mx, my, ms) = self.mascot_rect;
         if ms > 0.0 && lx >= mx && lx <= mx + ms && ly >= my && ly <= my + ms {

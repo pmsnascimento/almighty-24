@@ -66,7 +66,7 @@ pub enum Screen { Home, Worlds, Egg(i64, usize), Play { tier: i64, level: usize,
 /// Everything a tap can do. Each tappable area stores one of these.
 #[derive(Clone)]
 enum Do {
-    Go(Screen), Back, Card(usize), Op(usize), Undo, Restart, Help, Solution, CloseDialog, Noop, Answer(usize), AskAgain, Theme(u8), Lang(u8), Gender(bool), WearAcc(u8), LockedAcc, PutOn(u8), TapEgg, TapGift, WardSkin(i32), WardSlot(usize), WardSpecial, Strip,
+    Go(Screen), Back, Card(usize), Op(usize), Undo, Restart, Help, Solution, CloseDialog, Noop, Answer(usize), AskAgain, Theme(u8), Lang(u8), Gender(bool), Hand(bool), Size(u8), WearAcc(u8), LockedAcc, PutOn(u8), TapEgg, TapGift, WardSkin(i32), WardSlot(usize), WardSpecial, Strip,
     Solutions(bool), StartTier(i64), ResetAsk, ResetDo, UnlockAsk, UnlockDo, Gate(i64), Pick(String), Next, Practice, TabPick(usize), PlayNow, FreePlay, ChooseMascot,
     Check, Install, AutoUpdate(bool), Open(String), ToggleMute, PetTap, PetHold,
 }
@@ -191,6 +191,10 @@ pub struct App {
     busy_prio: u8,
     home_chirp_at: f32,
     mascot_rect: (f32, f32, f32),
+    /// True when the window is wide: the game goes on one side and the cockatiel on the other.
+    wide: bool,
+    /// True when the screen drew its own block in the free side this frame.
+    side_drawn: bool,
     pet_walk: f32,
     pet_last: f32,
     pet_pos: Option<(f32, f32)>,
@@ -235,7 +239,7 @@ impl App {
             content, progress, gfx: Gfx::new(520, 900, fonts), system_dark, system_lang: system_lang.into(), version: version.into(), screen: Screen::Home,
             hits: Vec::new(), scroll: 0.0, scroll_max: 0.0, play: None, dialog: Dialog::None, parents: gate, tabuada: None, rng, recent: Vec::new(), home_anim: Anim::new(),
             press: None, now: 0.0, lw: 420.0, lh: 760.0, quit: false,
-            upd: Upd::Idle, upd_rx: None, maximized: false, hover: Title::None, tb_px: 32, web: false, canvas: tiny_skia::Pixmap::new(1, 1).unwrap(), open_url: None, pending_sound: None, last_song: -100.0, busy_until: 0.0, busy_prio: 0, home_chirp_at: 2.0, mascot_rect: (0.0, 0.0, 0.0), pet_walk: 0.0, pet_last: -10.0, pet_pos: None, last_tap: -10.0, ward, toast: None, home_idle: 0, last_touch: -1.0,
+            upd: Upd::Idle, upd_rx: None, maximized: false, hover: Title::None, tb_px: 32, web: false, canvas: tiny_skia::Pixmap::new(1, 1).unwrap(), open_url: None, pending_sound: None, last_song: -100.0, busy_until: 0.0, busy_prio: 0, home_chirp_at: 2.0, mascot_rect: (0.0, 0.0, 0.0), wide: false, side_drawn: false, pet_walk: 0.0, pet_last: -10.0, pet_pos: None, last_tap: -10.0, ward, toast: None, home_idle: 0, last_touch: -1.0,
         }
     }
 
@@ -368,8 +372,7 @@ impl App {
     /// Draws the bar at the top with a title, an optional back button and a small text on the right.
     fn top_bar(&mut self, title: &str, back: bool, right: &str) {
         let c = self.cols();
-        let x0 = (self.lw - self.lw.min(440.0)) / 2.0;
-        let cw = self.lw.min(440.0);
+        let (x0, cw) = self.column();
         self.gfx.rrect(0.0, 0.0, self.lw, BAR, 0.0, Some(color(c.bg, 1.0)), None);
         let mut tx = x0 + 16.0;
         if back {
@@ -384,7 +387,10 @@ impl App {
     // ----- frame -----
     pub fn render(&mut self, w: u32, h: u32, now: f32) -> &tiny_skia::Pixmap {
         let tb = if self.web { 0.0 } else { TB };
-        let s = (w as f32 / 420.0).min(h as f32 / (760.0 + tb)).max(0.6);
+        // The chosen size (Settings) makes everything bigger or smaller, but never so big that the layout no longer fits.
+        let fit = (w as f32 / 420.0).min(h as f32 / (760.0 + tb)).max(0.6);
+        let k = [0.85f32, 1.0, 1.15, 1.3][self.progress.ui_size.min(3) as usize];
+        let s = (fit * k).min(w as f32 / 420.0).min(h as f32 / (640.0 + tb)).max(0.6);
         self.tb_px = (tb * s).round() as u32;
         let ch = h.saturating_sub(self.tb_px).max(1);
         self.gfx.resize(w, ch);
@@ -392,6 +398,8 @@ impl App {
         self.lw = w as f32 / s;
         self.lh = ch as f32 / s;
         self.now = now;
+        self.wide = self.lw >= 600.0 && self.lw >= self.lh * 1.25;
+        self.side_drawn = false;
         if self.last_touch < 0.0 { self.last_touch = now; }
         self.poll_update();
         let voice = self.home_anim.voice.take().or_else(|| self.play.as_mut().and_then(|p| p.anim.voice.take())).or_else(|| self.tabuada.as_mut().and_then(|t| t.anim.voice.take()));
@@ -411,6 +419,7 @@ impl App {
             Screen::Tabuada => self.tabuada_screen(),
             Screen::About => self.about_screen(),
         }
+        if self.wide && !self.side_drawn && !matches!(self.screen, Screen::Wardrobe) { self.default_side(); }
         self.dialog_layer();
         self.toast_layer();
         // The game is drawn below our own title bar.
@@ -424,7 +433,32 @@ impl App {
     }
 
     /// The centred column where content goes: its left edge and its width.
-    fn column(&self) -> (f32, f32) { let cw = self.lw.min(440.0); ((self.lw - cw) / 2.0, cw) }
+    fn column(&self) -> (f32, f32) {
+        if !self.wide || self.screen == Screen::Wardrobe { return self.column_full(); }
+        // Wide window: the content sits in the half on the side of the hand the player uses.
+        let cw = (self.lw / 2.0 - 24.0).min(440.0);
+        let half = self.lw / 2.0;
+        let x0 = if self.progress.left_handed { (half - cw) / 2.0 } else { half + (half - cw) / 2.0 };
+        (x0, cw)
+    }
+
+    /// The column centred in the whole window (dialogs, presents and messages use this one).
+    fn column_full(&self) -> (f32, f32) { let cw = self.lw.min(440.0); ((self.lw - cw) / 2.0, cw) }
+
+    /// The middle of the free side of a wide window, where the cockatiel goes.
+    fn side_cx(&self) -> f32 { if self.progress.left_handed { self.lw * 0.75 } else { self.lw * 0.25 } }
+
+    /// Draws the cockatiel big in the free side for screens that have no block of their own. She can be tapped like on the home screen.
+    fn default_side(&mut self) {
+        let size = (self.lw * 0.5 - 48.0).min(self.lh * 0.5).min(300.0);
+        let (x, y) = (self.side_cx() - size / 2.0, (self.lh - size) / 2.0 - 20.0);
+        let skin_id = self.progress.selected_skin.clone();
+        let sing = self.sing_ok();
+        let pose = self.home_anim.pose(self.now, Mood::Idle, &mut self.rng, sing);
+        self.mascot(&skin_id, x, y, size, pose);
+        self.mascot_rect = (x, y, size);
+        self.hits.push(Hit { x, y, w: size, h: size, act: Do::PetTap, long: Some(Do::PetHold) });
+    }
 
     /// Ends a scrolling list: sets the scroll limit and removes tappable areas that are scrolled out of view.
     fn finish_scroll(&mut self, start: usize, content_h: f32) {
@@ -553,6 +587,8 @@ impl App {
             Do::Theme(t) => self.progress.set_theme(t),
             Do::Lang(l) => self.progress.set_language(l),
             Do::Gender(m) => self.progress.set_male(m),
+            Do::Hand(l) => self.progress.set_left_handed(l),
+            Do::Size(i) => self.progress.set_ui_size(i),
             Do::WearAcc(id) => {
                 let skin = self.ward.skin.clone();
                 self.progress.wear(&skin, id);

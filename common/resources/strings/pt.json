@@ -899,5 +899,13 @@
  "acc_g_140": "fp",
  "acc_g_148": "fp",
  "acc_g_153": "fp",
- "acc_g_155": "fp"
+ "acc_g_155": "fp",
+ "setting_hand": "Mão com que se joga",
+ "hand_right": "Direita",
+ "hand_left": "Esquerda",
+ "setting_size": "Tamanho",
+ "size_s": "Pequeno",
+ "size_m": "Normal",
+ "size_l": "Grande",
+ "size_xl": "Enorme"
 }

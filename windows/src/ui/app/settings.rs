@@ -123,8 +123,9 @@ impl App {
         let c = self.cols();
         let (x0, cw) = self.column();
         let pw = cw - 32.0;
-        let y = BAR;
-        self.panel(x0 + 16.0, y, pw, 252.0 + 88.0);
+        let start = self.hits.len();
+        let y = BAR - self.scroll;
+        self.panel(x0 + 16.0, y, pw, 252.0 + 88.0 + 208.0);
         let ix = x0 + 32.0;
         let iw = pw - 32.0;
         let t = self.tr("setting_theme");
@@ -140,8 +141,18 @@ impl App {
         let t = self.tr("setting_gender");
         self.label(&t, ix, gy, 18.0, true, c.text, Align::Left);
         let labels = vec![self.tr("gender_f"), self.tr("gender_m")];
-        self.choice(ix, gy + 20.0, iw, &labels, self.progress.male as usize, 4, &|i| Do::Gender(i == 1));
-        let ay = y + 252.0 + 88.0 + 16.0;
+        let gh = self.choice(ix, gy + 20.0, iw, &labels, self.progress.male as usize, 4, &|i| Do::Gender(i == 1));
+        let hy = gy + 20.0 + gh + 28.0;
+        let t = self.tr("setting_hand");
+        self.label(&t, ix, hy, 18.0, true, c.text, Align::Left);
+        let labels = vec![self.tr("hand_right"), self.tr("hand_left")];
+        let hh = self.choice(ix, hy + 20.0, iw, &labels, self.progress.left_handed as usize, 4, &|i| Do::Hand(i == 1));
+        let zy = hy + 20.0 + hh + 28.0;
+        let t = self.tr("setting_size");
+        self.label(&t, ix, zy, 18.0, true, c.text, Align::Left);
+        let labels: Vec<String> = ["size_s", "size_m", "size_l", "size_xl"].iter().map(|k| self.tr(k)).collect();
+        self.choice(ix, zy + 20.0, iw, &labels, self.progress.ui_size as usize, 4, &|i| Do::Size(i as u8));
+        let ay = y + 252.0 + 88.0 + 208.0 + 16.0;
         self.panel(x0 + 16.0, ay, pw, 192.0);
         self.btn(&self.tr("about_more"), ix, ay + 128.0, iw, 1, Do::Go(Screen::About));
         let t = self.tr("about");
@@ -151,6 +162,7 @@ impl App {
         let n = self.tr(self.privacy_key());
         let lines = self.gfx.wrap(&n, 15.0, false, iw);
         for (i, l) in lines.iter().take(2).enumerate() { self.label(l, ix, ay + 80.0 + i as f32 * 20.0, 15.0, false, c.sub, Align::Left); }
+        self.finish_scroll(start, ay + 192.0 + self.scroll + 16.0);
         let title = self.tr("settings");
         self.top_bar(&title, true, "");
     }

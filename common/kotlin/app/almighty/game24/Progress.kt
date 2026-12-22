@@ -24,6 +24,10 @@ class Progress(dir: File) {
     var muted = false; private set
     /** A boy cockatiel instead of a girl: other words in the texts and a lower voice. */
     var male = false; private set
+    /** True when the games and menus should be on the left in a wide window (and the cockatiel on the right). */
+    var leftHanded = false; private set
+    /** The size of everything: 0 small, 1 normal, 2 large, 3 extra large. */
+    var uiSize = 1; private set
     /** True after "unlock all" in the parents menu: everything is owned and every season is open. */
     var unlocked = false; private set
     private val accOwned = linkedSetOf<Int>()
@@ -115,6 +119,8 @@ class Progress(dir: File) {
     /** Saves the sound on or off setting. */
     fun setMuted(on: Boolean) { muted = on; save() }
     /** Saves whether the cockatiel is a boy, and tells the drawing code. */
+    fun setLeftHanded(on: Boolean) { leftHanded = on; save() }
+    fun setUiSize(i: Int) { uiSize = i.coerceIn(0, UI_SIZES.size - 1); save() }
     fun setMale(on: Boolean) { male = on; Look.male = on; save() }
     /** True when the player has this accessory. */
     fun ownsAcc(id: Int) = id in accOwned
@@ -163,7 +169,7 @@ class Progress(dir: File) {
     /** Writes all saved values as one JSON text. */
     private fun toJson(): String {
         val o = JSONObject()
-        o.put("theme", theme).put("language", language).put("showSolutions", showSolutions).put("startTier", startTier).put("autoUpdate", autoUpdate).put("muted", muted).put("unlocked", unlocked).put("male", male).put("acc", JSONArray(accOwned.toList())).put("outfit", JSONObject().also { j -> outfits.forEach { (k, v) -> if (v.any { it != 0 }) j.put(k, JSONArray(v.toList())) } }).put("lastCheck", lastCheck)
+        o.put("theme", theme).put("language", language).put("showSolutions", showSolutions).put("startTier", startTier).put("autoUpdate", autoUpdate).put("muted", muted).put("leftHanded", leftHanded).put("uiSize", uiSize).put("unlocked", unlocked).put("male", male).put("acc", JSONArray(accOwned.toList())).put("outfit", JSONObject().also { j -> outfits.forEach { (k, v) -> if (v.any { it != 0 }) j.put(k, JSONArray(v.toList())) } }).put("lastCheck", lastCheck)
         o.put("answered", answered).put("correct", correct)
         o.put("skins", JSONArray(owned.toList())).put("hatched", JSONArray(hatched.toList())).put("selected", selectedSkin)
         o.put("seeds", JSONObject(seeds as Map<*, *>))
@@ -176,7 +182,7 @@ class Progress(dir: File) {
             try {
                 if (!f.exists()) continue
                 val o = JSONObject(f.readText())
-                theme = o.optInt("theme", 0); language = o.optInt("language", 0); showSolutions = o.optBoolean("showSolutions", false); startTier = o.optInt("startTier", 1); autoUpdate = o.optBoolean("autoUpdate", true); unlocked = o.optBoolean("unlocked", false); Accessories.showAll = unlocked; muted = o.optBoolean("muted", false); male = o.optBoolean("male", false); lastCheck = o.optLong("lastCheck", 0L)
+                theme = o.optInt("theme", 0); language = o.optInt("language", 0); showSolutions = o.optBoolean("showSolutions", false); startTier = o.optInt("startTier", 1); autoUpdate = o.optBoolean("autoUpdate", true); unlocked = o.optBoolean("unlocked", false); leftHanded = o.optBoolean("leftHanded", false); uiSize = o.optInt("uiSize", 1).coerceIn(0, UI_SIZES.size - 1); Accessories.showAll = unlocked; muted = o.optBoolean("muted", false); male = o.optBoolean("male", false); lastCheck = o.optLong("lastCheck", 0L)
                 answered = o.optInt("answered", 0); correct = o.optInt("correct", 0)
                 o.optJSONArray("skins")?.let { a -> for (i in 0 until a.length()) owned += a.getString(i) }
                 o.optJSONArray("acc")?.let { a -> for (i in 0 until a.length()) a.getInt(i).takeIf { Accessories.get(it) != null }?.let { accOwned += it } }

@@ -47,12 +47,16 @@ A separate endless game: no seeds, no help, no timer. The cockatiel has her own 
 - When nobody touches the screen she chirps and thinks aloud only a few times, then goes quiet until the next touch. She stops singing alone after 90 seconds without touches.
 
 ## 9. Screens
+**Layout.** A window is wide when it is at least 600 dp (logical px) across and at least 1.25 times wider than tall. Then the screen is split in two halves: the game or menu (at most 560 dp on Android, 440 px on Windows and web) in the half on the side of the hand the player uses, and the big cockatiel in the other half. On Home she can be played with as usual. In Play and Tabuada her bubble is under her. Other screens show her alone and a tap makes her react. The Wardrobe is centred and has no side. In a narrow window the old single centred column is used, and on Home the cockatiel and the buttons shrink to the height that is left.
+
 Home, Levels, Games of a level (egg), Play, Win, Egg and hatch screens, Collection, Wardrobe, Tabuada, Help question, Settings, About, Parents gate and Parents menu (with Unlock everything), the full-screen present, and an update banner.
 
 ## 10. Settings
 - Theme: automatic, light, dark, AMOLED.
 - Language: automatic, Português (Portugal), English.
 - Cockatiel: girl or boy.
+- Hand used to play: right (default) or left. Only changes a wide window (see section 9).
+- Size: small, normal, large or huge. Android scales every dp by 0.85, 1, 1.15 or 1.3. Windows and web scale the whole picture the same way, but never so much that the layout no longer fits.
 - Sounds on or off (also the mute button on Home).
 - Daily update check on or off.
 - About: version, licence, privacy note.

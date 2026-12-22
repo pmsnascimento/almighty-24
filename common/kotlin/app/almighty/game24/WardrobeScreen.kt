@@ -69,6 +69,7 @@ fun WardrobeScreen(p: Progress, onBack: () -> Unit) {
     val dress = remember(rev, skinId) { p.outfit(skinId) }
     // Shows a message in the speech bubble.
     fun say(t: String) { text = t; speakId++ }
+    NoSide()
     Column(Modifier.fillMaxSize()) {
         TopBar(tr("wardrobe"), onBack)
         Row(

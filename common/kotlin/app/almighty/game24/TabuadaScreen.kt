@@ -74,8 +74,20 @@ fun TabuadaScreen(p: Progress, onBack: () -> Unit) {
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val side = minOf(maxWidth - 32.dp, 420.dp)
             val t = (side - GAP * 2) / 3
+            val land = LocalLayout.current.landscape
+            if (land) SideContent {
+                Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Mascot(220.dp, mood, pulse, cue = cue)
+                    Box(Modifier.widthIn(max = 380.dp).heightIn(min = 120.dp), contentAlignment = Alignment.TopCenter) {
+                        val content = if (shown) text to false else thought?.let { it to !hint }
+                        val holder = remember { arrayOf("" to false) }
+                        if (content != null) holder[0] = content
+                        Pop(content != null) { Bubble(holder[0].first, thought = holder[0].second) }
+                    }
+                }
+            }
             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(GAP * 2, Alignment.CenterVertically)) {
-                Row(Modifier.width(side).height(96.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (!land) Row(Modifier.width(side).height(96.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Mascot(80.dp, mood, pulse, cue = cue)
                     Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                         val content = if (shown) text to false else thought?.let { it to !hint }

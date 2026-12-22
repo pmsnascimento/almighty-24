@@ -4,12 +4,12 @@
    STORE_IDENTITY_NAME, STORE_PUBLISHER, STORE_PUBLISHER_DISPLAY
  Run it from the repository root, for example: with-secrets STORE_IDENTITY_NAME STORE_PUBLISHER STORE_PUBLISHER_DISPLAY -- pwsh store\build-msix.ps1 -Exe <store exe>
  The Store signs the package itself, so no certificate is needed here.
- The package version must not start with 0 and must end with .0 (Store rule), so 1.0.5 becomes 1.0.5.0.
+ The package version must not start with 0 and must end with .0 (Store rule), so 1.0.6 becomes 1.0.6.0.
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Exe,
-    [string]$Version = "1.0.5.0",
-    [string]$Out = "dist\Almighty24-1.0.5-store.msix",
+    [string]$Version = "1.0.6.0",
+    [string]$Out = "dist\Almighty24-1.0.6-store.msix",
     [string]$MakeAppx = ""
 )
 $ErrorActionPreference = "Stop"

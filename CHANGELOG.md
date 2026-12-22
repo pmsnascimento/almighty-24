@@ -2,6 +2,22 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.6
+
+**Português**
+- Tablet e ecrãs largos: com o ecrã deitado, a caturrinha fica grande de um lado e o jogo ou os menus do outro. As frases aparecem ao lado dela.
+- Nova definição **Mão com que se joga**: direita ou esquerda troca os lados.
+- Nova definição **Tamanho** (pequeno, normal, grande, enorme) para ecrãs com densidades diferentes.
+- Corrigido: num ecrã baixo, a caturrinha ficava por cima dos ícones do topo no início. Agora encolhe e os botões ajustam-se à altura.
+- Igual no Android, no Windows e no navegador.
+
+**English**
+- Tablets and wide screens: on its side, the cockatiel is big on one side and the game or menus on the other. Her words appear next to her.
+- New setting **Hand used to play**: right or left swaps the sides.
+- New setting **Size** (small, normal, large, huge) for screens with different densities.
+- Fixed: on a short screen the cockatiel sat on top of the icons at the top of the home screen. She now shrinks and the buttons fit the height.
+- Same on Android, Windows and the browser.
+
 ## 1.0.5
 
 **Português**

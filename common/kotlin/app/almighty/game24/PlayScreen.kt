@@ -171,12 +171,26 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
     val hotOp = (hint as? Hint.Step)?.op
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val avail = maxHeight - 96.dp - GAP * 4 - 16.dp - (if (p.showSolutions) 52.dp else 0.dp)
+        // In a wide window the cockatiel and her bubble go to the free side, so the board gets the whole height.
+        val land = LocalLayout.current.landscape
+        val head = if (land) 0.dp else 96.dp
+        val avail = maxHeight - head - GAP * (if (land) 3 else 4) - 16.dp - (if (p.showSolutions) 52.dp else 0.dp)
+        if (land) SideContent {
+            Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Mascot(220.dp, mood, pulse, cue = cue)
+                Box(Modifier.widthIn(max = 380.dp).heightIn(min = 120.dp), contentAlignment = Alignment.TopCenter) {
+                    val content = if (shown) text to false else thought?.let { it to !idea }
+                    val holder = remember { arrayOf("" to false) }
+                    if (content != null) holder[0] = content
+                    Pop(content != null) { Bubble(holder[0].first, thought = holder[0].second) }
+                }
+            }
+        }
         val side = minOf(maxWidth - 32.dp, (avail + GAP * 1.5f) / 1.5f)
         val card = (side - GAP) / 2
         val small = (side - GAP * 3) / 4
         Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(GAP, Alignment.CenterVertically)) {
-            Row(Modifier.width(side).height(96.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (!land) Row(Modifier.width(side).height(96.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Mascot(80.dp, mood, pulse, cue = cue)
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     val content = if (shown) text to false else thought?.let { it to !idea }

@@ -80,12 +80,16 @@ impl App {
         let tw = (side - GAP * 2.0) / 3.0;
         let sx = x0 + (cw - side) / 2.0;
         let qh = side * 0.4;
-        let total = 96.0 + GAP * 2.0 + qh + GAP * 2.0 + tw;
+        let head = if self.wide { 0.0 } else { 96.0 };
+        let total = head + GAP * 2.0 + qh + GAP * 2.0 + tw;
         let mut y = BAR + ((self.lh - BAR - total) / 2.0).max(0.0);
         let skin_id = self.progress.selected_skin.clone();
         let sing = self.sing_ok();
         let pose = t.anim.pose(now, t.mood, &mut self.rng, sing);
-        self.mascot(&skin_id, sx, y + 8.0, 80.0, pose);
+        let (mx, my, ms) = if self.wide { (self.side_cx() - 110.0, self.lh * 0.5 - 220.0, 220.0) } else { (sx, y + 8.0, 80.0) };
+        self.mascot(&skin_id, mx, my, ms, pose);
+        self.side_drawn = true;
+        self.mascot_rect = (0.0, 0.0, 0.0);
         // She speaks about the times table; when the player waits, she thinks out loud.
         if t.thought.is_none() && t.picked.is_none() && t.lonely < MAX_LONELY && now >= t.next_think && now - t.text_at >= 4.6 && now - t.last_input >= 6.0 {
             let lang = self.lang();
@@ -103,8 +107,10 @@ impl App {
         let (txt, age, life, thought) = if now - t.text_at < read_time(&t.text) + 0.35 { (t.text.clone(), now - t.text_at, read_time(&t.text), false) }
             else if let Some(th) = &t.thought { (th.clone(), now - t.thought_at, read_time(th), !t.idea) } else { (String::new(), -1.0, 0.0, false) };
         let k = if age < 0.0 { 0.0 } else { Self::pop(age, life) };
-        if k > 0.02 { self.bubble(&txt, sx + 92.0, y + 48.0, side - 92.0, k, thought); }
-        y += 96.0 + GAP * 2.0;
+        if k > 0.02 {
+            if self.wide { self.bubble(&txt, self.side_cx() - 150.0, my + ms + 60.0, 300.0, k, thought); } else { self.bubble(&txt, sx + 92.0, y + 48.0, side - 92.0, k, thought); }
+        }
+        y += head + GAP * 2.0;
         self.gfx.rrect(sx, y, side, qh, 28.0, Some(color(c.card, 1.0)), Some((color(c.border, 1.0), 1.0)));
         self.label(&t.q.text, sx + side / 2.0, y + qh / 2.0, side * 0.15, true, BLUE, Align::Center);
         y += qh + GAP * 2.0;

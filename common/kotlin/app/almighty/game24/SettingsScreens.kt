@@ -91,7 +91,7 @@ fun Choice(labels: List<String>, selected: Int, columns: Int = labels.size, onPi
 
 /** Theme, language, mascot gender, update check and the about section. */
 @Composable
-fun SettingsScreen(p: Progress, version: String, openUrl: (String) -> Unit, onBack: () -> Unit, onTheme: (Int) -> Unit, onLanguage: (Int) -> Unit) {
+fun SettingsScreen(p: Progress, version: String, openUrl: (String) -> Unit, onBack: () -> Unit, onTheme: (Int) -> Unit, onLanguage: (Int) -> Unit, onHand: (Boolean) -> Unit = {}, onSize: (Int) -> Unit = {}) {
     var theme by remember { mutableIntStateOf(p.theme) }
     Column(Modifier.fillMaxSize()) {
         TopBar(tr("settings"), onBack)
@@ -109,6 +109,16 @@ fun SettingsScreen(p: Progress, version: String, openUrl: (String) -> Unit, onBa
                 Spacer(Modifier.height(8.dp))
                 var male by remember { mutableStateOf(p.male) }
                 Choice(listOf(tr("gender_f"), tr("gender_m")), if (male) 1 else 0, columns = 4) { male = it == 1; p.setMale(male) }
+                Spacer(Modifier.height(16.dp))
+                Label(tr("setting_hand"), 18, FontWeight.SemiBold)
+                Spacer(Modifier.height(8.dp))
+                var left by remember { mutableStateOf(p.leftHanded) }
+                Choice(listOf(tr("hand_right"), tr("hand_left")), if (left) 1 else 0, columns = 4) { left = it == 1; onHand(left) }
+                Spacer(Modifier.height(16.dp))
+                Label(tr("setting_size"), 18, FontWeight.SemiBold)
+                Spacer(Modifier.height(8.dp))
+                var size by remember { mutableIntStateOf(p.uiSize) }
+                Choice(listOf(tr("size_s"), tr("size_m"), tr("size_l"), tr("size_xl")), size, columns = 4) { size = it; onSize(it) }
             }
             if (LocalUpdates.current) Panel(Modifier.fillMaxWidth()) {
                 var auto by remember { mutableStateOf(p.autoUpdate) }

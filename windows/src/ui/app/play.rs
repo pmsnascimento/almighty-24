@@ -34,18 +34,23 @@ impl App {
             let e = w.egg_of(pl.level);
             format!("{} · {}", self.trn("level_fmt", &[&self.content.egg_number(pl.tier, e).to_string()]), self.trn("game_fmt", &[&(pl.level + 1 - w.first_level(e)).to_string()]))
         } else { self.tr("free_play") };
-        let avail = self.lh - BAR - 96.0 - GAP * 4.0 - 16.0 - if self.progress.show_solutions { 52.0 } else { 0.0 };
+        // In a wide window the cockatiel and her bubble are in the free side, so the board gets the whole height.
+        let head = if self.wide { 0.0 } else { 96.0 };
+        let avail = self.lh - BAR - head - GAP * 4.0 - 16.0 - if self.progress.show_solutions { 52.0 } else { 0.0 };
         let side = (cw - 32.0).min((avail + GAP * 1.5) / 1.5);
         let card = (side - GAP) / 2.0;
         let small = (side - GAP * 3.0) / 4.0;
-        let used = 96.0 + GAP + card * 2.0 + GAP * 2.0 + small * 2.0 + GAP * 2.0 + if self.progress.show_solutions { 52.0 } else { 0.0 };
+        let used = head + if self.wide { 0.0 } else { GAP } + card * 2.0 + GAP * 2.0 + small * 2.0 + GAP * 2.0 + if self.progress.show_solutions { 52.0 } else { 0.0 };
         let sx = x0 + (cw - side) / 2.0;
         let mut y = BAR + ((self.lh - BAR - used) / 2.0).max(0.0);
         // mascot and bubble
         let skin_id = self.progress.selected_skin.clone();
         let sing = self.sing_ok();
         let pose = pl.anim.pose(self.now, pl.mood, &mut self.rng, sing);
-        self.mascot(&skin_id, sx, y + 8.0, 80.0, pose);
+        let (mx, my, ms) = if self.wide { (self.side_cx() - 110.0, self.lh * 0.5 - 220.0, 220.0) } else { (sx, y + 8.0, 80.0) };
+        self.mascot(&skin_id, mx, my, ms, pose);
+        self.side_drawn = true;
+        self.mascot_rect = (0.0, 0.0, 0.0);
         // The bubble is only there while she speaks. When the player waits for a while she thinks out loud.
         let now = self.now;
         if pl.say != pl.last_say { pl.last_say = pl.say.clone(); pl.say_at = now; }
@@ -65,8 +70,10 @@ impl App {
         let (text, age, life, thought) = if now - pl.say_at < read_time(&pl.say) + 0.35 { (pl.say.clone(), now - pl.say_at, read_time(&pl.say), false) }
             else if let Some(t) = &pl.thought { (t.clone(), now - pl.thought_at, read_time(t), !pl.idea) } else { (String::new(), -1.0, 0.0, false) };
         let k = Self::pop(age, life);
-        if k > 0.02 { self.bubble(&text, sx + 92.0, y + 48.0, side - 92.0, k, thought); }
-        y += 96.0 + GAP;
+        if k > 0.02 {
+            if self.wide { self.bubble(&text, self.side_cx() - 150.0, my + ms + 60.0, 300.0, k, thought); } else { self.bubble(&text, sx + 92.0, y + 48.0, side - 92.0, k, thought); }
+        }
+        y += head + if self.wide { 0.0 } else { GAP };
         // cards
         let hot: Vec<usize> = match &pl.hint { Some(Hint::Step(a, b, _)) => vec![*a, *b], _ => vec![] };
         let hot_op = match &pl.hint { Some(Hint::Step(_, _, op)) => Some(*op), _ => None };
