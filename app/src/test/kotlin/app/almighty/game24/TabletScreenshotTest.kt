@@ -32,7 +32,7 @@ class TabletScreenshotTest {
 
     @Composable
     private fun Frame(content: @Composable () -> Unit) {
-        CompositionLocalProvider(LocalColors provides LightColors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.4") {
+        CompositionLocalProvider(LocalColors provides LightColors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.5") {
             Box(Modifier.fillMaxSize().background(LightColors.bg)) { ContentWidth { content() } }
         }
     }

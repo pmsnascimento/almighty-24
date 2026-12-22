@@ -2,6 +2,16 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.5
+
+**Português**
+- Ao apagar o progresso, a caturrinha escolhida volta à original (lutina) também no Android.
+- Os programas do Windows já não trazem caminhos de compilação.
+
+**English**
+- When progress is erased, the chosen cockatiel goes back to the original (lutino) on Android too.
+- The Windows programs no longer carry build paths.
+
 ## 1.0.4
 
 **Português**
