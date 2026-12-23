@@ -57,7 +57,7 @@ class Phrases(private val lang: String, private val rnd: Random = Random.Default
         /** The words a girl cockatiel says about herself, in their boy form (European Portuguese). */
         fun masculine(text: String): String = MASCULINE.fold(text) { s, (f, m) -> s.replace(f, m) }
 
-        val PT: Map<Cat, Pack> = mapOf(
+        private val PT_BASE: Map<Cat, Pack> = mapOf(
             Cat.Start to Pack(
                 listOf("Olá!", "Boas!", "Piu piu!", "Cá estás tu!", "Que bom ver-te!", "Já cheguei!", "Asinhas prontas!", "Chegou a hora!", "Aqui estou eu!", "Pronta para brincar!", "Que dia lindo para jogar!", "Ora viva!", "Chegaste mesmo a tempo!", "Mãos à obra!", "Toca a brincar!", "Hoje vai ser bom!", "Venha daí!"),
                 listOf("Tens quatro cartas à tua frente.", "Faz 24 com todas elas.", "O 24 anda escondido por aqui.", "Cada carta só se usa uma vez.", "Podes somar, subtrair, multiplicar e dividir.", "Há sempre um caminho para o 24.", "Os números estão de bom humor.", "Vou ficar aqui no poleiro a ver.", "Esta é daquelas boas.", "Já viste as cartas?", "Junta duas cartas de cada vez.", "Pensa com calma.", "Há mais do que uma maneira de lá chegar.", "Os números gostam de brincar às escondidas.", "Cada tentativa é uma descoberta.", "Experimenta as contas que quiseres.", "Começa pela carta que mais gostares.", "Este 24 vai ser fácil de achar.", "O segredo está em tentar."),
@@ -145,7 +145,7 @@ class Phrases(private val lang: String, private val rnd: Random = Random.Default
             )
         )
 
-        val EN: Map<Cat, Pack> = mapOf(
+        private val EN_BASE: Map<Cat, Pack> = mapOf(
             Cat.Start to Pack(
                 listOf("Hello!", "Hi!", "Tweet tweet!", "There you are!", "So good to see you!", "I'm here!", "Wings ready!", "It's time!", "Here I am!", "Ready to play!", "What a lovely day to play!", "Well, hello!", "Just in time!", "Let's get to work!", "Let's play!", "Today will be good!", "Come on in!"),
                 listOf("You have four cards in front of you.", "Make 24 with all of them.", "The 24 is hiding around here.", "Each card is used only once.", "You can add, subtract, multiply and divide.", "There is always a way to 24.", "The numbers are in a good mood.", "I'll sit on my perch and watch.", "This one is a good one.", "Have you seen the cards?", "Join two cards at a time.", "Think calmly.", "There is more than one way to get there.", "Numbers love to play hide and seek.", "Every try is a discovery.", "Try any sums you like.", "Start with the card you like best.", "This 24 will be easy to find.", "The secret is to try."),
@@ -232,5 +232,14 @@ class Phrases(private val lang: String, private val rnd: Random = Random.Default
                 listOf()
             )
         )
+
+        /** Adds the extra parts of [more] after the parts of [base] in every category. */
+        private fun join(base: Map<Cat, Pack>, more: Map<Cat, Pack>): Map<Cat, Pack> = base.mapValues { (c, p) ->
+            val x = more[c] ?: return@mapValues p
+            Pack(p.openers + x.openers, p.middles + x.middles, p.closers + x.closers)
+        }
+
+        val PT: Map<Cat, Pack> = join(PT_BASE, PhrasesMore.PT)
+        val EN: Map<Cat, Pack> = join(EN_BASE, PhrasesMore.EN)
     }
 }

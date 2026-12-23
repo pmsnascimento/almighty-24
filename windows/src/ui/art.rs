@@ -147,7 +147,8 @@ pub fn mascot(g: &mut Gfx, skin: &Skin, x: f32, y: f32, size: f32, p: &Pose, sub
     g.shade(&PathBuilder::from_circle(50.0, 58.0, 38.0).unwrap(), base, (40.0, 44.0), 62.0);
     g.path(&PathBuilder::from_circle(50.0, 58.0, 38.0).unwrap(), base, None, Some((color(outline, 1.0), 2.5)), false);
     let puff = if smile { 1.12 } else { 1.0 };
-    for cx in [22.0, 78.0] { g.path(&PathBuilder::from_circle(cx, 64.0, 11.0 * puff).unwrap(), face, Some(color(skin.cheek, 1.0)), None, false); }
+    // The cheeks stay inside the outline of the face, also when she smiles and they puff up.
+    for cx in [26.0, 74.0] { g.path(&PathBuilder::from_circle(cx, 64.0, 10.5 * puff).unwrap(), face, Some(color(skin.cheek, 1.0)), None, false); }
 
     for cx in [36.0f32, 64.0] {
         let d = if cx < 50.0 { -1.0 } else { 1.0 };

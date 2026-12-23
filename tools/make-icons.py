@@ -107,10 +107,11 @@ def bird(size=BIG, scale=1.0, dy=0.0, shadow=True):
     ImageDraw.Draw(shine).ellipse([hx - hr * 0.62, hy - hr * 0.8, hx - hr * 0.12, hy - hr * 0.5], fill=(255, 255, 240, 150))
     layer.alpha_composite(shine.filter(ImageFilter.GaussianBlur(size * 0.012)))
     # cheeks
-    for cx in (22, 78):
-        c = radial(size, P(cx, 66)[0], P(cx, 66)[1], 13 * k, (255, 120, 60, 255), (240, 90, 40, 255))
-        layer.paste(c, (0, 0), circle_mask(size, *P(cx, 66), 11.5 * k))
-        d.ellipse([P(cx - 5, 61)[0], P(cx - 5, 61)[1], P(cx + 1, 67)[0], P(cx + 1, 67)[1]], fill=(255, 170, 120, 190))
+    # (kept inside the outline of the face)
+    for cx in (26, 74):
+        c = radial(size, P(cx, 65)[0], P(cx, 65)[1], 12 * k, (255, 120, 60, 255), (240, 90, 40, 255))
+        layer.paste(c, (0, 0), circle_mask(size, *P(cx, 65), 10.5 * k))
+        d.ellipse([P(cx - 4.5, 60)[0], P(cx - 4.5, 60)[1], P(cx + 0.5, 65)[0], P(cx + 0.5, 65)[1]], fill=(255, 170, 120, 190))
     # eyes
     for ex in (36, 64):
         x, y = P(ex, 52)
@@ -145,16 +146,16 @@ def badge(size=BIG, cx=0.8, cy=0.8, r=0.15):
 def full_icon(size=BIG):
     """The complete icon: sky, cockatiel and badge, edge to edge."""
     img = background(size)
-    img.alpha_composite(bird(size, 0.9, -0.03))
-    img.alpha_composite(badge(size, 0.79, 0.79, 0.15))
+    img.alpha_composite(bird(size, 0.8, -0.03))
+    img.alpha_composite(badge(size, 0.82, 0.82, 0.13))
     return img
 
 
 def foreground(size=BIG):
     """Only the cockatiel and the badge, inside the safe area (for the Android adaptive icon)."""
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    img.alpha_composite(bird(size, 0.62, -0.02))
-    img.alpha_composite(badge(size, 0.68, 0.7, 0.1))
+    img.alpha_composite(bird(size, 0.58, -0.02))
+    img.alpha_composite(badge(size, 0.69, 0.71, 0.09))
     return img
 
 

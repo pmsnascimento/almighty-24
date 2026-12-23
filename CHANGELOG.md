@@ -2,6 +2,18 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.8
+
+**Português**
+- As bochechas da caturrinha já não passam do contorno da cara, no boneco e no ícone (Android, Windows, navegador e Store).
+- Muitas frases novas para a caturrinha no 24 e na tabuada: humor, elogios, ânimo e ajudas indiretas (truques da tabuada e pistas gerais para chegar ao 24). Agora há cerca de 390 mil frases diferentes por língua.
+- Ícone mais arrumado: a caturrinha um pouco mais pequena e o número 24 no canto, sem tapar a bochecha.
+
+**English**
+- The cockatiel's cheeks no longer go past the outline of the face, on the character and on the icon (Android, Windows, browser and Store).
+- Many new lines for the cockatiel in the 24 game and the times table: humour, praise, cheering and indirect hints (times table tricks and general clues for reaching 24). There are now about 390 thousand different lines per language.
+- Tidier icon: the cockatiel is a little smaller and the number 24 sits in the corner, not covering the cheek.
+
 ## 1.0.7
 
 **Português**

@@ -226,7 +226,8 @@ private fun DrawScope.draw(skin: Skin, mood: Mood, cur: Act, a: Float, loop: Flo
         drawCircle(skin.outline, 38f, Offset(50f, 58f), style = line)
         withTransform({ translate(turn * 11f, 0f); scale(1f - 0.3f * abs(turn), 1f, Offset(50f, 58f)) }) {
         val puff = if (smile) 1.12f else 1f
-        drawCircle(skin.cheek, 11f * puff, Offset(22f, 64f)); drawCircle(skin.cheek, 11f * puff, Offset(78f, 64f))
+        // The cheeks stay inside the outline of the face, also when she smiles and they puff up.
+        drawCircle(skin.cheek, 10.5f * puff, Offset(26f, 64f)); drawCircle(skin.cheek, 10.5f * puff, Offset(74f, 64f))
         for (cx in listOf(36f, 64f)) {
             val d = if (cx < 50f) -1f else 1f
             val closed = smile || (winkRight && cx > 50f)
