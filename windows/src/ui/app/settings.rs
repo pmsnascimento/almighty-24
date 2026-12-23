@@ -125,7 +125,7 @@ impl App {
         let pw = cw - 32.0;
         let start = self.hits.len();
         let y = BAR - self.scroll;
-        self.panel(x0 + 16.0, y, pw, 252.0 + 88.0 + 208.0);
+        self.panel(x0 + 16.0, y, pw, 252.0 + 88.0 + 208.0 + 104.0);
         let ix = x0 + 32.0;
         let iw = pw - 32.0;
         let t = self.tr("setting_theme");
@@ -147,12 +147,17 @@ impl App {
         self.label(&t, ix, hy, 18.0, true, c.text, Align::Left);
         let labels = vec![self.tr("hand_right"), self.tr("hand_left")];
         let hh = self.choice(ix, hy + 20.0, iw, &labels, self.progress.left_handed as usize, 4, &|i| Do::Hand(i == 1));
-        let zy = hy + 20.0 + hh + 28.0;
+        let ny = hy + 20.0 + hh + 28.0;
+        let t = self.tr("setting_nudges");
+        self.label(&t, ix, ny, 18.0, true, c.text, Align::Left);
+        let labels = vec![self.tr("off"), self.tr("on")];
+        let nh = self.choice(ix, ny + 20.0, iw, &labels, self.progress.indirect_help as usize, 4, &|i| Do::Nudges(i == 1));
+        let zy = ny + 20.0 + nh + 28.0;
         let t = self.tr("setting_size");
         self.label(&t, ix, zy, 18.0, true, c.text, Align::Left);
         let labels: Vec<String> = ["size_s", "size_m", "size_l", "size_xl"].iter().map(|k| self.tr(k)).collect();
         self.choice(ix, zy + 20.0, iw, &labels, self.progress.ui_size as usize, 4, &|i| Do::Size(i as u8));
-        let ay = y + 252.0 + 88.0 + 208.0 + 16.0;
+        let ay = y + 252.0 + 88.0 + 208.0 + 104.0 + 16.0;
         self.panel(x0 + 16.0, ay, pw, 192.0);
         self.btn(&self.tr("about_more"), ix, ay + 128.0, iw, 1, Do::Go(Screen::About));
         let t = self.tr("about");

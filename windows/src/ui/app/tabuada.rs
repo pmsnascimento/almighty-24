@@ -94,7 +94,7 @@ impl App {
         if t.thought.is_none() && t.picked.is_none() && t.lonely < MAX_LONELY && now >= t.next_think && now - t.text_at >= 4.6 && now - t.last_input >= 6.0 {
             let lang = self.lang();
             // Only when the player is slow: she thinks (a tiny peep) or gives a times table hint.
-            t.idea = self.rng.below(2) == 0;
+            t.idea = self.progress.indirect_help && self.rng.below(2) == 0;
             let cat = if t.idea { Cat::TabHint } else { Cat::TabThink };
             t.thought = Some(self.content.say(&lang, cat, "", &mut self.rng, &mut self.recent, self.progress.male));
             t.thought_at = now;

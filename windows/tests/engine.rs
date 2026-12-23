@@ -361,7 +361,7 @@ fn seasons_open_a_month_before_and_hide_their_accessories() {
 #[test]
 fn the_accessory_catalogue_is_complete() {
     use almighty24::ui::acc::{self, Slot};
-    assert!(acc::count() >= 162, "many accessories to win");
+    assert!(acc::count() >= 186, "many accessories to win");
     let ids = acc::ids();
     let mut sorted = ids.clone(); sorted.sort(); sorted.dedup();
     assert_eq!(sorted.len(), ids.len(), "ids are unique");

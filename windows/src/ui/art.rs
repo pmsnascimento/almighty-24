@@ -137,6 +137,7 @@ pub fn mascot(g: &mut Gfx, skin: &Skin, x: f32, y: f32, size: f32, p: &Pose, sub
     let crest_scale = 1.0 + if p.act == Act::Crest { 0.16 * a } else if p.act == Act::Wow { 0.28 * a } else { 0.0 };
     let outline = skin.outline;
 
+    if size >= 60.0 { for id in p.dress { if id > 0 { super::acc::draw_behind(g, id, base, l); } } }
     let ct = base.pre_rotate_at(sway, 50.0, 40.0).pre_concat(Transform::from_row(1.0, 0.0, 0.0, crest_scale, 0.0, 40.0 * (1.0 - crest_scale)));
     let cp = crest();
     g.path(&cp, ct, Some(color(skin.crest, 1.0)), Some((color(outline, 1.0), 2.5)), false);

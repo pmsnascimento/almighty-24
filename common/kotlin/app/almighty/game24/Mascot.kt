@@ -211,6 +211,7 @@ private fun DrawScope.draw(skin: Skin, mood: Mood, cur: Act, a: Float, loop: Flo
     val turn = if (cur == Act.Twirl) sin(loop * 6f * PI.toFloat()) * a else 0f
 
     scale(this.size.width / 100f, Offset.Zero) {
+        drawBehind(dress, loop)
         rotate(sway, CREST_PIVOT) {
             scale(1f, crestScale, CREST_PIVOT) {
                 drawPath(CREST, skin.crest); drawPath(CREST, skin.outline, style = line)

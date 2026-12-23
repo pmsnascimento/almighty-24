@@ -23,7 +23,7 @@ Uma caturrinha simpática joga contigo. Ela fica contente quando acertas, anima-
 3. Se der **24**, ganhaste! 🎉
 
 - **Desfazer** volta um passo atrás e **Recomeçar** põe as cartas como estavam. Os dois são grátis, sempre.
-- **Ajuda** (uma por jogo): responde a uma pergunta da tabuada e a caturrinha mostra um bom passo seguinte. Se o 24 já não der, ela sugere desfazer.
+- **Ajuda** (no máximo duas por jogo): responde a uma pergunta da tabuada e a caturrinha mostra um bom passo seguinte. Se o 24 já não der, ela sugere desfazer. Cada ajuda gasta uma semente do jogo.
 - As divisões que não dão certo ficam em fração (por exemplo 8/3), nunca arredondadas.
 - Jogas ao teu ritmo, com todo o tempo do mundo, e podes tentar quantas vezes quiseres.
 - Os jogos são criados por um algoritmo: nunca são iguais e ficam mais difíceis aos poucos (10 graus de dificuldade). A caturrinha reage ao que está mesmo certo ou errado nas cartas, não a uma resposta guardada.
@@ -35,7 +35,7 @@ Uma caturrinha simpática joga contigo. Ela fica contente quando acertas, anima-
 
 ## Sementes, ovos e caturrinhas e caturrinhos
 
-- Cada jogo dá até **3 sementes** 🌻 (3 sem ajuda, 2 com ajuda). Repetir um jogo nunca tira sementes.
+- Cada jogo dá até **3 sementes** 🌻 (3 sem ajuda, 2 com uma ajuda, 1 com duas). Repetir um jogo nunca tira sementes.
 - Há **22 níveis** e cada nível é um **ovo** com 6 jogos (12 nos quatro últimos níveis, os de metal). Quanto mais avanças, mais difíceis são os jogos (10 graus de dificuldade). Com 90% das sementes de um nível já podes passar ao seguinte.
 - Com todas as sementes, o ovo **choca**! É um **ovo misterioso**: toca nele muitas vezes (o número é sorteado, entre 5 e 12). Cada toque faz o estalido da casca a rachar e só depois de abrir é que a caturrinha se alegra.
 - Há **23 caturrinhas e caturrinhos** para colecionar: a lutina (a primeira), 18 cores diferentes e as de **bronze, prata, ouro e platina**. Quando nasce uma nova, podes escolhê-la como **mascote**: o botão muda para "Já é a tua mascote!", e ela faz corações e pia de contente. Na Coleção também se troca de mascote.
@@ -62,14 +62,14 @@ Gostas de contas? Treina a **tabuada** num jogo sem fim, sem sementes, sem ajuda
 
 ## Guarda-roupa
 
-Há **162 acessórios** (chapéus, óculos, laços, colares, lápis, régua, livro e muito mais) e cada um se ganha num presente. Alguns só aparecem na época certa (Natal, Carnaval, Páscoa, Halloween, Santos Populares e mais), cerca de um mês antes da data, num botão **Especial** do Guarda-roupa, e as prendas dessa altura vêm embrulhadas com o papel da época. No **Guarda-roupa** (o ícone do cabide no início) cada caturrinha veste o que quiser: uma coisa na cabeça, uma na cara, uma ao pescoço e uma na asa. **Desliza o dedo para o lado** para trocar de caturrinha ou caturrinho (uns pontos mostram em qual estás). De vez em quando ela espreita para o lado, pia e sugere que deslizes. Vestir, tirar e desembrulhar fazem só um ruído suave, sem pios.
+Há **186 acessórios** (chapéus, óculos, laços, colares, lápis, régua, livro e muito mais) e cada um se ganha num presente. Alguns só aparecem na época certa (Natal, Carnaval, Páscoa, Halloween, Santos Populares e mais), cerca de um mês antes da data, num botão **Especial** do Guarda-roupa, e as prendas dessa altura vêm embrulhadas com o papel da época. No **Guarda-roupa** (o ícone do cabide no início) cada caturrinha veste o que quiser: uma coisa na cabeça, uma na cara, uma ao pescoço e uma na asa. **Desliza o dedo para o lado** para trocar de caturrinha ou caturrinho (uns pontos mostram em qual estás). De vez em quando ela espreita para o lado, pia e sugere que deslizes. Vestir, tirar e desembrulhar fazem só um ruído suave, sem pios.
 
 <p align="center">
 <img src="docs/screenshots/android-wardrobe.png" width="200" alt="Guarda-roupa">
 <img src="docs/screenshots/windows-wardrobe.png" width="200" alt="Deslizar para trocar de caturrinha ou caturrinho">
 <img src="docs/screenshots/android-dressed.png" width="200" alt="Caturrinhas e caturrinhos vestidos">
 </p>
-<p align="center"><img src="docs/screenshots/android-accessories.png" width="600" alt="Os 162 acessórios"></p>
+<p align="center"><img src="docs/screenshots/android-accessories.png" width="600" alt="Os 186 acessórios"></p>
 
 <p align="center"><img src="docs/screenshots/android-special.png" width="200" alt="O botão Especial do Guarda-roupa"> <img src="docs/screenshots/windows-special.png" width="200" alt="Special button in the Wardrobe"></p>
 
@@ -112,7 +112,7 @@ Quando o ecrã é largo (um tablet deitado, uma janela larga no Windows ou no na
 
 ## Definições e temas
 
-Tema automático, claro, escuro e AMOLED. Língua automática, Português (Portugal) ou inglês. Caturrinha ou caturrinho. **Mão com que se joga** (direita ou esquerda) e **Tamanho** (pequeno, normal, grande ou enorme). Procurar versões novas ligado ou desligado.
+Tema automático, claro, escuro e AMOLED. Língua automática, Português (Portugal) ou inglês. Caturrinha ou caturrinho. **Dicas leves da caturrinha** (ligadas ou desligadas). **Mão com que se joga** (direita ou esquerda) e **Tamanho** (pequeno, normal, grande ou enorme). Procurar versões novas ligado ou desligado.
 
 <p align="center">
 <img src="docs/screenshots/android-home-dark.png" width="200" alt="Tema escuro">
@@ -162,14 +162,14 @@ A card game that makes maths fun! You get **four number cards** and you must rea
 3. If it is **24**, you win! 🎉
 
 - **Undo** goes one step back and **Restart** puts the cards back as they were. Both are free, always.
-- **Help** (one per game): answer a times-table question and the cockatiel shows a good next step. If 24 can no longer be reached, she suggests Undo.
+- **Help** (at most two per game): answer a times-table question and the cockatiel shows a good next step. If 24 can no longer be reached, she suggests Undo. Each help costs one seed of the game.
 - Divisions that do not come out whole stay as fractions (for example 8/3), never rounded.
 - You play at your own pace, with all the time in the world, and can try as many times as you like.
 - Games are made by an algorithm, so they are never the same and slowly get harder (10 difficulty steps). The cockatiel reacts to what is really right or wrong on the table, not to a stored answer.
 
 ### Seeds, eggs and cockatiels
 
-- Every game gives up to **3 seeds** 🌻 (3 without help, 2 with help). Replaying a game never takes seeds away.
+- Every game gives up to **3 seeds** 🌻 (3 without help, 2 with one help, 1 with two). Replaying a game never takes seeds away.
 - There are **22 levels** and each level is an **egg** with 6 games (12 in the last four levels, the metal ones). The further you go, the harder the games get (10 difficulty steps). With 90% of a level's seeds you can already go to the next one.
 - With all the seeds the egg **hatches**! It is a **mystery egg**: tap it many times (the number is random, between 5 and 12). Every tap makes the click of a shell cracking, and only after it opens is the cockatiel glad.
 - There are **23 cockatiels** to collect (girls and boys): the lutino (the first one), 18 different colours, and **bronze, silver, gold and platinum** ones. When a new one hatches you can choose her as your **mascot**: the button changes to "Já é a tua mascote!" (She is your mascot now!), and she shows hearts and chirps happily. You can also change the mascot in the Collection.
@@ -181,7 +181,7 @@ Like sums? Practise the **times table** in an endless game with no seeds, no hel
 
 ### Wardrobe
 
-There are **162 accessories** (hats, glasses, bows, necklaces, a pencil, a ruler, a book and much more), and each one is won in a present. Some only show up at the right time of year (Christmas, Carnival, Easter, Halloween, Saints' Festivals and more), about a month before the date, in a **Special** button in the Wardrobe, and the presents of that time come wrapped in paper for the season. In the **Wardrobe** (the hanger icon on the home screen) each cockatiel wears what you like: one thing on the head, one on the face, one on the neck and one on the wing. **Swipe sideways** to change the cockatiel (dots show which one you are on). From time to time she peeks to the side, chirps and suggests the swipe. Wearing, removing and unwrapping make only a soft rustle, no chirps.
+There are **186 accessories** (hats, glasses, bows, necklaces, a pencil, a ruler, a book and much more), and each one is won in a present. Some only show up at the right time of year (Christmas, Carnival, Easter, Halloween, Saints' Festivals and more), about a month before the date, in a **Special** button in the Wardrobe, and the presents of that time come wrapped in paper for the season. In the **Wardrobe** (the hanger icon on the home screen) each cockatiel wears what you like: one thing on the head, one on the face, one on the neck and one on the wing. **Swipe sideways** to change the cockatiel (dots show which one you are on). From time to time she peeks to the side, chirps and suggests the swipe. Wearing, removing and unwrapping make only a soft rustle, no chirps.
 
 ### The cockatiel comments on everything you put on
 
@@ -216,7 +216,7 @@ When the screen is wide (a tablet on its side, a wide window on Windows or in th
 
 ### Settings and themes
 
-Automatic, light, dark and AMOLED themes. Language: automatic, European Portuguese or English. Girl or boy cockatiel. **Hand used to play** (right or left) and **Size** (small, normal, large or huge). Check for new versions on or off.
+Automatic, light, dark and AMOLED themes. Language: automatic, European Portuguese or English. Girl or boy cockatiel. **Gentle hints from the cockatiel** (on or off). **Hand used to play** (right or left) and **Size** (small, normal, large or huge). Check for new versions on or off.
 
 ### For parents
 

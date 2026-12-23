@@ -13,7 +13,7 @@ Faz 24 com quatro cartas! Um jogo de contas para crianças, com uma caturrinha s
 - Sementes para ganhar e ovos para chocar: cada ovo é um mistério que se abre com toques.
 - 23 caturrinhas e caturrinhos de cores diferentes para coleccionar.
 - Tabuada sem fim, com presentes para desembrulhar.
-- 162 acessórios para vestir no Guarda-roupa: chapéus, óculos, laços, colares, lápis, régua e muito mais.
+- 186 acessórios para vestir no Guarda-roupa: chapéus, óculos, laços, colares, lápis, régua e muito mais.
 - Sem anúncios, sem contas e sem recolha de dados. Não usa a internet.
 
 **Novidades desta versão**
@@ -32,7 +32,7 @@ Make 24 with four cards! A maths game for children, with a friendly cockatiel th
 - Seeds to earn and eggs to hatch: every egg is a mystery that opens with taps.
 - 23 cockatiels in different colours to collect.
 - Endless times tables, with presents to unwrap.
-- 162 accessories to wear in the Wardrobe: hats, glasses, bows, necklaces, a pencil, a ruler and much more.
+- 186 accessories to wear in the Wardrobe: hats, glasses, bows, necklaces, a pencil, a ruler and much more.
 - No ads, no accounts and no data collection. It does not use the internet.
 
 **What's new**

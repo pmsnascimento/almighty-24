@@ -28,6 +28,8 @@ pub struct Progress {
     pub male: bool,
     /// True when the games and menus go on the left in a wide window.
     pub left_handed: bool,
+    /// True when the cockatiel may give gentle hints on her own while the player is slow.
+    pub indirect_help: bool,
     /// The size of everything: 0 small, 1 normal, 2 large, 3 huge.
     pub ui_size: u8,
     /// True after "unlock all" in the parents menu: everything is owned and every season is open.
@@ -64,7 +66,7 @@ impl Progress {
     fn blank(dir: &Path, content: &Content) -> Progress {
         let mut p = Progress {
             file: dir.join("progress.json"), bak: dir.join("progress.json.bak"), seeds: HashMap::new(), theme: 0, show_solutions: false, language: 0,
-            start_tier: 1, auto_update: true, muted: false, male: false, left_handed: false, ui_size: 1, unlocked: false, acc_owned: BTreeSet::new(), outfits: Default::default(), last_check: 0, owned: BTreeSet::new(), hatched: BTreeSet::new(), selected_skin: content.default_skin.clone(), answered: 0, correct: 0, default_skin: content.default_skin.clone(), seeds_cap: content.seeds_per_game as i64, mem: false, dirty: std::cell::RefCell::new(None),
+            start_tier: 1, auto_update: true, muted: false, male: false, left_handed: false, indirect_help: true, ui_size: 1, unlocked: false, acc_owned: BTreeSet::new(), outfits: Default::default(), last_check: 0, owned: BTreeSet::new(), hatched: BTreeSet::new(), selected_skin: content.default_skin.clone(), answered: 0, correct: 0, default_skin: content.default_skin.clone(), seeds_cap: content.seeds_per_game as i64, mem: false, dirty: std::cell::RefCell::new(None),
         };
         p.owned.insert(p.default_skin.clone());
         p
@@ -172,6 +174,8 @@ impl Progress {
     /// Chooses which side the games and menus use in a wide window.
     pub fn set_left_handed(&mut self, on: bool) { self.left_handed = on; self.save(); }
     /// Chooses the size of everything (0 to 3).
+    /// Turns the gentle hints of the cockatiel on or off.
+    pub fn set_indirect_help(&mut self, on: bool) { self.indirect_help = on; self.save(); }
     pub fn set_ui_size(&mut self, i: u8) { self.ui_size = i.min(3); self.save(); }
     /// True when the player owns this accessory.
     pub fn owns_acc(&self, id: u8) -> bool { self.acc_owned.contains(&id) }
@@ -223,7 +227,7 @@ impl Progress {
     /// The progress as JSON text, ready to be saved.
     fn to_json(&self) -> String {
         let seeds: Map<String, Value> = self.seeds.iter().map(|(k, v)| (k.clone(), json!(v))).collect();
-        json!({"theme": self.theme, "language": self.language, "showSolutions": self.show_solutions, "startTier": self.start_tier, "autoUpdate": self.auto_update, "muted": self.muted, "unlocked": self.unlocked, "male": self.male, "leftHanded": self.left_handed, "uiSize": self.ui_size, "acc": self.acc_owned, "outfit": self.outfits, "lastCheck": self.last_check,
+        json!({"theme": self.theme, "language": self.language, "showSolutions": self.show_solutions, "startTier": self.start_tier, "autoUpdate": self.auto_update, "muted": self.muted, "unlocked": self.unlocked, "male": self.male, "leftHanded": self.left_handed, "indirectHelp": self.indirect_help, "uiSize": self.ui_size, "acc": self.acc_owned, "outfit": self.outfits, "lastCheck": self.last_check,
             "answered": self.answered, "correct": self.correct, "skins": self.owned, "hatched": self.hatched, "selected": self.selected_skin, "seeds": seeds}).to_string()
     }
 
@@ -249,6 +253,7 @@ impl Progress {
             self.muted = o["muted"].as_bool().unwrap_or(false);
             self.male = o["male"].as_bool().unwrap_or(false);
             self.left_handed = o["leftHanded"].as_bool().unwrap_or(false);
+            self.indirect_help = o["indirectHelp"].as_bool().unwrap_or(true);
             self.ui_size = (o["uiSize"].as_u64().unwrap_or(1) as u8).min(3);
             self.unlocked = o["unlocked"].as_bool().unwrap_or(false); crate::ui::acc::set_show_all(self.unlocked);
             for a in o["acc"].as_array().into_iter().flatten().filter_map(|a| a.as_u64()) { if crate::ui::acc::get(a as u8).is_some() { self.acc_owned.insert(a as u8); } }

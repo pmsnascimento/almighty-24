@@ -39,7 +39,7 @@ class ScreenshotTest {
 
     @Composable
     private fun Frame(colors: Colors, content: @Composable () -> Unit) {
-        CompositionLocalProvider(LocalColors provides colors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.8") { Box(Modifier.fillMaxSize().background(colors.bg)) { content() } }
+        CompositionLocalProvider(LocalColors provides colors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.9") { Box(Modifier.fillMaxSize().background(colors.bg)) { content() } }
     }
 
     private fun play(colors: Colors, p: Progress = progress()) {
@@ -50,7 +50,7 @@ class ScreenshotTest {
     private fun tap(vararg d: String) = d.forEach { rule.onNodeWithContentDescription(it).performClick(); rule.waitForIdle() }
 
     @Test fun homeLight() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, null, {}) {} } }; shot("home-light") }
-    @Test fun homeUpdate() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, app.almighty.game24.engine.Updates.Info("1.0.9", "https://github.com/x", null), {}) {} } }; shot("home-update") }
+    @Test fun homeUpdate() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, app.almighty.game24.engine.Updates.Info("1.0.10", "https://github.com/x", null), {}) {} } }; shot("home-update") }
     @Test fun homeDark() { val p = progress(); rule.setContent { Frame(DarkColors) { HomeScreen(p, null, {}) {} } }; shot("home-dark") }
 
     @Test fun worldsAmoled() {
@@ -150,7 +150,7 @@ class ScreenshotTest {
 
     @Test fun settings() {
         val p = progress()
-        rule.setContent { Frame(LightColors) { SettingsScreen(p, "1.0.8", {}, {}, {}, {}) } }
+        rule.setContent { Frame(LightColors) { SettingsScreen(p, "1.0.9", {}, {}, {}, {}) } }
         shot("settings")
     }
 
@@ -268,7 +268,7 @@ class ScreenshotTest {
         p.putOn(sk, 3); kotlin.test.assertContentEquals(IntArray(4), p.outfit("other"))
         p.strip(sk); kotlin.test.assertContentEquals(IntArray(4), p.outfit(sk))
         p.setMale(true)
-        kotlin.test.assertTrue(Accessories.count >= 162)
+        kotlin.test.assertTrue(Accessories.count >= 186)
         for (s in Slot.entries) kotlin.test.assertTrue(Accessories.idsOf(s).size >= 8)
         kotlin.test.assertEquals(Accessories.count, Accessories.ids().max())
     }

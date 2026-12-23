@@ -25,7 +25,7 @@ import kotlin.math.min
 enum class Slot(val key: String) { Head("slot_head"), Face("slot_face"), Neck("slot_neck"), Wing("slot_wing") }
 
 /** One drawing step of an accessory: a polygon, circle, oval, rectangle or line with its colours. */
-internal class AccOp(val face: Boolean, val fill: Color?, val line: Color?, val lw: Float, val kind: Char, val n: FloatArray)
+internal class AccOp(val face: Boolean, val behind: Boolean, val fill: Color?, val line: Color?, val lw: Float, val kind: Char, val n: FloatArray)
 
 /** One accessory: its id, where it is worn and the drawing steps. [x0], [y0], [x1], [y1] are its outer box. */
 class Acc internal constructor(val id: Int, val slot: Slot, val season: String? = null) {
@@ -60,7 +60,7 @@ object Accessories {
                 continue
             }
             val cur = list.lastOrNull() ?: continue
-            val face = t[1] == "1"
+            val face = t[1] == "1"; val behind = t[1] == "2"
             val fill: Color?; val line: Color?; val lw: Float; val n: FloatArray
             if (t[0] == "L") {
                 lw = t[3].toFloatOrNull() ?: 1f
@@ -85,7 +85,7 @@ object Accessories {
                 else -> continue
             }
             cur.x0 = min(cur.x0, a - pad); cur.y0 = min(cur.y0, b - pad); cur.x1 = max(cur.x1, c + pad); cur.y1 = max(cur.y1, d + pad)
-            cur.ops += AccOp(face, fill, line, lw, t[0][0], n)
+            cur.ops += AccOp(face, behind, fill, line, lw, t[0][0], n)
         }
         return list.filter { it.id > 0 && it.ops.isNotEmpty() }
     }
@@ -142,8 +142,11 @@ object Accessories {
 }
 
 /** Draws every step of an accessory. Steps marked as face go through [face], so they can follow the head turn. */
-private fun DrawScope.runOps(a: Acc, face: (DrawScope.() -> Unit) -> Unit) {
+private fun DrawScope.runOps(a: Acc, only: Int = 0, face: (DrawScope.() -> Unit) -> Unit) {
     for (op in a.ops) {
+        // only: 0 = every step (icons), 1 = steps in front of her, 2 = steps behind her.
+        if (only == 1 && op.behind) continue
+        if (only == 2 && !op.behind) continue
         val draw: DrawScope.() -> Unit = {
             val n = op.n
             val st = Stroke(width = op.lw)
@@ -174,7 +177,18 @@ fun DrawScope.drawDress(dress: IntArray, turn: Float) {
     for (id in dress) {
         if (id <= 0) continue
         val a = Accessories.get(id) ?: continue
-        runOps(a) { body -> withTransform({ translate(turn * 11f, 0f); scale(1f - 0.3f * abs(turn), 1f, Offset(50f, 58f)) }) { body() } }
+        runOps(a, 1) { body -> withTransform({ translate(turn * 11f, 0f); scale(1f - 0.3f * abs(turn), 1f, Offset(50f, 58f)) }) { body() } }
+    }
+}
+
+/** Draws what happens behind her (fireworks, sparkles, bubbles). It breathes gently with the animation time [loop]. */
+fun DrawScope.drawBehind(dress: IntArray, loop: Float) {
+    val k = 1f + 0.05f * kotlin.math.sin(loop * 6f * Math.PI.toFloat())
+    for (id in dress) {
+        if (id <= 0) continue
+        val a = Accessories.get(id) ?: continue
+        if (a.ops.none { it.behind }) continue
+        scale(k, k, Offset(50f, 58f)) { runOps(a, 2) { body -> body() } }
     }
 }
 

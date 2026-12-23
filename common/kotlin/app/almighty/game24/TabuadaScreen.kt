@@ -62,7 +62,7 @@ fun TabuadaScreen(p: Progress, onBack: () -> Unit) {
         if (picked == null) {
             delay(Random.nextLong(9000, 12000))
             // Only when the player is slow: she thinks (a tiny peep) or gives a times table hint.
-            hint = Random.nextBoolean()
+            hint = p.indirectHelp && Random.nextBoolean()
             thought = phrases.say(if (hint) Cat.TabHint else Cat.TabThink)
             Sounds.think(); cue = Cue(Act.Think)
             delay(readTime(thought ?: "")); thought = null

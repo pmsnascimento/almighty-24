@@ -4,7 +4,7 @@ package app.almighty.game24.engine
 import kotlin.random.Random
 
 /** The moments of the game that have their own messages. */
-enum class Cat { Start, Good, Curious, End, Win, Help, Undo, Think, TabStart, TabGood, TabBad, TabStreak, TabThink, TabChat, TabMilestone, Idea, TabHint }
+enum class Cat { Start, Good, Curious, End, Win, Help, Undo, Think, TabStart, TabGood, TabBad, TabStreak, TabThink, TabChat, TabMilestone, Idea, TabHint, Nudge }
 
 /** A sentence is an opener, a middle and a closer. Many small lists give thousands of different messages. */
 class Pack(val openers: List<String>, val middles: List<String>, val closers: List<String>) {
@@ -233,13 +233,17 @@ class Phrases(private val lang: String, private val rnd: Random = Random.Default
             )
         )
 
-        /** Adds the extra parts of [more] after the parts of [base] in every category. */
-        private fun join(base: Map<Cat, Pack>, more: Map<Cat, Pack>): Map<Cat, Pack> = base.mapValues { (c, p) ->
-            val x = more[c] ?: return@mapValues p
-            Pack(p.openers + x.openers, p.middles + x.middles, p.closers + x.closers)
+        /** Adds the extra parts of [more] after the parts of [base] in every category (a category that only [more] has is added whole). */
+        private fun join(base: Map<Cat, Pack>, vararg more: Map<Cat, Pack>): Map<Cat, Pack> {
+            val all = base.toMutableMap()
+            for (m in more) for ((c, x) in m) {
+                val p = all[c]
+                all[c] = if (p == null) x else Pack(p.openers + x.openers, p.middles + x.middles, p.closers + x.closers)
+            }
+            return all
         }
 
-        val PT: Map<Cat, Pack> = join(PT_BASE, PhrasesMore.PT)
-        val EN: Map<Cat, Pack> = join(EN_BASE, PhrasesMore.EN)
+        val PT: Map<Cat, Pack> = join(PT_BASE, PhrasesMore.PT, PhrasesMore2.PT)
+        val EN: Map<Cat, Pack> = join(EN_BASE, PhrasesMore.EN, PhrasesMore2.EN)
     }
 }

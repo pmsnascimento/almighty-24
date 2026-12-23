@@ -45,7 +45,7 @@ const TB: f32 = 32.0;
 /// How many different wardrobe tips exist.
 const WARD_HINTS: i64 = 10;
 /// When nobody touches the screen she thinks out loud this many times, then waits quietly (saves battery and ears).
-const MAX_LONELY: u8 = 3;
+const MAX_LONELY: u8 = 4;
 const QUIET_AFTER: f32 = 90.0;
 const MAX_LONELY_HOME: u8 = 5;
 /// How long a caption stays on screen, in seconds: longer texts stay longer.
@@ -66,7 +66,7 @@ pub enum Screen { Home, Worlds, Egg(i64, usize), Play { tier: i64, level: usize,
 /// Everything a tap can do. Each tappable area stores one of these.
 #[derive(Clone)]
 enum Do {
-    Go(Screen), Back, Card(usize), Op(usize), Undo, Restart, Help, Solution, CloseDialog, Noop, Answer(usize), AskAgain, Theme(u8), Lang(u8), Gender(bool), Hand(bool), Size(u8), WearAcc(u8), LockedAcc, PutOn(u8), TapEgg, TapGift, WardSkin(i32), WardSlot(usize), WardSpecial, Strip,
+    Go(Screen), Back, Card(usize), Op(usize), Undo, Restart, Help, Solution, CloseDialog, Noop, Answer(usize), AskAgain, Theme(u8), Lang(u8), Gender(bool), Hand(bool), Nudges(bool), Size(u8), WearAcc(u8), LockedAcc, PutOn(u8), TapEgg, TapGift, WardSkin(i32), WardSlot(usize), WardSpecial, Strip,
     Solutions(bool), StartTier(i64), ResetAsk, ResetDo, UnlockAsk, UnlockDo, Gate(i64), Pick(String), Next, Practice, TabPick(usize), PlayNow, FreePlay, ChooseMascot,
     Check, Install, AutoUpdate(bool), Open(String), ToggleMute, PetTap, PetHold,
 }
@@ -133,7 +133,7 @@ impl Anim {
 
 /// The state of the puzzle screen: the game, the selection, the mascot, the words she says and the hatching.
 struct Play {
-    tier: i64, level: usize, game: Game, puzzle: Puzzle, sel_a: Option<usize>, sel_op: Option<usize>, hint: Option<Hint>, help_used: bool,
+    tier: i64, level: usize, game: Game, puzzle: Puzzle, sel_a: Option<usize>, sel_op: Option<usize>, hint: Option<Hint>, helps: u8,
     ops: [usize; 4], say: String, last_say: String, say_at: f32, last_input: f32, thought: Option<String>, thought_at: f32, mood: Mood, won: bool, reward: Option<Skin>, won_at: f32, anim: Anim, party: usize, extra: u8, idea: bool,
     /// Hatching: the player taps the egg until it opens (5 to 12 taps).
     taps: u32, taps_need: u32, tap_at: f32, hatch_at: f32, peeped: bool, chosen_at: f32, lonely: u8,
@@ -588,6 +588,7 @@ impl App {
             Do::Lang(l) => self.progress.set_language(l),
             Do::Gender(m) => self.progress.set_male(m),
             Do::Hand(l) => self.progress.set_left_handed(l),
+            Do::Nudges(on) => self.progress.set_indirect_help(on),
             Do::Size(i) => self.progress.set_ui_size(i),
             Do::WearAcc(id) => {
                 let skin = self.ward.skin.clone();

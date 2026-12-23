@@ -20,7 +20,7 @@ impl App {
     #[doc(hidden)]
     pub fn test_act(&mut self, what: &str) {
         if let Some(id) = what.strip_prefix("wear:") { self.act(Do::WearAcc(id.parse().unwrap())); return; }
-        match what { "tap_egg" => self.act(Do::TapEgg), "choose" => self.act(Do::ChooseMascot), _ => {} }
+        match what { "tap_egg" => self.act(Do::TapEgg), "choose" => self.act(Do::ChooseMascot), "help" => self.apply_help(), _ => {} }
     }
     /// For the picture tests only: the parents menu with the question already answered.
     #[doc(hidden)]
@@ -46,6 +46,29 @@ impl App {
     /// For the picture tests only: the egg opened at time `at`.
     pub fn force_hatch(&mut self, at: f32) {
         if let Some(pl) = &mut self.play { pl.taps = pl.taps_need; pl.hatch_at = at; }
+    }
+    /// For the tests only: true when the Help button of the screen can be pressed now (call after a render).
+    #[doc(hidden)]
+    pub fn help_available(&self) -> bool { self.hits.iter().any(|h| matches!(h.act, Do::Help)) }
+    /// For the tests only: the longest possible phrase of every kind in both languages, as the number of lines it needs in a bubble
+    /// of the given width. Returns the phrases that need more than four lines (they would be cut), so the list should be empty.
+    #[doc(hidden)]
+    pub fn phrases_that_do_not_fit(&mut self, width: f32) -> Vec<String> {
+        let mut bad = Vec::new();
+        for lang in ["pt", "en"] {
+            for cat in Cat::ALL {
+                let Some(p) = self.content.parts(lang, cat) else { continue };
+                let top = |v: &Vec<String>| { let mut w = v.clone(); w.sort_by_key(|t| std::cmp::Reverse(t.chars().count())); w.truncate(4); if w.is_empty() { w.push(String::new()); } w };
+                let (o, m, c) = (top(&p.openers), top(&p.middles), top(&p.closers));
+                for a in &o { for b in &m { for d in &c {
+                    // placeholders are replaced by the longest values they can have
+                    let t = format!("{a} {b} {d}").replace("{op}", "a multiplicação").replace("{n}", "12").replace("{left}", "quatro").split_whitespace().collect::<Vec<_>>().join(" ");
+                    let lines = self.gfx.wrap(&t, 13.0, true, width - 32.0);
+                    if lines.len() > 4 { bad.push(format!("{lang}/{cat:?}: {t}")); }
+                } } }
+            }
+        }
+        bad
     }
     /// True when the puzzle on screen is solved.
     pub fn is_won(&self) -> bool { self.play.as_ref().map_or(false, |p| p.won) }

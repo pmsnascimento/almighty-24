@@ -2,6 +2,24 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.9
+
+**Português**
+- Cada jogo do 24 permite no máximo **duas ajudas**, e cada ajuda gasta uma semente: o jogo dá 3 sementes sem ajuda, 2 com uma ajuda e 1 com duas. O botão Ajuda mostra quantas faltam.
+- Quando o jogador demora a escolher a próxima operação, a caturrinha dá, de vez em quando e à sorte, uma **dica leve** sobre o jogo atual (por exemplo, que carta experimentar ou quantas faltam). Há milhares de frases diferentes. Pode ser desligado em Definições, em **Dicas leves da caturrinha** (na tabuada também).
+- Mais frases em todas as categorias e revisão do português de Portugal e do inglês. Um novo teste garante que todas as frases cabem na bolha de conversa.
+- **24 adereços novos** (agora são 186), fáceis de reconhecer: arco-íris, bolhas, corações, estrelas, sol e neve, que se mexem **por trás** da caturrinha, e ainda cerejas, folhas, chapéu-de-chuva, capacete de bombeiro, nariz de porquinho, borboleta, bandana, cachecol, laço, banana, morango, tulipa, chocolate quente, bola de praia, peixinho, borboleta, joaninha e pizza.
+- O **fogo de artifício** passou a ser uma animação por trás da caturrinha. Redesenhados para ficarem mais claros: antenas, corno de unicórnio, chapéu de Ano Novo, fita de cabeça (antes "fita de desporto") e pintura de tigre.
+- Igual no Android, no Windows e no navegador.
+
+**English**
+- Each 24 game allows at most **two helps**, and each help costs one seed: a game gives 3 seeds with no help, 2 with one help and 1 with two. The Help button shows how many are left.
+- When the player takes a while to choose the next operation, the cockatiel now and then gives a **gentle hint** about the current game, picked at random (for example which card to try or how many are left). There are thousands of different lines. It can be switched off in Settings, **Gentle hints from the cockatiel** (Tabuada too).
+- More lines in every category, and a review of the European Portuguese and English texts. A new test checks that every line fits in the speech bubble.
+- **24 new accessories** (now 186), easy to recognise: rainbow, bubbles, hearts, stars, sun and snow, which move **behind** the cockatiel, plus cherries, leaves, umbrella hat, fire helmet, pig nose, butterfly, bandana, scarf, bow, banana, strawberry, tulip, hot chocolate, beach ball, little fish, ladybird and pizza.
+- The **fireworks** are now an animation behind the cockatiel. Redrawn to be clearer: antennae, unicorn horn, New Year hat, headband (was "sports band") and tiger paint.
+- Same on Android, Windows and the browser.
+
 ## 1.0.8
 
 **Português**

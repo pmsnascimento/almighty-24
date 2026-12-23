@@ -12,7 +12,7 @@ Android (Kotlin and Jetpack Compose), Windows (Rust, one small `.exe`), browser 
 - Four cards in a 2 x 2 grid and four operators (+ − × ÷). Tap a card, an operator, another card: the two become one card. When one card is left, 24 wins.
 - Division that is not whole stays an exact fraction (for example 8/3). Results are never rounded.
 - **Undo** and **Restart** are free. When a game does not reach 24, the cockatiel cheers the child on and the cards can be reset with one tap.
-- **Help** (one per game): the child answers a times-table question (a × b, b from 2 to 9, three options, no timer). A right answer highlights the two cards and the operator of a good next step, found by solving again from the cards on the table. If 24 can no longer be reached it suggests Undo. A different answer shows the right one kindly and offers another question.
+- **Help** (at most two per game, each costs one seed): the child answers a times-table question (a × b, b from 2 to 9, three options, no timer). A right answer highlights the two cards and the operator of a good next step, found by solving again from the cards on the table. If 24 can no longer be reached it suggests Undo. A different answer shows the right one kindly and offers another question.
 - The app never shows a solution by default. Parents can switch on "Show solutions" in the parents menu.
 - The child always plays at their own pace: no timer, and every game can be tried again.
 
@@ -20,7 +20,7 @@ Android (Kotlin and Jetpack Compose), Windows (Rust, one small `.exe`), browser 
 Puzzles are made by a seeded generator, never stored. The same seed gives the same puzzle on every platform. Ten tiers set the rules (operators, card range, score band, fractions). Early tiers use few operators and many easy solutions; tiers 5 to 10 are rare sets found by sampling and checking with the solver; tiers 9 and 10 need fractions in the middle. The difficulty score comes from the solver: operation kinds in the easiest solution, shape of the expression, size of the numbers, fractions, and how few solutions exist.
 
 ## 5. Seeds, eggs, levels and cockatiels
-- A game gives up to **3 seeds** (3 without help, 2 with help). A replay never lowers the seeds already earned and never shows fewer than the game holds.
+- A game gives up to **3 seeds** (3 without help, 2 with one help, 1 with two). A replay never lowers the seeds already earned and never shows fewer than the game holds.
 - There are **22 levels**. Each level is an **egg** that holds 6 games (12 in the last four levels, the metal ones). The egg shows the colour of the cockatiel inside and its seeds. Levels are grouped in 10 difficulty steps (tiers), with 3 levels in each of the first six steps and 1 in each of the last four.
 - At 90% of the seeds of an egg the next level opens; at 100% the egg hatches and a new cockatiel joins the collection.
 - 23 cockatiels: the lutino (first one), 18 colours in the first 18 levels, and bronze, silver, gold and platinum in the last four.
@@ -31,7 +31,7 @@ Puzzles are made by a seeded generator, never stored. The same seed gives the sa
 A separate endless game: no seeds, no help, no timer. The cockatiel has her own phrases. Every 10 right answers there is a small party. After 10 to 20 right answers in a row a **present** appears: tap it 3 to 6 times to unwrap it and find an accessory.
 
 ## 7. Accessories and Wardrobe
-- 162 accessories in 4 slots (head, face, neck, wing), defined in `common/resources/accessories.txt`.
+- 186 accessories in 4 slots (head, face, neck, wing), defined in `common/resources/accessories.txt`. A drawing step with layer `2` is drawn behind the cockatiel and breathes gently with the animation (rainbow, fireworks, sun...); icons show it still.
 - The **Wardrobe** (hanger icon on the home screen) shows one cockatiel at a time. She can wear one thing in each slot. Swipe sideways to change cockatiel (dots show where you are). From time to time she peeks sideways, chirps and suggests the swipe (10 different lines).
 - **Special times of the year.** 76 accessories belong to a season (Christmas, New Year, Three Kings' Day, Valentine's Day, Carnival, Father's Day, Freedom Day, Easter, Mother's Day, Saints' Festivals, Summer, Halloween, St Martin's Day). The seasons are the `Z` lines of `accessories.txt`: a window of dates, or days around Easter for Carnival and Easter. A window opens about a month before the date. Outside its window a seasonal accessory is hidden everywhere (wardrobe lists, counts and presents). While a window is open, a **Special** button (gold star) appears next to the four places in the Wardrobe and shows the accessories of every open season, with locked presents for those she does not have yet. Half of the presents then come from the open seasons, wrapped in paper of that season (its own colours and small picture, plus a random pattern). The date comes from the device clock. The parents menu has an **Unlock everything** option (with a confirm) that gives every accessory and cockatiel and opens every season, only for looking at everything; erasing progress undoes it.
 - Wearing, removing and unwrapping make only a soft rustle sound, never a chirp.
@@ -55,6 +55,7 @@ Home, Levels, Games of a level (egg), Play, Win, Egg and hatch screens, Collecti
 - Theme: automatic, light, dark, AMOLED.
 - Language: automatic, Português (Portugal), English.
 - Cockatiel: girl or boy.
+- Gentle hints from the cockatiel: on (default) or off. When on, if the player is slow, she sometimes says a light hint about the current game (random, 10 to 16 seconds apart, at most four in a row). Also used in Tabuada.
 - Hand used to play: right (default) or left. Only changes a wide window (see section 9).
 - Size: small, normal, large or huge. Android scales every dp by 0.85, 1, 1.15 or 1.3. Windows and web scale the whole picture the same way, but never so much that the layout no longer fits.
 - Sounds on or off (also the mute button on Home).

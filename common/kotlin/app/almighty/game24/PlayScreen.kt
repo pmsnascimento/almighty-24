@@ -27,6 +27,9 @@ import kotlinx.coroutines.withContext
 import androidx.compose.ui.draw.alpha
 import kotlin.random.Random
 
+/** The most helps a player can use in one game. Each one costs a seed. */
+const val MAX_HELPS = 2
+
 /** One puzzle screen. The puzzle is made on a background thread from the seed, then the board is shown. */
 @Composable
 fun PlayScreen(p: Progress, s: Screen.Play, onGo: (Screen) -> Unit, onExit: () -> Unit, onSkin: (String) -> Unit = {}) {
@@ -78,7 +81,8 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
     var selA by remember { mutableStateOf<Int?>(null) }
     var selOp by remember { mutableStateOf<Op?>(null) }
     var hint by remember { mutableStateOf<Hint?>(null) }
-    var helpUsed by remember { mutableStateOf(false) }
+    // Each game allows at most MAX_HELPS helps. Every help costs one seed of the reward.
+    var helps by remember { mutableIntStateOf(0) }
     var say by remember { mutableStateOf<Say>(Say.Start) }
     var speakId by remember { mutableIntStateOf(0) }
     var shown by remember { mutableStateOf(true) }
@@ -123,7 +127,7 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
                 if (game.finished) {
                     if (game.won) {
                         won = true; mood = Mood.Cheer; speak(Say.Win)
-                        if (s.level > 0) { p.finishLevel(s.tier, s.level, if (helpUsed) 2 else 3); reward = p.claimEgg(s.tier, s.level) }
+                        if (s.level > 0) { p.finishLevel(s.tier, s.level, Worlds.SEEDS_PER_GAME - helps); reward = p.claimEgg(s.tier, s.level) }
                     } else { mood = Mood.Curious; speak(Say.End(game.moves)) }
                 } else if (Solver.isSolvable(game.cards.filterNotNull())) {
                     // Good moves are not always answered: feedback should be varied, not constant.
@@ -140,6 +144,7 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
 
     val lang = LocalTexts.current.lang
     val phrases = remember(lang, Look.male) { Phrases(lang, male = Look.male) }
+    val opNames = Op.entries.associateWith { tr(opNoun(it)) }
     val opText = (say as? Say.Help)?.let { tr(opNoun(it.op)) }.orEmpty()
     val text = remember(speakId) {
         when (val sy = say) {
@@ -156,12 +161,24 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
     LaunchedEffect(speakId) { shown = true; delay(readTime(text)); shown = false }
     LaunchedEffect(lastInput) {
         // Nobody touching: she thinks out loud a few times, then waits quietly until the next touch.
-        repeat(3) {
-            delay(14_000)
+        repeat(4) {
+            delay(Random.nextLong(10_000, 16_000))
             if (won) return@LaunchedEffect
-            // Waiting a long time: she thinks (a tiny peep) or gives an idea for this game.
-            idea = Random.nextBoolean()
-            thought = phrases.say(if (idea) Cat.Idea else Cat.Think)
+            // Waiting a long time: she thinks (a tiny peep) or, when gentle hints are on, says a very light hint about this very game.
+            val roll = Random.nextInt(10)
+            val cat = if (!p.indirectHelp) Cat.Think else if (roll < 6) Cat.Nudge else if (roll < 8) Cat.Idea else Cat.Think
+            idea = cat != Cat.Think
+            thought = if (cat == Cat.Nudge) {
+                when (val h = Hints.next(game, 3)) {
+                    is Hint.Step -> {
+                        val n = game.cards[if (Random.nextBoolean()) h.a else h.b]?.value?.toString().orEmpty()
+                        val left = game.cards.count { it != null }
+                        val word = if (lang == "pt") (when (left) { 4 -> "quatro"; 3 -> "três"; else -> "duas" }) else (when (left) { 4 -> "four"; 3 -> "three"; else -> "two" })
+                        phrases.say(Cat.Nudge, opNames.getValue(h.op)).replace("{n}", n).replace("{left}", word)
+                    }
+                    else -> phrases.say(Cat.Undo)
+                }
+            } else phrases.say(cat)
             Sounds.think(); cue = Cue(Act.Think)
             delay(readTime(thought ?: ""))
             thought = null
@@ -231,7 +248,7 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
             }
             Row(horizontalArrangement = Arrangement.spacedBy(GAP)) {
                 ActionTile(small, Icon.Undo, tr("undo"), game.canUndo && !won) { game.undo(); reset() }
-                ActionTile(small * 2 + GAP, Icon.Help, tr("help"), !helpUsed && !won && !game.finished, big = true, height = small) { asking = true }
+                ActionTile(small * 2 + GAP, Icon.Help, tr("help") + " (" + (MAX_HELPS - helps) + ")", helps < MAX_HELPS && !won && !game.finished, big = true, height = small) { asking = true }
                 ActionTile(small, Icon.Restart, tr("restart"), !won) { game.restart(); reset() }
             }
             if (p.showSolutions) Btn(tr("solution"), Kind.Secondary, enabled = !won, modifier = Modifier.width(side).height(40.dp)) { showSolution = true }
@@ -241,7 +258,7 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
     if (asking) TabuadaDialog(p, practice = false, onClose = { right ->
         asking = false
         if (right) {
-            helpUsed = true
+            helps++
             val h = Hints.next(game, 3)
             hint = h
             if (h is Hint.Step) { speak(Say.Help(h.op)); mood = Mood.Idle } else { speak(Say.UndoIt); mood = Mood.Curious }
@@ -285,7 +302,7 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
             } else Spacer(Modifier.height(56.dp))
         }
         // What the game holds now: a replay with help never takes seeds away.
-        SeedRow(if (s.level > 0) p.seedsFor(s.tier, s.level) else if (helpUsed) 2 else 3, Worlds.SEEDS_PER_GAME, 34.dp)
+        SeedRow(if (s.level > 0) p.seedsFor(s.tier, s.level) else Worlds.SEEDS_PER_GAME - helps, Worlds.SEEDS_PER_GAME, 34.dp)
         Label(game.expression().orEmpty() + " = 24", 18, color = C.sub)
         if (s.level in 1 until Worlds.of(s.tier).games) {
             Btn(tr("next"), modifier = Modifier.fillMaxWidth()) { onGo(Screen.Play(s.tier, s.level + 1, s.tier * 100000L + s.level + 1)) }

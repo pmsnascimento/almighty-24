@@ -45,16 +45,16 @@ impl World {
 
 /// The kinds of phrases the cockatiel can say.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
-pub enum Cat { Start, Good, Curious, End, Win, Help, Undo, Think, TabStart, TabGood, TabBad, TabStreak, TabThink, TabChat, TabMilestone, Idea, TabHint }
+pub enum Cat { Start, Good, Curious, End, Win, Help, Undo, Think, TabStart, TabGood, TabBad, TabStreak, TabThink, TabChat, TabMilestone, Idea, TabHint, Nudge }
 
 /// Names and the full list of phrase kinds.
 impl Cat {
     /// The name of the kind as written in the pack file.
     fn key(self) -> &'static str {
         match self { Cat::Start => "start", Cat::Good => "good", Cat::Curious => "curious", Cat::End => "end", Cat::Win => "win", Cat::Help => "help", Cat::Undo => "undo", Cat::Think => "think",
-            Cat::TabStart => "tabstart", Cat::TabGood => "tabgood", Cat::TabBad => "tabbad", Cat::TabStreak => "tabstreak", Cat::TabThink => "tabthink", Cat::TabChat => "tabchat", Cat::TabMilestone => "tabmilestone", Cat::Idea => "idea", Cat::TabHint => "tabhint" }
+            Cat::TabStart => "tabstart", Cat::TabGood => "tabgood", Cat::TabBad => "tabbad", Cat::TabStreak => "tabstreak", Cat::TabThink => "tabthink", Cat::TabChat => "tabchat", Cat::TabMilestone => "tabmilestone", Cat::Idea => "idea", Cat::TabHint => "tabhint", Cat::Nudge => "nudge" }
     }
-    pub const ALL: [Cat; 17] = [Cat::Start, Cat::Good, Cat::Curious, Cat::End, Cat::Win, Cat::Help, Cat::Undo, Cat::Think, Cat::TabStart, Cat::TabGood, Cat::TabBad, Cat::TabStreak, Cat::TabThink, Cat::TabChat, Cat::TabMilestone, Cat::Idea, Cat::TabHint];
+    pub const ALL: [Cat; 18] = [Cat::Start, Cat::Good, Cat::Curious, Cat::End, Cat::Win, Cat::Help, Cat::Undo, Cat::Think, Cat::TabStart, Cat::TabGood, Cat::TabBad, Cat::TabStreak, Cat::TabThink, Cat::TabChat, Cat::TabMilestone, Cat::Idea, Cat::TabHint, Cat::Nudge];
 }
 
 /// A phrase built from three lists. Any opener, middle and closer can be joined.
@@ -181,7 +181,7 @@ impl Content {
     }
 
     /// The phrase lists for a language and kind, with English as the fallback.
-    fn parts(&self, lang: &str, cat: Cat) -> Option<&Parts> {
+    pub(crate) fn parts(&self, lang: &str, cat: Cat) -> Option<&Parts> {
         self.phrases.get(lang).and_then(|m| m.get(&cat)).or_else(|| self.phrases.get("en").and_then(|m| m.get(&cat)))
     }
 

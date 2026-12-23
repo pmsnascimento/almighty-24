@@ -115,6 +115,11 @@ fun SettingsScreen(p: Progress, version: String, openUrl: (String) -> Unit, onBa
                 var left by remember { mutableStateOf(p.leftHanded) }
                 Choice(listOf(tr("hand_right"), tr("hand_left")), if (left) 1 else 0, columns = 4) { left = it == 1; onHand(left) }
                 Spacer(Modifier.height(16.dp))
+                Label(tr("setting_nudges"), 18, FontWeight.SemiBold)
+                Spacer(Modifier.height(8.dp))
+                var nudges by remember { mutableStateOf(p.indirectHelp) }
+                Choice(listOf(tr("off"), tr("on")), if (nudges) 1 else 0, columns = 4) { nudges = it == 1; p.setIndirectHelp(nudges) }
+                Spacer(Modifier.height(16.dp))
                 Label(tr("setting_size"), 18, FontWeight.SemiBold)
                 Spacer(Modifier.height(8.dp))
                 var size by remember { mutableIntStateOf(p.uiSize) }

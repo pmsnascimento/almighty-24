@@ -21,7 +21,7 @@ impl Slot {
 enum Shape { Poly(Vec<(f32, f32)>), Circle(f32, f32, f32), Oval(f32, f32, f32, f32), Round(f32, f32, f32, f32, f32), Line(f32, f32, f32, f32) }
 
 /// One drawing step of an accessory: a shape with its colors, drawn in body or face space.
-struct Op { face: bool, fill: Option<Color>, line: Option<(Color, f32)>, shape: Shape }
+struct Op { face: bool, behind: bool, fill: Option<Color>, line: Option<(Color, f32)>, shape: Shape }
 
 /// An accessory: its number, where it is worn, its drawing steps and its size.
 pub struct Acc { pub id: u8, pub slot: Slot, /// The special time of the year this accessory belongs to, if any.
@@ -49,7 +49,7 @@ fn parse(text: &str) -> Vec<Acc> {
         }
         // Any other line is a drawing step for the accessory started before it.
         let Some(cur) = list.last_mut() else { continue };
-        let face = t[1] == "1";
+        let face = t[1] == "1"; let behind = t[1] == "2";
         let (fill, line, shape, pad);
         if t[0] == "L" {
             let w: f32 = t[3].parse().unwrap_or(1.0);
@@ -79,7 +79,7 @@ fn parse(text: &str) -> Vec<Acc> {
         };
         let b = &mut cur.bounds;
         *b = (b.0.min(x0 - pad), b.1.min(y0 - pad), b.2.max(x1 + pad), b.3.max(y1 + pad));
-        cur.ops.push(Op { face, fill, line, shape });
+        cur.ops.push(Op { face, behind, fill, line, shape });
     }
     // Drop accessories that have a bad number or nothing to draw.
     list.retain(|a| a.id > 0 && !a.ops.is_empty());
@@ -226,8 +226,10 @@ pub fn wrap_for(id: u8, rng: &mut crate::engine::rng::Rng) -> usize {
 }
 
 /// Draws all steps of an accessory. Steps in face space follow the head.
-fn run(g: &mut Gfx, a: &Acc, base: Transform, face: Transform) {
+fn run(g: &mut Gfx, a: &Acc, base: Transform, face: Transform, only: u8) {
     for op in &a.ops {
+        // only: 0 = every step (icons), 1 = in front of her, 2 = behind her.
+        if (only == 1 && op.behind) || (only == 2 && !op.behind) { continue; }
         let t = if op.face { face } else { base };
         let path = match &op.shape {
             Shape::Poly(p) => { if p.len() < 3 { continue; } let mut b = PathBuilder::new(); b.move_to(p[0].0, p[0].1); for q in &p[1..] { b.line_to(q.0, q.1); } b.close(); b.finish() }
@@ -241,7 +243,16 @@ fn run(g: &mut Gfx, a: &Acc, base: Transform, face: Transform) {
 }
 
 /// Draws one accessory on the cockatiel (100 x 100 space). Glasses and masks follow the face when she turns her head.
-pub fn draw_on(g: &mut Gfx, id: u8, base: Transform, face: Transform) { if let Some(a) = get(id) { run(g, a, base, face); } }
+pub fn draw_on(g: &mut Gfx, id: u8, base: Transform, face: Transform) { if let Some(a) = get(id) { run(g, a, base, face, 1); } }
+
+/// Draws what happens behind her (fireworks, sparkles, bubbles). It breathes gently with the animation time `l`.
+pub fn draw_behind(g: &mut Gfx, id: u8, base: Transform, l: f32) {
+    let Some(a) = get(id) else { return };
+    if !a.ops.iter().any(|o| o.behind) { return; }
+    let k = 1.0 + 0.05 * (l * 6.0 * std::f32::consts::PI).sin();
+    let t = base.pre_translate(50.0, 58.0).pre_scale(k, k).pre_translate(-50.0, -58.0);
+    run(g, a, t, t, 2);
+}
 
 /// Draws one accessory alone, big, inside the square at (x, y). Used by the wardrobe and the gift.
 pub fn draw_icon(g: &mut Gfx, id: u8, x: f32, y: f32, size: f32) {
@@ -249,5 +260,5 @@ pub fn draw_icon(g: &mut Gfx, id: u8, x: f32, y: f32, size: f32) {
     let (bw, bh) = (a.bounds.2 - a.bounds.0, a.bounds.3 - a.bounds.1);
     let k = size * 0.92 / bw.max(bh).max(1.0);
     let t = Transform::from_translate(x + size / 2.0 - (a.bounds.0 + bw / 2.0) * k, y + size / 2.0 - (a.bounds.1 + bh / 2.0) * k).pre_scale(k, k);
-    run(g, a, t, t);
+    run(g, a, t, t, 0);
 }

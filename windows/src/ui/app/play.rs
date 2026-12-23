@@ -2,6 +2,9 @@
 
 use super::*;
 
+/// The most helps a player can use in one game. Each one costs a seed of the reward.
+pub const MAX_HELPS: u8 = 2;
+
 /// The puzzle screen.
 impl App {
     // ----- play -----
@@ -12,7 +15,7 @@ impl App {
         let game = Game::new(&cards);
         let ops: [usize; 4] = { let v = self.rng.shuffled(&[0usize, 1, 2, 3]); [v[0], v[1], v[2], v[3]] };
         let say = self.say(Cat::Start, "");
-        self.play = Some(Play { tier, level, game, puzzle, sel_a: None, sel_op: None, hint: None, help_used: false, ops, say, last_say: String::new(), say_at: 0.0, last_input: self.now, thought: None, thought_at: -100.0, mood: Mood::Idle, won: false, reward: None, won_at: 0.0, anim: Anim::new(), party: 0, extra: 0, idea: false, taps: 0, taps_need: 5, tap_at: -10.0, hatch_at: -10.0, peeped: false, chosen_at: -10.0, lonely: 0 });
+        self.play = Some(Play { tier, level, game, puzzle, sel_a: None, sel_op: None, hint: None, helps: 0, ops, say, last_say: String::new(), say_at: 0.0, last_input: self.now, thought: None, thought_at: -100.0, mood: Mood::Idle, won: false, reward: None, won_at: 0.0, anim: Anim::new(), party: 0, extra: 0, idea: false, taps: 0, taps_need: 5, tap_at: -10.0, hatch_at: -10.0, peeped: false, chosen_at: -10.0, lonely: 0 });
         self.screen = Screen::Play { tier, level, seed };
         self.dialog = Dialog::None;
     }
@@ -55,13 +58,28 @@ impl App {
         let now = self.now;
         if pl.say != pl.last_say { pl.last_say = pl.say.clone(); pl.say_at = now; }
         let idle_from = pl.last_input.max(pl.thought_at + 4.8);
-        if pl.thought.is_none() && !pl.won && pl.lonely < MAX_LONELY && now - idle_from >= 14.0 && now - pl.say_at > 5.0 {
+        if pl.thought.is_none() && !pl.won && pl.lonely < MAX_LONELY && now - idle_from >= 10.0 + 2.0 * pl.lonely as f32 + (pl.thought_at * 7.0).fract() * 3.0 && now - pl.say_at > 5.0 {
             pl.lonely += 1;
             let lang = self.lang();
-            // Waiting a long time: she thinks (a tiny peep) or gives an idea for this game.
-            pl.idea = self.rng.below(2) == 0;
-            let cat = if pl.idea { Cat::Idea } else { Cat::Think };
-            pl.thought = Some(self.content.say(&lang, cat, "", &mut self.rng, &mut self.recent, self.progress.male));
+            // Waiting a long time: she thinks (a tiny peep) or, when gentle hints are on, says a very light hint about this very game.
+            let roll = self.rng.below(10);
+            let cat = if !self.progress.indirect_help { Cat::Think } else if roll < 6 { Cat::Nudge } else if roll < 8 { Cat::Idea } else { Cat::Think };
+            pl.idea = cat != Cat::Think;
+            let male = self.progress.male;
+            let text = if cat == Cat::Nudge {
+                match hints::next(&pl.game, 3) {
+                    Hint::Step(a, b, op) => {
+                        let pick = if self.rng.below(2) == 0 { a } else { b };
+                        let n = pl.game.cards()[pick].as_ref().map(|e| e.value().to_string()).unwrap_or_default();
+                        let noun = self.tr(Self::op_noun(op));
+                        let left = pl.game.cards().iter().flatten().count();
+                        let word = match (lang.as_str(), left) { ("pt", 4) => "quatro", ("pt", 3) => "três", ("pt", _) => "duas", (_, 4) => "four", (_, 3) => "three", _ => "two" };
+                        self.content.say(&lang, Cat::Nudge, &noun, &mut self.rng, &mut self.recent, male).replace("{n}", &n).replace("{left}", word)
+                    }
+                    _ => self.content.say(&lang, Cat::Undo, "", &mut self.rng, &mut self.recent, male),
+                }
+            } else { self.content.say(&lang, cat, "", &mut self.rng, &mut self.recent, male) };
+            pl.thought = Some(text);
             pl.thought_at = now;
             pl.anim.cue(Act::Think, now, &mut self.rng);
             self.sound(Kind::Peep);
@@ -106,7 +124,7 @@ impl App {
         }
         y += small + GAP;
         // Undo on the left, a big Help in the middle (two blocks wide), Restart on the right.
-        let can_help = !pl.help_used && !pl.won && !pl.game.finished();
+        let can_help = pl.helps < MAX_HELPS && !pl.won && !pl.game.finished();
         let actions: [(Icon, &str, bool, Do, usize); 3] = [
             (Icon::Undo, "undo", pl.game.can_undo() && !pl.won, Do::Undo, 1),
             (Icon::Help, "help", can_help, Do::Help, 2),
@@ -121,7 +139,8 @@ impl App {
             self.tile(tx, y, wdt, small, bg, border, 1.0, if enabled { Some(act) } else { None });
             let tc = if big { [255, 255, 255] } else if enabled { c.text } else { c.sub };
             art::icon(&mut self.gfx, ic, tx + wdt / 2.0 - 14.0, y + small / 2.0 - 22.0, tc, if enabled { (self.now % 2.4) / 2.4 } else { 0.0 });
-            let t = self.tr(key);
+            let mut t = self.tr(key);
+            if key == "help" { t = format!("{} ({})", t, MAX_HELPS.saturating_sub(pl.helps)); }
             self.label(&t, tx + wdt / 2.0, y + small / 2.0 + 18.0, if big { 14.0 } else { 11.0 }, true, if big { [255, 255, 255] } else { c.sub }, Align::Center);
             col += span;
         }
@@ -209,7 +228,7 @@ impl App {
             y += 68.0;
         }
         // What the game holds now: a replay with help never takes seeds away.
-        let seeds_now = if pl.level > 0 { self.progress.seeds_for(pl.tier, pl.level) } else if pl.help_used { 2 } else { 3 };
+        let seeds_now = if pl.level > 0 { self.progress.seeds_for(pl.tier, pl.level) } else { 3 - pl.helps as i64 };
         art::seed_row(&mut self.gfx, mx, y, seeds_now, self.content.seeds_per_game, 34.0, c.border);
         y += 46.0;
         let ex = format!("{} = 24", pl.game.expression().unwrap_or_default());
@@ -235,7 +254,7 @@ impl App {
     /// Shows the next hint step and marks that help was used. She says which operation to look at, or suggests an undo when the cards cannot make 24.
     pub(super) fn apply_help(&mut self) {
         let Some(pl) = &mut self.play else { return };
-        pl.help_used = true;
+        pl.helps += 1;
         let h = hints::next(&pl.game, 3);
         let step_op = if let Hint::Step(_, _, op) = &h { Some(*op) } else { None };
         pl.hint = Some(h);
@@ -263,7 +282,7 @@ impl App {
                     if pl.game.finished() {
                         if pl.game.won() {
                             pl.won = true; pl.won_at = now; pl.mood = Mood::Cheer; cat = Some(Cat::Win); pl.party = self.rng.below(art::CELEBRATIONS as i64) as usize;
-                            if pl.level > 0 { won_reward = Some((pl.tier, pl.level, if pl.help_used { 2 } else { 3 })); }
+                            if pl.level > 0 { won_reward = Some((pl.tier, pl.level, 3 - pl.helps as i64)); }
                         } else { pl.mood = Mood::Curious; cat = Some(Cat::End); }
                     } else {
                         let atoms: Vec<_> = pl.game.cards().iter().flatten().cloned().collect();
