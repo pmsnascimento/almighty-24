@@ -98,16 +98,6 @@ export class Game {
         wasm.game_release(this.__wbg_ptr, x, y);
     }
     /**
-     * The vibration for the sound of this frame, as a list of milliseconds (on, off, on...) for `navigator.vibrate`. Empty when there is none.
-     * @returns {Uint32Array}
-     */
-    sound_buzz() {
-        const ret = wasm.game_sound_buzz(this.__wbg_ptr);
-        var v1 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
-        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
-        return v1;
-    }
-    /**
      * The index of the sound to play after the last frame, or -1.
      * @returns {number}
      */
@@ -123,6 +113,16 @@ export class Game {
         const ret = wasm.game_sound_wav(this.__wbg_ptr);
         var v1 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
         wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        return v1;
+    }
+    /**
+     * The vibration of this frame, as a list of milliseconds (on, off, on...) for `navigator.vibrate`. Empty when there is none. Takes it, so it is given once.
+     * @returns {Uint32Array}
+     */
+    take_buzz() {
+        const ret = wasm.game_take_buzz(this.__wbg_ptr);
+        var v1 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
         return v1;
     }
     /**
