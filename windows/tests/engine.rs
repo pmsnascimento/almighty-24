@@ -458,3 +458,17 @@ fn unlock_all_gives_everything_and_reset_undoes_it() {
     assert_eq!(p.acc_count(), 0);
     assert!(acc::visible_ids(d(2026, 11, 20)).len() < acc::count() as usize);
 }
+
+#[test]
+fn haptic_follows_the_sound_like_the_android_app() {
+    use almighty24::chirps::*;
+    // (kind, seed, number of steps, sum of strengths): the Android test pins the same numbers
+    let mut got = Vec::new();
+    for (k, seed) in [(Kind::Win, 1), (Kind::Crack, 2), (Kind::Cheer, 3), (Kind::Rustle, 4), (Kind::Pet, 5)] {
+        let h = haptic(&render(k, seed), k);
+        got.push((h.len(), h.iter().map(|x| *x as u32).sum::<u32>()));
+    }
+    assert_eq!(got, vec![(139, 20497), (9, 742), (40, 5702), (15, 702), (21, 1514)]);
+    assert!(haptic(&render(Kind::Peep, 1), Kind::Peep).is_empty(), "a peep does not buzz");
+    assert!(got.iter().all(|(n, s)| *n > 0 && *s > 0 && *n <= 150));
+}

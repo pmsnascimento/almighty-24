@@ -2,6 +2,18 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.10
+
+**Português**
+- **Vibração (háptica) sincronizada com o som.** Quando a caturrinha faz um som, o telemóvel vibra ao mesmo tempo e com a mesma força: ao partir um ovo, ao abrir uma prenda, nas festas, nas vitórias, nos níveis e nas séries de respostas certas. A vibração segue o volume de cada som, por isso o tato e o som andam juntos.
+- Novo na Definições: **Vibração com os sons** (ligada por defeito). Sem som (mudo) também não vibra, e os sons que ela faz sozinha não vibram.
+- Android: nova permissão `VIBRATE` (normal, sem perguntas). No navegador vibra nos telemóveis que o permitem. No Windows não há vibração.
+
+**English**
+- **Haptic feedback in step with the sound.** When the cockatiel makes a sound, the phone vibrates at the same time and with the same strength: cracking an egg, opening a present, parties, wins, levels and streaks of right answers. The vibration follows the loudness of each sound, so touch and sound go together.
+- New in Settings: **Vibration with the sounds** (on by default). When muted there is no vibration either, and the sounds she makes on her own do not vibrate.
+- Android: new `VIBRATE` permission (a normal one, no question asked). In the browser it vibrates on phones that allow it. Windows has no vibration.
+
 ## 1.0.9
 
 **Português**

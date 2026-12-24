@@ -980,5 +980,6 @@
  "size_m": "Normal",
  "size_l": "Grande",
  "size_xl": "Enorme",
- "setting_nudges": "Dicas leves da caturrinha"
+ "setting_nudges": "Dicas leves da caturrinha",
+ "setting_haptics": "Vibração com os sons"
 }

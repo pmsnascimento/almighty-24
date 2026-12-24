@@ -353,3 +353,38 @@ pub fn wav(samples: &[i16]) -> Vec<u8> {
     for s in samples { b.extend_from_slice(&s.to_le_bytes()); }
     b
 }
+
+/// How strong the buzz of a sound is, in percent. A small peep gives no buzz at all.
+fn buzz_percent(kind: Kind) -> u32 {
+    match kind {
+        Kind::Win | Kind::Crack => 100,
+        Kind::Cheer | Kind::Happy | Kind::Warble | Kind::Whistle | Kind::Trill => 80,
+        Kind::Call | Kind::Tweet | Kind::Piu => 65,
+        Kind::Pet | Kind::Soft => 45,
+        Kind::Rustle => 40,
+        Kind::Peep => 0,
+    }
+}
+
+/// A vibration that follows the loudness of a sound, so touch and sound stay together.
+/// The sound is cut in steps of 20 ms; each step gets a strength from 0 to 255 (0 means still).
+/// At most 3 seconds. An empty list means no buzz. The Android app does exactly the same.
+pub fn haptic(pcm: &[i16], kind: Kind) -> Vec<u8> {
+    let pct = buzz_percent(kind);
+    if pct == 0 { return Vec::new(); }
+    let step = RATE / 50;
+    let n = ((pcm.len() + step - 1) / step).min(150);
+    let mut rms = vec![0.0f64; n];
+    let mut peak = 0.0f64;
+    for i in 0..n {
+        let part = &pcm[i * step..((i + 1) * step).min(pcm.len())];
+        let sum: f64 = part.iter().map(|v| (*v as f64) * (*v as f64)).sum();
+        rms[i] = if part.is_empty() { 0.0 } else { (sum / part.len() as f64).sqrt() };
+        if rms[i] > peak { peak = rms[i]; }
+    }
+    if peak < 1.0 { return Vec::new(); }
+    rms.iter().map(|r| {
+        let a = ((r / peak).sqrt() * 255.0 * pct as f64 / 100.0).round() as i64;
+        if a < 35 { 0 } else { a as u8 }
+    }).collect()
+}

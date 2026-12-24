@@ -120,6 +120,11 @@ fun SettingsScreen(p: Progress, version: String, openUrl: (String) -> Unit, onBa
                 var nudges by remember { mutableStateOf(p.indirectHelp) }
                 Choice(listOf(tr("off"), tr("on")), if (nudges) 1 else 0, columns = 4) { nudges = it == 1; p.setIndirectHelp(nudges) }
                 Spacer(Modifier.height(16.dp))
+                Label(tr("setting_haptics"), 18, FontWeight.SemiBold)
+                Spacer(Modifier.height(8.dp))
+                var buzz by remember { mutableStateOf(p.haptics) }
+                Choice(listOf(tr("off"), tr("on")), if (buzz) 1 else 0, columns = 4) { buzz = it == 1; p.setHaptics(buzz); Sounds.haptics = buzz; if (buzz) Sounds.rustle() }
+                Spacer(Modifier.height(16.dp))
                 Label(tr("setting_size"), 18, FontWeight.SemiBold)
                 Spacer(Modifier.height(8.dp))
                 var size by remember { mutableIntStateOf(p.uiSize) }

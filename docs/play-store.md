@@ -9,7 +9,7 @@ This page lists what the repository already has for Google Play and what must st
 | App bundle (`.aab`) | `gradle :app:bundlePlayRelease` makes `app/build/outputs/bundle/playRelease/app-play-release.aab` (unsigned; it is signed with the upload key outside this repository). |
 | Target API level | `targetSdk` and `compileSdk` are 36. Google Play requires API 36 for new apps and updates from 31 August 2026. |
 | No self-update | Play does not allow an app to update itself outside Play. The `play` build has no update check, no "Updates" setting and no "All versions" link. The `direct` build (the APK on GitHub Releases) keeps them. |
-| No permissions | The `play` build has no `INTERNET` permission, no advertising ID and no other permission. |
+| Few permissions | The `play` build has no `INTERNET` permission and no advertising ID. Its only permission is `VIBRATE` (a normal permission, no question to the player), used for the vibration that follows the sounds. |
 | Big screens | Android 16 ignores the portrait lock on tablets and foldables. In a narrow window each screen is limited to 560 dp wide and centred. In a wide window (at least 600 dp and 1.25 times wider than tall) the cockatiel goes to one side and the game or menu to the other (`Adaptive` in `Layout.kt`). Settings has "Hand used to play" and "Size". `TabletScreenshotTest` checks a 1280 x 800 dp landscape window (right and left hand, huge size) and `ShortScreenshotTest` a short window. |
 | Privacy policy | https://pmsnascimento.github.io/almighty-24/privacy.html (Portuguese and English). It says the Google Play and Store builds do not use the internet. |
 | Listing texts | `store/play/listing.md` (pt-PT and English), with the answers for the Console forms. |

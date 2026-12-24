@@ -3,7 +3,12 @@ package app.almighty.game24
 
 import android.media.AudioAttributes
 import android.media.AudioFormat
+import android.content.Context
 import android.media.AudioTrack
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import app.almighty.game24.engine.Chirps
 import app.almighty.game24.engine.Chirps.Kind
 import java.util.concurrent.Executors
@@ -15,6 +20,9 @@ import java.util.concurrent.Executors
  */
 object Sounds {
     @Volatile var muted = false
+    /** Vibration that follows each sound (a setting). Off when muted: a quiet phone stays quiet. */
+    @Volatile var haptics = true
+    private var vibrator: Vibrator? = null
     @Volatile private var away = false
     private val worker = Executors.newSingleThreadExecutor { r -> Thread(r, "sounds").apply { isDaemon = true } }
     private var track: AudioTrack? = null
@@ -33,14 +41,40 @@ object Sounds {
         else -> 1
     }
 
+    /** Finds the vibrator of the phone. Safe to call more than once; phones without one just never vibrate. */
+    fun init(context: Context) {
+        vibrator = runCatching {
+            if (Build.VERSION.SDK_INT >= 31) (context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
+            else @Suppress("DEPRECATION") context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        }.getOrNull()?.takeIf { it.hasVibrator() }
+    }
+
+    /** Makes the phone vibrate with the strengths from [Chirps.haptic]: one value per 20 ms, merged when equal. */
+    private fun vibrate(steps: IntArray) {
+        val v = vibrator ?: return
+        if (steps.isEmpty()) return
+        val times = ArrayList<Long>(); val amps = ArrayList<Int>()
+        for (a in steps) { if (amps.isNotEmpty() && amps.last() == a) times[times.size - 1] = times.last() + 20 else { times += 20L; amps += a } }
+        runCatching {
+            if (v.hasAmplitudeControl()) v.vibrate(VibrationEffect.createWaveform(times.toLongArray(), amps.toIntArray(), -1))
+            else {
+                // No strength control: on or off only. The pattern starts with a pause, then buzz, pause, buzz...
+                val onOff = ArrayList<Long>(); var on = false; onOff += 0L
+                for (i in amps.indices) { val now = amps[i] >= 100; if (now == on) onOff[onOff.size - 1] = onOff.last() + times[i] else { onOff += times[i]; on = now } }
+                if (!on) onOff += 0L
+                v.vibrate(VibrationEffect.createWaveform(onOff.toLongArray(), -1))
+            }
+        }
+    }
+
     /** True while the app is not on screen: nothing is played and whatever plays now stops. */
     fun away(on: Boolean) {
         away = on
-        if (on) worker.execute { runCatching { track?.let { it.stop(); it.release() }; track = null } }
+        if (on) worker.execute { runCatching { track?.let { it.stop(); it.release() }; track = null; vibrator?.cancel() } }
     }
 
     /** Plays a sound now, made from a new random seed. Does nothing when muted or when the app is away. */
-    fun play(kind: Kind) {
+    fun play(kind: Kind, buzz: Boolean = true) {
         if (muted || away) return
         val now = System.currentTimeMillis()
         val p = prio(kind)
@@ -61,12 +95,14 @@ object Sounds {
                 t.setVolume(0.7f)
                 t.play()
                 track = t
+                // The buzz starts at the same moment as the sound and follows its loudness.
+                if (buzz && haptics) vibrate(Chirps.haptic(pcm, kind)) else vibrator?.cancel()
             }
         }
     }
 
     /** Plays one random sound from the list. */
-    private fun pick(vararg k: Kind) = play(k.random())
+    private fun pick(vararg k: Kind, buzz: Boolean = true) = play(k.random(), buzz)
 
     // What she says with her voice. Every time she speaks there is at least a small chirp.
     fun greet() = pick(Kind.Piu, Kind.Call, Kind.Peep, Kind.Whistle, Kind.Tweet)
@@ -90,7 +126,7 @@ object Sounds {
     /** A joyful sound for a long run of right answers. */
     fun streak() = pick(Kind.Warble, Kind.Whistle, Kind.Happy, Kind.Cheer)
     /** A sound she makes alone when nobody touches the screen. */
-    fun idle() = pick(Kind.Piu, Kind.Peep, Kind.Tweet, Kind.Call, Kind.Whistle, Kind.Warble, Kind.Trill, Kind.Peep)
+    fun idle() = pick(Kind.Piu, Kind.Peep, Kind.Tweet, Kind.Call, Kind.Whistle, Kind.Warble, Kind.Trill, Kind.Peep, buzz = false)
 
     /** Strokes and touches. */
     fun pet() = pick(Kind.Pet, Kind.Pet, Kind.Soft, Kind.Peep)
@@ -121,7 +157,7 @@ object Sounds {
         if (k == Kind.Peep) return
         // Acts that show music notes always sing (they are only picked when singReady), so these sounds are rare.
         lastAct = System.currentTimeMillis()
-        play(k)
+        play(k, buzz = false)
     }
 
     /** Acts that make a sound on their own. */

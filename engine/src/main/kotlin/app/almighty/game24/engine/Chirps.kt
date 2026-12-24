@@ -334,4 +334,39 @@ object Chirps {
         return b.array()
     }
 
+    /** How strong the buzz of a sound is, in percent. A small peep gives no buzz at all. */
+    private fun buzzPercent(kind: Kind) = when (kind) {
+        Kind.Win, Kind.Crack -> 100
+        Kind.Cheer, Kind.Happy, Kind.Warble, Kind.Whistle, Kind.Trill -> 80
+        Kind.Call, Kind.Tweet, Kind.Piu -> 65
+        Kind.Pet, Kind.Soft -> 45
+        Kind.Rustle -> 40
+        Kind.Peep -> 0
+    }
+
+    /**
+     * A vibration that follows the loudness of a sound, so touch and sound stay together.
+     * The sound is cut in steps of 20 ms; each step gets a strength from 0 to 255 (0 means still).
+     * At most 3 seconds. Returns the strengths, one per step. An empty list means no buzz.
+     * The Rust version does exactly the same.
+     */
+    fun haptic(pcm: ShortArray, kind: Kind): IntArray {
+        val pct = buzzPercent(kind)
+        if (pct == 0) return IntArray(0)
+        val step = RATE / 50
+        val n = minOf((pcm.size + step - 1) / step, 150)
+        val rms = DoubleArray(n)
+        var peak = 0.0
+        for (i in 0 until n) {
+            var sum = 0.0; var c = 0
+            for (j in i * step until minOf((i + 1) * step, pcm.size)) { val v = pcm[j].toDouble(); sum += v * v; c++ }
+            rms[i] = if (c == 0) 0.0 else Math.sqrt(sum / c)
+            if (rms[i] > peak) peak = rms[i]
+        }
+        if (peak < 1.0) return IntArray(0)
+        return IntArray(n) {
+            val a = Math.round(Math.sqrt(rms[it] / peak) * 255.0 * pct / 100.0).toInt()
+            if (a < 35) 0 else a
+        }
+    }
 }

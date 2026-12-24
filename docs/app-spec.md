@@ -56,6 +56,7 @@ Home, Levels, Games of a level (egg), Play, Win, Egg and hatch screens, Collecti
 - Language: automatic, Português (Portugal), English.
 - Cockatiel: girl or boy.
 - Gentle hints from the cockatiel: on (default) or off. When on, if the player is slow, she sometimes says a light hint about the current game (random, 10 to 16 seconds apart, at most four in a row). Also used in Tabuada.
+- Vibration with the sounds: on (default) or off. Android and the browser on phones only (the row is hidden on Windows). Each sound makes the phone vibrate at the same time, following its loudness in steps of 20 ms (`Chirps.haptic` and `chirps::haptic`, same numbers pinned in both test suites). No buzz when muted, for small peeps, or for sounds she makes alone.
 - Hand used to play: right (default) or left. Only changes a wide window (see section 9).
 - Size: small, normal, large or huge. Android scales every dp by 0.85, 1, 1.15 or 1.3. Windows and web scale the whole picture the same way, but never so much that the layout no longer fits.
 - Sounds on or off (also the mute button on Home).

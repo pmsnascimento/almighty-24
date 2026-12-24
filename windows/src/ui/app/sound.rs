@@ -19,6 +19,7 @@ impl App {
         self.busy_until = self.now + secs;
         self.busy_prio = prio;
         self.pending_sound = Some((kind, clock_seed()));
+        self.pending_buzz = self.progress.haptics && !self.alone;
     }
 
     /// A random item from a list.
@@ -36,7 +37,7 @@ impl App {
     /// A long happy sound for a streak of right answers.
     pub(super) fn v_streak(&mut self) { self.pick_sound(&[Kind::Warble, Kind::Whistle, Kind::Happy, Kind::Cheer]) }
     /// A sound for when she is alone and thinks out loud.
-    pub(super) fn v_idle(&mut self) { self.pick_sound(&[Kind::Piu, Kind::Peep, Kind::Tweet, Kind::Call, Kind::Whistle, Kind::Warble, Kind::Trill, Kind::Peep]) }
+    pub(super) fn v_idle(&mut self) { self.alone = true; self.pick_sound(&[Kind::Piu, Kind::Peep, Kind::Tweet, Kind::Call, Kind::Whistle, Kind::Warble, Kind::Trill, Kind::Peep]); self.alone = false; }
     /// A soft sound when the player pets her.
     pub(super) fn v_pet(&mut self) { self.pick_sound(&[Kind::Pet, Kind::Pet, Kind::Soft, Kind::Peep]) }
     /// A short sound when the player taps her.
@@ -65,6 +66,8 @@ impl App {
 
     /// The sound waiting to be played, if any.
     pub fn take_sound(&mut self) -> Option<(Kind, i64)> { self.pending_sound.take() }
+    /// True when the sound just taken should also make the phone vibrate.
+    pub fn sound_buzzes(&self) -> bool { self.pending_buzz }
 
     /// Picks a phrase of a kind, shows it and also plays a sound and an act that fit the kind.
     pub(super) fn say(&mut self, cat: Cat, arg: &str) -> String {

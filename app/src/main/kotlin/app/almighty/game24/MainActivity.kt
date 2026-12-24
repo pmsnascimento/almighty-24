@@ -17,6 +17,7 @@ class MainActivity : ComponentActivity() {
     /** Starts the game: loads the saved progress and shows the shared [App] screen. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Sounds.init(this)
         val progress = Progress(filesDir)
         setContent {
             App(

@@ -1,5 +1,5 @@
 // Keeps the game files so it also works without a connection. A new version of the site replaces the old files.
-const CACHE = "almighty24-v1.0.9";
+const CACHE = "almighty24-v1.0.10";
 const FILES = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "pkg/almighty24_web.js", "pkg/almighty24_web_bg.wasm", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });

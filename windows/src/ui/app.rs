@@ -66,7 +66,7 @@ pub enum Screen { Home, Worlds, Egg(i64, usize), Play { tier: i64, level: usize,
 /// Everything a tap can do. Each tappable area stores one of these.
 #[derive(Clone)]
 enum Do {
-    Go(Screen), Back, Card(usize), Op(usize), Undo, Restart, Help, Solution, CloseDialog, Noop, Answer(usize), AskAgain, Theme(u8), Lang(u8), Gender(bool), Hand(bool), Nudges(bool), Size(u8), WearAcc(u8), LockedAcc, PutOn(u8), TapEgg, TapGift, WardSkin(i32), WardSlot(usize), WardSpecial, Strip,
+    Go(Screen), Back, Card(usize), Op(usize), Undo, Restart, Help, Solution, CloseDialog, Noop, Answer(usize), AskAgain, Theme(u8), Lang(u8), Gender(bool), Hand(bool), Haptics(bool), Nudges(bool), Size(u8), WearAcc(u8), LockedAcc, PutOn(u8), TapEgg, TapGift, WardSkin(i32), WardSlot(usize), WardSpecial, Strip,
     Solutions(bool), StartTier(i64), ResetAsk, ResetDo, UnlockAsk, UnlockDo, Gate(i64), Pick(String), Next, Practice, TabPick(usize), PlayNow, FreePlay, ChooseMascot,
     Check, Install, AutoUpdate(bool), Open(String), ToggleMute, PetTap, PetHold,
 }
@@ -186,6 +186,9 @@ pub struct App {
     pub open_url: Option<String>,
     /// A sound the shell should play: the kind and a seed.
     pending_sound: Option<(Kind, i64)>,
+    /// True when the pending sound should also buzz (not for sounds she makes alone).
+    pending_buzz: bool,
+    alone: bool,
     last_song: f32,
     busy_until: f32,
     busy_prio: u8,
@@ -239,7 +242,7 @@ impl App {
             content, progress, gfx: Gfx::new(520, 900, fonts), system_dark, system_lang: system_lang.into(), version: version.into(), screen: Screen::Home,
             hits: Vec::new(), scroll: 0.0, scroll_max: 0.0, play: None, dialog: Dialog::None, parents: gate, tabuada: None, rng, recent: Vec::new(), home_anim: Anim::new(),
             press: None, now: 0.0, lw: 420.0, lh: 760.0, quit: false,
-            upd: Upd::Idle, upd_rx: None, maximized: false, hover: Title::None, tb_px: 32, web: false, canvas: tiny_skia::Pixmap::new(1, 1).unwrap(), open_url: None, pending_sound: None, last_song: -100.0, busy_until: 0.0, busy_prio: 0, home_chirp_at: 2.0, mascot_rect: (0.0, 0.0, 0.0), wide: false, side_drawn: false, pet_walk: 0.0, pet_last: -10.0, pet_pos: None, last_tap: -10.0, ward, toast: None, home_idle: 0, last_touch: -1.0,
+            upd: Upd::Idle, upd_rx: None, maximized: false, hover: Title::None, tb_px: 32, web: false, canvas: tiny_skia::Pixmap::new(1, 1).unwrap(), open_url: None, pending_sound: None, pending_buzz: false, alone: false, last_song: -100.0, busy_until: 0.0, busy_prio: 0, home_chirp_at: 2.0, mascot_rect: (0.0, 0.0, 0.0), wide: false, side_drawn: false, pet_walk: 0.0, pet_last: -10.0, pet_pos: None, last_tap: -10.0, ward, toast: None, home_idle: 0, last_touch: -1.0,
         }
     }
 
@@ -589,6 +592,7 @@ impl App {
             Do::Gender(m) => self.progress.set_male(m),
             Do::Hand(l) => self.progress.set_left_handed(l),
             Do::Nudges(on) => self.progress.set_indirect_help(on),
+            Do::Haptics(on) => self.progress.set_haptics(on),
             Do::Size(i) => self.progress.set_ui_size(i),
             Do::WearAcc(id) => {
                 let skin = self.ward.skin.clone();

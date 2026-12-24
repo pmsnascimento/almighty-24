@@ -1,6 +1,6 @@
 //! Almighty 24 in the browser. The page is a thin shell: this module runs the same program as the Windows app
 //! and the page only shows the picture, plays the sounds and keeps the progress in the browser.
-use almighty24::chirps::{render_voice, wav, Kind};
+use almighty24::chirps::{haptic, render_voice, wav, Kind};
 use almighty24::engine::rng::set_clock;
 use almighty24::ui::app::App;
 use almighty24::ui::gfx::Fonts;
@@ -11,6 +11,7 @@ use wasm_bindgen::prelude::*;
 pub struct Game {
     app: App,
     sound: Option<(Kind, i64)>,
+    buzz: bool,
 }
 
 /// Methods the web page can call.
@@ -21,13 +22,14 @@ impl Game {
     pub fn new(stored: Option<String>, dark: bool, lang: &str, now_ms: f64) -> Game {
         set_clock((now_ms * 1_000_000.0) as i64);
         let fonts = Fonts::from_bytes(include_bytes!("../fonts/DejaVuSans.ttf"), include_bytes!("../fonts/DejaVuSans-Bold.ttf")).expect("fonts");
-        Game { app: App::new_web(stored.as_deref(), fonts, dark, lang, env!("CARGO_PKG_VERSION")), sound: None }
+        Game { app: App::new_web(stored.as_deref(), fonts, dark, lang, env!("CARGO_PKG_VERSION")), sound: None, buzz: false }
     }
 
     /// Draws one frame. Gives the address of the RGBA pixels in the memory of the module.
     pub fn frame(&mut self, w: u32, h: u32, now_s: f32) -> *const u8 {
         let p = self.app.render(w, h, now_s).data().as_ptr();
         self.sound = self.app.take_sound();
+        self.buzz = self.app.sound_buzzes();
         p
     }
 
@@ -58,5 +60,24 @@ impl Game {
     /// The sound as a WAV file (the same sound as in the other apps).
     pub fn sound_wav(&self) -> Vec<u8> {
         self.sound.map_or_else(Vec::new, |(k, seed)| wav(&render_voice(k, seed, self.app.progress.male)))
+    }
+}
+
+#[wasm_bindgen]
+impl Game {
+    /// The vibration for the sound of this frame, as a list of milliseconds (on, off, on...) for `navigator.vibrate`. Empty when there is none.
+    pub fn sound_buzz(&self) -> Vec<u32> {
+        let Some((k, seed)) = self.sound else { return Vec::new() };
+        if !self.buzz { return Vec::new(); }
+        let steps = haptic(&render_voice(k, seed, self.app.progress.male), k);
+        // Runs of "on" and "off" steps; navigator.vibrate wants on, off, on, off... and starts with on.
+        let mut runs: Vec<(bool, u32)> = Vec::new();
+        for st in steps {
+            let on = st >= 100;
+            match runs.last_mut() { Some(r) if r.0 == on => r.1 += 20, _ => runs.push((on, 20)) }
+        }
+        if runs.first().map_or(false, |r| !r.0) { runs.insert(0, (true, 0)); }
+        let out: Vec<u32> = runs.into_iter().map(|r| r.1).collect();
+        out
     }
 }

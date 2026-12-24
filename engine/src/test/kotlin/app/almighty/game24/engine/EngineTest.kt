@@ -369,4 +369,15 @@ class ChirpsTest {
         assertTrue(cross(b) < cross(a))
         assertTrue(a.contentEquals(Chirps.render(Chirps.Kind.Tweet, 5, false)))
     }
+
+    @Test fun hapticFollowsTheSoundLikeTheWindowsApp() {
+        // Same numbers as the Rust test: (steps, sum of strengths).
+        val want = listOf(Triple(Chirps.Kind.Win, 1L, 139 to 20497), Triple(Chirps.Kind.Crack, 2L, 9 to 742), Triple(Chirps.Kind.Cheer, 3L, 40 to 5702),
+            Triple(Chirps.Kind.Rustle, 4L, 15 to 702), Triple(Chirps.Kind.Pet, 5L, 21 to 1514))
+        for ((k, seed, w) in want) {
+            val h = Chirps.haptic(Chirps.render(k, seed), k)
+            assertEquals(w, h.size to h.sum(), "$k")
+        }
+        assertEquals(0, Chirps.haptic(Chirps.render(Chirps.Kind.Peep, 1), Chirps.Kind.Peep).size, "a peep does not buzz")
+    }
 }

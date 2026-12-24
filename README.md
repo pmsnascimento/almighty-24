@@ -112,7 +112,7 @@ Quando o ecrã é largo (um tablet deitado, uma janela larga no Windows ou no na
 
 ## Definições e temas
 
-Tema automático, claro, escuro e AMOLED. Língua automática, Português (Portugal) ou inglês. Caturrinha ou caturrinho. **Dicas leves da caturrinha** (ligadas ou desligadas). **Mão com que se joga** (direita ou esquerda) e **Tamanho** (pequeno, normal, grande ou enorme). Procurar versões novas ligado ou desligado.
+Tema automático, claro, escuro e AMOLED. Língua automática, Português (Portugal) ou inglês. Caturrinha ou caturrinho. **Dicas leves da caturrinha** (ligadas ou desligadas). **Vibração com os sons** (telemóvel). **Mão com que se joga** (direita ou esquerda) e **Tamanho** (pequeno, normal, grande ou enorme). Procurar versões novas ligado ou desligado.
 
 <p align="center">
 <img src="docs/screenshots/android-home-dark.png" width="200" alt="Tema escuro">
@@ -216,7 +216,7 @@ When the screen is wide (a tablet on its side, a wide window on Windows or in th
 
 ### Settings and themes
 
-Automatic, light, dark and AMOLED themes. Language: automatic, European Portuguese or English. Girl or boy cockatiel. **Gentle hints from the cockatiel** (on or off). **Hand used to play** (right or left) and **Size** (small, normal, large or huge). Check for new versions on or off.
+Automatic, light, dark and AMOLED themes. Language: automatic, European Portuguese or English. Girl or boy cockatiel. **Gentle hints from the cockatiel** (on or off). **Vibration with the sounds** (phones). **Hand used to play** (right or left) and **Size** (small, normal, large or huge). Check for new versions on or off.
 
 ### For parents
 

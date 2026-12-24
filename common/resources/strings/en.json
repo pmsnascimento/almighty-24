@@ -980,5 +980,6 @@
  "size_m": "Normal",
  "size_l": "Large",
  "size_xl": "Huge",
- "setting_nudges": "Gentle hints from the cockatiel"
+ "setting_nudges": "Gentle hints from the cockatiel",
+ "setting_haptics": "Vibration with the sounds"
 }
