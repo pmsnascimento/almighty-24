@@ -25,7 +25,8 @@ struct Op { face: bool, behind: bool, fill: Option<Color>, line: Option<(Color, 
 
 /// An accessory: its number, where it is worn, its drawing steps and its size.
 pub struct Acc { pub id: u8, pub slot: Slot, /// The special time of the year this accessory belongs to, if any.
-    pub season: Option<String>, ops: Vec<Op>, bounds: (f32, f32, f32, f32) }
+    pub season: Option<String>, /// The moving effect drawn behind her (see `fx`), if this accessory has one.
+    pub fx: Option<String>, ops: Vec<Op>, bounds: (f32, f32, f32, f32) }
 
 /// Reads a color written in hex, like "FFAA00" or "80FFAA00" (the first byte is opacity).
 fn hex(s: &str) -> Option<Color> {
@@ -44,11 +45,12 @@ fn parse(text: &str) -> Vec<Acc> {
         if t.len() < 3 { continue; }
         if t[0] == "A" {
             let slot = match t[2] { "H" => Slot::Head, "F" => Slot::Face, "N" => Slot::Neck, _ => Slot::Wing };
-            list.push(Acc { id: t[1].parse().unwrap_or(0), slot, season: t.get(3).map(|s| s.to_string()), ops: Vec::new(), bounds: (1e9, 1e9, -1e9, -1e9) });
+            list.push(Acc { id: t[1].parse().unwrap_or(0), slot, season: t.get(3).map(|s| s.to_string()), fx: None, ops: Vec::new(), bounds: (1e9, 1e9, -1e9, -1e9) });
             continue;
         }
         // Any other line is a drawing step for the accessory started before it.
         let Some(cur) = list.last_mut() else { continue };
+        if t[0] == "X" { if super::fx::KINDS.contains(&t[1]) { cur.fx = Some(t[1].to_string()); } continue; }
         let face = t[1] == "1"; let behind = t[1] == "2";
         let (fill, line, shape, pad);
         if t[0] == "L" {
@@ -248,6 +250,7 @@ pub fn draw_on(g: &mut Gfx, id: u8, base: Transform, face: Transform) { if let S
 /// Draws what happens behind her (fireworks, sparkles, bubbles). It breathes gently with the animation time `l`.
 pub fn draw_behind(g: &mut Gfx, id: u8, base: Transform, l: f32) {
     let Some(a) = get(id) else { return };
+    if let Some(kind) = &a.fx { super::fx::draw(kind, l, &mut super::fx::Pen { g, t: base }); return; }
     if !a.ops.iter().any(|o| o.behind) { return; }
     let k = 1.0 + 0.05 * (l * 6.0 * std::f32::consts::PI).sin();
     let t = base.pre_translate(50.0, 58.0).pre_scale(k, k).pre_translate(-50.0, -58.0);

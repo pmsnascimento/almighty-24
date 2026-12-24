@@ -985,5 +985,21 @@
  "buzz_low": "Low",
  "buzz_mid": "Medium",
  "buzz_high": "High",
- "repeat": "Repeat"
+ "repeat": "Repeat",
+ "egg_secret": "Secret!",
+ "update_later": "Later",
+ "update_news": "What's new",
+ "update_hint": "It opens the download page. Then open the file to install over the old one.",
+ "update_win_hint": "The app downloads, checks and restarts by itself.",
+ "update_see": "View",
+ "acc_187": "Rain cloud",
+ "acc_say_187": "Drip drop! Tweet, I don't get wet!",
+ "acc_g_187": "f",
+ "acc_188": "Autumn leaves",
+ "acc_say_188": "Look at the little leaves falling, so orange!",
+ "acc_g_188": "fp",
+ "sec_look": "Look",
+ "sec_language": "Language",
+ "sec_game": "Game",
+ "sec_sound": "Sound and vibration"
 }

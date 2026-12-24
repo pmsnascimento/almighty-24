@@ -1,6 +1,9 @@
 // Home screen: the mascot, the main buttons and the update notice.
 package app.almighty.game24
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.animation.core.*
@@ -29,6 +32,24 @@ val GAP = 12.dp
 /** The highest world the player has opened. */
 fun maxOpenTier(p: Progress) = (Tier.COUNT downTo 1).first { p.worldOpen(it) }
 
+/** Tells what is new in a version and lets the player decide: update now (opens the download) or later. Nothing is downloaded before the tap. */
+@Composable
+fun UpdateDialog(info: app.almighty.game24.engine.Updates.Info, onUpdate: () -> Unit, onClose: () -> Unit) {
+    val lines = app.almighty.game24.engine.Updates.notesFor(info, LocalTexts.current.lang.startsWith("pt"))
+    Modal(onDismiss = onClose) {
+        Label(tr("update_available", info.version), 20, FontWeight.Bold, align = TextAlign.Center)
+        if (lines.isNotEmpty()) {
+            Label(tr("update_news"), 14, FontWeight.SemiBold, C.sub)
+            Column(Modifier.heightIn(max = 220.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                for (l in lines) Label("• $l", 14, color = C.text)
+            }
+        }
+        Label(tr("update_hint"), 13, color = C.sub, align = TextAlign.Center)
+        Btn(tr("update_get"), modifier = Modifier.fillMaxWidth()) { onUpdate(); onClose() }
+        Btn(tr("update_later"), Kind.Secondary, modifier = Modifier.fillMaxWidth()) { onClose() }
+    }
+}
+
 /** The start screen: mascot to play with, the buttons that lead to every other screen and the update notice. */
 @Composable
 fun HomeScreen(p: Progress, update: app.almighty.game24.engine.Updates.Info?, onUpdate: (app.almighty.game24.engine.Updates.Info) -> Unit, onGo: (Screen) -> Unit) {
@@ -55,10 +76,12 @@ fun HomeScreen(p: Progress, update: app.almighty.game24.engine.Updates.Info?, on
             muted = !muted; p.setMuted(muted); Sounds.muted = muted
             if (!muted) Sounds.play(app.almighty.game24.engine.Chirps.Kind.Piu)
         }) { GlyphIcon(if (muted) Icon.Mute else Icon.Sound, C.text, active = false) }
+        var showUpdate by remember { mutableStateOf(false) }
+        if (update != null && showUpdate) UpdateDialog(update, onUpdate = { onUpdate(update) }, onClose = { showUpdate = false })
         if (update != null) {
             Row(Modifier.align(Alignment.TopCenter).padding(top = 76.dp).height(44.dp).clip(RoundedCornerShape(24.dp)).background(Pal.Blue)
-                .clickable { onUpdate(update) }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Label(tr("update_available", update.version) + " · " + tr("update_get"), 14, FontWeight.SemiBold, Color.White)
+                .clickable { showUpdate = true }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Label(tr("update_available", update.version) + " · " + tr("update_see"), 14, FontWeight.SemiBold, Color.White)
             }
         }
         val land = LocalLayout.current.landscape

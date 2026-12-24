@@ -397,4 +397,12 @@ class ChirpsTest {
             }
         }
     }
+
+    /** The release text is shown to the player before anything is downloaded, in his or her language. */
+    @Test fun updateNotesAreReadFromTheRelease() {
+        val json = """{"tag_name":"v9.9.9","body":"**Português**\r\n- Primeira \"novidade\".\r\n- Segunda.\r\n\r\n**English**\r\n- First news.","assets":[]}"""
+        val info = Updates.parse(json, "1.0.0", ".apk")!!
+        assertEquals(listOf("Primeira \"novidade\".", "Segunda."), Updates.notesFor(info, true))
+        assertEquals(listOf("First news."), Updates.notesFor(info, false))
+    }
 }

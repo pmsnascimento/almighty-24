@@ -62,14 +62,18 @@ Gostas de contas? Treina a **tabuada** num jogo sem fim, sem sementes, sem ajuda
 
 ## Adereços
 
-Há **186 adereços** (chapéus, óculos, laços, colares, lápis, régua, livro e muito mais) e cada um se ganha num presente. Alguns só aparecem na época certa (Natal, Carnaval, Páscoa, Halloween, Santos Populares e mais), cerca de um mês antes da data, num botão **Especial** do Adereços, e as prendas dessa altura vêm embrulhadas com o papel da época. No **Adereços** (o ícone do cabide no início) cada caturrinha veste o que quiser: uma coisa na cabeça, uma na cara, uma ao pescoço e uma na asa. **Desliza o dedo para o lado** para trocar de caturrinha ou caturrinho (uns pontos mostram em qual estás). De vez em quando ela espreita para o lado, pia e sugere que deslizes. Vestir, tirar e desembrulhar fazem só um ruído suave, sem pios.
+Há **188 adereços** (chapéus, óculos, laços, colares, lápis, régua, livro e muito mais) e cada um se ganha num presente. Alguns só aparecem na época certa (Natal, Carnaval, Páscoa, Halloween, Santos Populares e mais), cerca de um mês antes da data, num botão **Especial** do Adereços, e as prendas dessa altura vêm embrulhadas com o papel da época. No **Adereços** (o ícone do cabide no início) cada caturrinha veste o que quiser: uma coisa na cabeça, uma na cara, uma ao pescoço e uma na asa. **Desliza o dedo para o lado** para trocar de caturrinha ou caturrinho (uns pontos mostram em qual estás). De vez em quando ela espreita para o lado, pia e sugere que deslizes. Vestir, tirar e desembrulhar fazem só um ruído suave, sem pios.
 
 <p align="center">
 <img src="docs/screenshots/android-wardrobe.png" width="200" alt="Adereços">
 <img src="docs/screenshots/windows-wardrobe.png" width="200" alt="Deslizar para trocar de caturrinha ou caturrinho">
 <img src="docs/screenshots/android-dressed.png" width="200" alt="Caturrinhas e caturrinhos vestidos">
 </p>
-<p align="center"><img src="docs/screenshots/android-accessories.png" width="600" alt="Os 186 adereços"></p>
+<p align="center"><img src="docs/screenshots/android-accessories.png" width="600" alt="Os 188 adereços"></p>
+
+Alguns adereços mexem-se **por trás** da caturra: fogo de artifício, neve, chuva com nuvem e relâmpagos, folhas de outono, bolhas e estrelas.
+
+<p align="center"><img src="docs/screenshots/windows-effect-fireworks.png" width="200" alt="Fogo de artifício"> <img src="docs/screenshots/windows-effect-rain.png" width="200" alt="Chuva e nuvem"></p>
 
 <p align="center"><img src="docs/screenshots/android-special.png" width="200" alt="O botão Especial dos Adereços"> <img src="docs/screenshots/windows-special.png" width="200" alt="Special button in the Wardrobe"></p>
 
@@ -181,7 +185,7 @@ Like sums? Practise the **times table** in an endless game with no seeds, no hel
 
 ### Accessories
 
-There are **186 accessories** (hats, glasses, bows, necklaces, a pencil, a ruler, a book and much more), and each one is won in a present. Some only show up at the right time of year (Christmas, Carnival, Easter, Halloween, Saints' Festivals and more), about a month before the date, in a **Special** button in the Wardrobe, and the presents of that time come wrapped in paper for the season. In the **Wardrobe** (the hanger icon on the home screen) each cockatiel wears what you like: one thing on the head, one on the face, one on the neck and one on the wing. **Swipe sideways** to change the cockatiel (dots show which one you are on). From time to time she peeks to the side, chirps and suggests the swipe. Wearing, removing and unwrapping make only a soft rustle, no chirps.
+There are **188 accessories** (hats, glasses, bows, necklaces, a pencil, a ruler, a book and much more), and each one is won in a present. Some only show up at the right time of year (Christmas, Carnival, Easter, Halloween, Saints' Festivals and more), about a month before the date, in a **Special** button in the Wardrobe, and the presents of that time come wrapped in paper for the season. In the **Wardrobe** (the hanger icon on the home screen) each cockatiel wears what you like: one thing on the head, one on the face, one on the neck and one on the wing. **Swipe sideways** to change the cockatiel (dots show which one you are on). From time to time she peeks to the side, chirps and suggests the swipe. Wearing, removing and unwrapping make only a soft rustle, no chirps. Some accessories move **behind** her: fireworks, falling snow, rain with a dark cloud and lightning, autumn leaves, bubbles and twinkling stars.
 
 ### The cockatiel comments on everything you put on
 

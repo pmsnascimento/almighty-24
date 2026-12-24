@@ -19,7 +19,7 @@ impl App {
             let px = x0 + (cw - tw) / 2.0;
             self.gfx.rrect(px, 72.0, tw, 44.0, 22.0, Some(color(BLUE, 1.0)), None);
             self.label(&t, px + 16.0, 94.0, 14.0, true, [255, 255, 255], Align::Left);
-            self.hit(x0 + (cw - tw) / 2.0, 72.0, tw, 44.0, Do::Go(Screen::About));
+            self.hit(x0 + (cw - tw) / 2.0, 72.0, tw, 44.0, Do::OpenUpdate);
         }
         // collection of cockatiels, mute, and settings (press and hold: the parents menu)
         self.tile(x0 + cw - 244.0, 16.0, 48.0, 48.0, c.card, c.border, 1.0, Some(Do::Go(Screen::Wardrobe)));
@@ -92,7 +92,7 @@ impl App {
             let open = self.progress.egg_open(&self.content, tier, i);
             let hatched = self.progress.egg_hatched(tier, i);
             let act = if open { Some(Do::Go(Screen::Egg(tier, i))) } else { None };
-            self.tile(ex, ey, tw, tw, c.bg, if open { skin.crest } else { c.border }, if open { 3.0 } else { 1.0 }, act);
+            self.tile(ex, ey, tw, tw, c.bg, if open { if hatched { skin.crest } else { BLUE } } else { c.border }, if open { 3.0 } else { 1.0 }, act);
             if hatched { self.mascot_skin(&skin, ex + tw * 0.2, ey + tw * 0.04, tw * 0.6, Pose::still(Mood::Idle)); }
             else { art::egg_mystery(&mut self.gfx, ex + tw * 0.3, ey + tw * 0.08, tw * 0.4, tw * 0.5, 0.0, 0.0, 0.0); }
             self.label(&(n + 1).to_string(), ex + tw / 2.0, ey + tw * 0.7, 18.0, true, if open { c.text } else { c.sub }, Align::Center);
@@ -129,7 +129,7 @@ impl App {
             art::egg_mystery(&mut self.gfx, x0 + 36.0, y + 16.0, 56.0, 72.0, 0.0, 0.0, 0.0);
             if self.progress.egg_pending(&self.content, tier, egg_i) { self.hit(x0 + 16.0, y, 104.0, 104.0, Do::OpenEgg(tier, egg_i)); }
         }
-        let name = self.skin_name(&skin.id);
+        let name = if self.progress.egg_hatched(tier, egg_i) { self.skin_name(&skin.id) } else { self.tr("egg_secret") };
         self.label(&name, x0 + 120.0, y + 34.0, 20.0, true, c.text, Align::Left);
         self.label(&format!("{have}/{max}"), x0 + 120.0, y + 58.0, 15.0, false, c.sub, Align::Left);
         let pending = self.progress.egg_pending(&self.content, tier, egg_i);
@@ -147,7 +147,7 @@ impl App {
             let seeds = self.progress.seeds_for(tier, l);
             let seed = tier * 100000 + l as i64;
             let act = if open { Some(Do::Go(Screen::Play { tier, level: l, seed })) } else { None };
-            self.tile(tx, ty, tw, tw, c.card, if open { skin.crest } else { c.border }, if open { 3.0 } else { 1.0 }, act);
+            self.tile(tx, ty, tw, tw, c.card, if open { if self.progress.egg_hatched(tier, egg_i) { skin.crest } else { BLUE } } else { c.border }, if open { 3.0 } else { 1.0 }, act);
             self.label(&format!("{}", n + 1), tx + tw / 2.0, ty + tw * 0.36, 24.0, true, if open { c.text } else { c.sub }, Align::Center);
             art::seed_row(&mut self.gfx, tx + tw / 2.0, ty + tw * 0.58, seeds, spg, 16.0, c.border);
         }

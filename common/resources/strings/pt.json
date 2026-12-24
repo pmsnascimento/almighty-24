@@ -985,5 +985,21 @@
  "buzz_low": "Baixa",
  "buzz_mid": "Média",
  "buzz_high": "Alta",
- "repeat": "Repetir"
+ "repeat": "Repetir",
+ "egg_secret": "Segredo!",
+ "update_later": "Mais tarde",
+ "update_news": "O que há de novo",
+ "update_hint": "Vai abrir a página de descarga. Depois abre o ficheiro para instalar por cima.",
+ "update_win_hint": "A app descarrega, verifica e reinicia sozinha.",
+ "update_see": "Ver",
+ "acc_187": "Nuvem de chuva",
+ "acc_say_187": "Chuvinha, chuvinha! Piu, eu não me molho!",
+ "acc_g_187": "f",
+ "acc_188": "Folhas de outono",
+ "acc_say_188": "Olha as folhinhas a cair, tão laranjas!",
+ "acc_g_188": "fp",
+ "sec_look": "Aspeto",
+ "sec_language": "Língua",
+ "sec_game": "Jogo",
+ "sec_sound": "Som e vibração"
 }

@@ -44,7 +44,7 @@ fun EggTile(p: Progress, w: WorldDef, i: Int, number: Int, modifier: Modifier, o
     val egg = w.eggs[i]
     val open = p.eggOpen(w.tier, i)
     val hatched = p.eggHatched(w.tier, i)
-    Tile(null, modifier, bg = C.bg, borderColor = if (open) egg.skin.crest else C.border, borderWidth = if (open) 3.dp else 1.dp,
+    Tile(null, modifier, bg = C.bg, borderColor = if (open) (if (hatched) egg.skin.crest else Pal.Blue) else C.border, borderWidth = if (open) 3.dp else 1.dp,
         desc = tr("level_fmt", number), onClick = if (open) onClick else null) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (hatched) Mascot(52.dp, Mood.Idle, skin = egg.skin, lively = false)
@@ -78,7 +78,7 @@ fun EggScreen(p: Progress, s: Screen.Egg, onGo: (Screen) -> Unit, onBack: () -> 
                     if (p.eggHatched(s.tier, s.egg)) Mascot(72.dp, Mood.Idle, skin = egg.skin, lively = false)
                     else EggMystery(Modifier.size(56.dp, 72.dp).let { m -> if (pending) m.clickable(role = Role.Button, onClickLabel = tr("egg_tap")) { hatching = true } else m })
                     Column(Modifier.weight(1f)) {
-                        Label(tr(egg.skin.nameKey), 20, FontWeight.SemiBold)
+                        Label(if (p.eggHatched(s.tier, s.egg)) tr(egg.skin.nameKey) else tr("egg_secret"), 20, FontWeight.SemiBold)
                         Label("${p.eggSeeds(s.tier, s.egg)}/${p.eggMaxSeeds(s.tier, s.egg)}", 15, color = C.sub)
                         Label(if (pending) tr("egg_tap") else if (missing > 0) tr("seeds_goal", missing) else tr("egg_hatched"), 13, color = if (pending) Pal.Blue else C.sub)
                     }
@@ -89,7 +89,7 @@ fun EggScreen(p: Progress, s: Screen.Egg, onGo: (Screen) -> Unit, onBack: () -> 
                     for (l in row) {
                         val open = p.levelOpen(s.tier, l)
                         val n = p.seedsFor(s.tier, l)
-                        Tile(null, Modifier.weight(1f), bg = C.card, borderColor = if (open) egg.skin.crest else C.border, borderWidth = if (open) 3.dp else 1.dp,
+                        Tile(null, Modifier.weight(1f), bg = C.card, borderColor = if (open) (if (p.eggHatched(s.tier, s.egg)) egg.skin.crest else Pal.Blue) else C.border, borderWidth = if (open) 3.dp else 1.dp,
                             desc = tr("game_fmt", l - first + 1), onClick = if (open) ({ onGo(Screen.Play(s.tier, l, s.tier * 100000L + l)) }) else null) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Label("${l - first + 1}", 24, FontWeight.Bold, if (open) C.text else C.sub)

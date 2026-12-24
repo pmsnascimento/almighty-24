@@ -18,6 +18,14 @@ impl App {
         let now = self.now;
         if let Some(pl) = &mut self.play { pl.won_at = now - age; pl.taps = 0; pl.taps_need = 6; pl.hatch_at = -10.0; }
     }
+    /// For the picture tests only: pretends the daily check found a new version.
+    #[doc(hidden)]
+    pub fn force_update_found(&mut self, version: &str, notes: &str) {
+        self.upd = Upd::Found(crate::update::Info { version: version.into(), exe_url: None, sums_url: None, notes: notes.into() });
+    }
+    /// For the tests only: opens the update dialog the way a tap on the home banner does.
+    #[doc(hidden)]
+    pub fn open_update_dialog(&mut self) { self.act(Do::OpenUpdate); }
     /// For the tests only: true while the egg of the levels list is being opened.
     #[doc(hidden)]
     pub fn egg_overlay_open(&self) -> bool { self.egg_ov.is_some() }
@@ -30,7 +38,7 @@ impl App {
     #[doc(hidden)]
     pub fn test_act(&mut self, what: &str) {
         if let Some(id) = what.strip_prefix("wear:") { self.act(Do::WearAcc(id.parse().unwrap())); return; }
-        match what { "tap_egg" => self.act(Do::TapEgg), "open_egg" => { if let Screen::Egg(t, e) = self.screen.clone() { self.act(Do::OpenEgg(t, e)); } }, "close_egg" => self.act(Do::CloseEgg), "choose" => self.act(Do::ChooseMascot), "repeat" => self.act(Do::Repeat), "help" => self.apply_help(), _ => {} }
+        match what { "tap_egg" => self.act(Do::TapEgg), "open_egg" => { if let Screen::Egg(t, e) = self.screen.clone() { self.act(Do::OpenEgg(t, e)); } }, "close_egg" => self.act(Do::CloseEgg), "close_dialog" => self.act(Do::CloseDialog), "choose" => self.act(Do::ChooseMascot), "repeat" => self.act(Do::Repeat), "help" => self.apply_help(), _ => {} }
     }
     /// For the picture tests only: the parents menu with the question already answered.
     #[doc(hidden)]

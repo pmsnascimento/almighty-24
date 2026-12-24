@@ -30,6 +30,8 @@ internal class AccOp(val face: Boolean, val behind: Boolean, val fill: Color?, v
 /** One accessory: its id, where it is worn and the drawing steps. [x0], [y0], [x1], [y1] are its outer box. */
 class Acc internal constructor(val id: Int, val slot: Slot, val season: String? = null) {
     internal val ops = ArrayList<AccOp>()
+    /** The moving effect drawn behind her (see Fx), if this accessory has one. */
+    internal var fx: String? = null
     internal var x0 = 1e9f; internal var y0 = 1e9f; internal var x1 = -1e9f; internal var y1 = -1e9f
 }
 
@@ -60,6 +62,7 @@ object Accessories {
                 continue
             }
             val cur = list.lastOrNull() ?: continue
+            if (t[0] == "X") { if (t[1] in Fx.kinds) cur.fx = t[1]; continue }
             val face = t[1] == "1"; val behind = t[1] == "2"
             val fill: Color?; val line: Color?; val lw: Float; val n: FloatArray
             if (t[0] == "L") {
@@ -187,6 +190,8 @@ fun DrawScope.drawBehind(dress: IntArray, loop: Float) {
     for (id in dress) {
         if (id <= 0) continue
         val a = Accessories.get(id) ?: continue
+        val fx = a.fx
+        if (fx != null) { Fx.draw(fx, loop, ScopePen(this)); continue }
         if (a.ops.none { it.behind }) continue
         scale(k, k, Offset(50f, 58f)) { runOps(a, 2) { body -> body() } }
     }

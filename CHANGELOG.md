@@ -2,6 +2,24 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.14
+
+**Português**
+- **Atualizações com escolha:** quando há uma versão nova, aparece uma janela com "O que há de novo" e os botões "Descarregar" e "Mais tarde". Nada é descarregado sem tocar.
+- **Ovo secreto:** o nome e a cor da caturra ficam escondidos ("Segredo!") até o ovo chocar.
+- **Efeitos animados atrás da caturra:** o fogo de artifício sobe e rebenta em faíscas, a neve cai de verdade, e há bolhas a subir e estrelas a piscar. Dois adereços novos: nuvem de chuva (com relâmpagos) e folhas de outono (agora são 188).
+- **Definições mais claras:** agrupadas em cartões com título (Aspeto, Língua, Jogo, Som e vibração).
+- **Mais rápida e mais leve:** na Windows cada imagem desenha-se 4 a 5 vezes mais depressa, e a app abranda quando ninguém mexe. No Android o progresso grava-se em segundo plano.
+- Testes novos para os efeitos, para as atualizações e para a velocidade de desenho.
+
+**English**
+- **Updates with a choice:** when a new version exists, a window shows "What's new" with the buttons "Download" and "Later". Nothing is downloaded without a tap.
+- **Secret egg:** the cockatiel's name and colour stay hidden ("Secret!") until the egg hatches.
+- **Animated effects behind the cockatiel:** fireworks rise and burst into sparks, snow really falls, and there are rising bubbles and twinkling stars. Two new accessories: rain cloud (with lightning) and autumn leaves (now 188).
+- **Clearer settings:** grouped in titled cards (Look, Language, Game, Sound and vibration).
+- **Faster and lighter:** on Windows each frame draws 4 to 5 times faster, and the app slows down when nobody touches it. On Android the progress is saved in the background.
+- New tests for the effects, the updates and the drawing speed.
+
 ## 1.0.13
 
 **Português**

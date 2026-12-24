@@ -204,7 +204,7 @@ mod shell {
         /// Chooses how the loop sleeps: short waits while something moves, a full wait when idle.
         fn about_to_wait(&mut self, el: &ActiveEventLoop) {
             if self.active && self.app.animating() {
-                el.set_control_flow(ControlFlow::WaitUntil(Instant::now() + Duration::from_millis(40)));
+                el.set_control_flow(ControlFlow::WaitUntil(Instant::now() + Duration::from_millis(self.app.frame_ms())));
                 if let Some(w) = &self.window { w.request_redraw(); }
             } else {
                 el.set_control_flow(ControlFlow::Wait);

@@ -9,7 +9,11 @@ import java.io.FileOutputStream
 
 /** Saved state. Written atomically with a .bak copy; a corrupt file is restored from the copy. */
 class Progress(dir: File) {
-    private companion object { const val OPEN_PERCENT = 90 }
+    private companion object {
+        const val OPEN_PERCENT = 90
+        /** One writer for the whole process, so a file that is opened again always sees the last write. */
+        val WRITER: java.util.concurrent.ExecutorService = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "progress-writer").apply { isDaemon = true } }
+    }
 
     private val file = File(dir, "progress.json")
     private val bak = File(dir, "progress.json.bak")
@@ -197,6 +201,7 @@ class Progress(dir: File) {
 
     /** Reads the saved file. If it is damaged, the backup copy is used and the bad file is kept with a .bad name. */
     private fun load() {
+        runCatching { WRITER.submit {}.get(2, java.util.concurrent.TimeUnit.SECONDS) }
         for (f in listOf(file, bak)) {
             try {
                 if (!f.exists()) continue
@@ -239,10 +244,25 @@ class Progress(dir: File) {
      * Writes to a temporary file first, keeps a backup of the old file, then swaps the files, so a crash never
      * loses the save.
      */
+    /** The latest text waiting to be written. Several quick changes are written once, off the main thread. */
+    private val pending = java.util.concurrent.atomic.AtomicReference<String?>(null)
+    private val writer get() = WRITER
+
+    /** Saves the progress without blocking the screen. A failed write (for example a full disk) never crashes the game: the next save tries again. */
     private fun save() {
+        val first = pending.getAndSet(toJson()) == null
+        if (first) writer.execute { runCatching { flush() } }
+    }
+
+    /** Writes the latest text: to a temporary file first, then it replaces the old file, which stays as a backup. */
+    private fun flush() {
+        val text = pending.getAndSet(null) ?: return
         val tmp = File(file.path + ".tmp")
-        FileOutputStream(tmp).use { it.write(toJson().toByteArray()); it.fd.sync() }
+        FileOutputStream(tmp).use { it.write(text.toByteArray()); it.fd.sync() }
         if (file.exists()) file.copyTo(bak, overwrite = true)
         if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }
+        // A change that came while writing is written too.
+        if (pending.get() != null) writer.execute { runCatching { flush() } }
     }
+
 }

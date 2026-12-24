@@ -38,13 +38,14 @@ impl App {
         let mx = x0 + 24.0;
         let cx = x0 + cw / 2.0;
         // The modal content is measured first, then drawn centred.
-        let height = match &self.dialog { Dialog::Tabuada { result, .. } => if result.is_some() { 380.0 } else { 260.0 }, Dialog::Solution(_) => 200.0, Dialog::Gift { .. } => 540.0f32.min(self.lh - 16.0).max(470.0), _ => 240.0 };
+        let update_lines = if matches!(self.dialog, Dialog::Update) { self.update_lines(mw - 48.0) } else { Vec::new() };
+        let height = match &self.dialog { Dialog::Update => 250.0 + update_lines.len() as f32 * 18.0 + if update_lines.is_empty() { 0.0 } else { 30.0 }, Dialog::Tabuada { result, .. } => if result.is_some() { 380.0 } else { 260.0 }, Dialog::Solution(_) => 200.0, Dialog::Gift { .. } => 540.0f32.min(self.lh - 16.0).max(470.0), _ => 240.0 };
         let top = ((self.lh - height) / 2.0).max(8.0);
         if !is_gift {
             self.gfx.rrect(mx, top, mw, height, 32.0, Some(color(c.bg, 1.0)), Some((color(c.border, 1.0), 1.0)));
             self.hit(mx, top, mw, height, Do::Noop);
         }
-        if !matches!(self.dialog, Dialog::Reset | Dialog::Unlock | Dialog::Gift { .. }) {
+        if !matches!(self.dialog, Dialog::Reset | Dialog::Unlock | Dialog::Gift { .. } | Dialog::Update) {
             self.tile(mx + mw - 52.0, top + 12.0, 40.0, 40.0, c.card, c.border, 1.0, Some(Do::CloseDialog));
             self.label("x", mx + mw - 32.0, top + 31.0, 20.0, true, c.sub, Align::Center);
         }
@@ -142,7 +143,41 @@ impl App {
                 self.btn(&b, ix, top + 148.0, iw, 1, Do::CloseDialog);
                 self.dialog = Dialog::Reset;
             }
+            Dialog::Update => {
+                let ver = if let Upd::Found(i) = &self.upd { i.version.clone() } else { String::new() };
+                let t = self.trn("update_available", &[&ver]);
+                self.label(&t, cx, top + 44.0, 20.0, true, c.text, Align::Center);
+                let mut y = top + 76.0;
+                if !update_lines.is_empty() {
+                    let h = self.tr("update_news");
+                    self.label(&h, ix, y + 6.0, 14.0, true, c.sub, Align::Left);
+                    y += 26.0;
+                    for l in &update_lines { self.label(l, ix, y + 6.0, 13.0, false, c.text, Align::Left); y += 18.0; }
+                    y += 8.0;
+                }
+                let b = self.tr("update_win_hint");
+                for (k, l) in self.gfx.wrap(&b, 12.0, false, iw).iter().take(2).enumerate() { self.label(l, cx, y + 8.0 + k as f32 * 14.0, 12.0, false, c.sub, Align::Center); }
+                y += 40.0;
+                let b = self.tr("update_install");
+                self.btn(&b, ix, y, iw, 0, Do::Install);
+                let b = self.tr("update_later");
+                self.btn(&b, ix, y + 64.0, iw, 1, Do::CloseDialog);
+                self.dialog = Dialog::Update;
+            }
             Dialog::None => {}
         }
+    }
+
+    /// The wrapped "what is new" lines of the version that was found.
+    fn update_lines(&mut self, width: f32) -> Vec<String> {
+        let Upd::Found(i) = self.upd.clone() else { return Vec::new() };
+        let pt = self.lang().starts_with("pt");
+        let mut out = Vec::new();
+        for n in crate::update::notes_for(&i.notes, pt, 5) {
+            let text = format!("• {n}");
+            out.extend(self.gfx.wrap(&text, 13.0, false, width).into_iter().take(2));
+        }
+        out.truncate(8);
+        out
     }
 }

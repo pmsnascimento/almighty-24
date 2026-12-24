@@ -70,7 +70,7 @@ pub enum Screen { Home, Worlds, Egg(i64, usize), Play { tier: i64, level: usize,
 /// Everything a tap can do. Each tappable area stores one of these.
 #[derive(Clone)]
 enum Do {
-    Go(Screen), Back, Card(usize), Op(usize), Undo, Restart, Help, Solution, CloseDialog, Noop, Answer(usize), AskAgain, Theme(u8), Lang(u8), Gender(bool), Hand(bool), Haptics(u8), Repeat, Nudges(bool), Size(u8), WearAcc(u8), LockedAcc, OpenGift(u8), OpenEgg(i64, usize), CloseEgg, PutOn(u8), TapEgg, TapGift, WardSkin(i32), WardSlot(usize), WardSpecial, Strip,
+    Go(Screen), Back, Card(usize), Op(usize), Undo, Restart, Help, Solution, CloseDialog, Noop, Answer(usize), AskAgain, Theme(u8), Lang(u8), Gender(bool), Hand(bool), Haptics(u8), Repeat, Nudges(bool), Size(u8), WearAcc(u8), LockedAcc, OpenGift(u8), OpenEgg(i64, usize), CloseEgg, OpenUpdate, PutOn(u8), TapEgg, TapGift, WardSkin(i32), WardSlot(usize), WardSpecial, Strip,
     Solutions(bool), StartTier(i64), ResetAsk, ResetDo, UnlockAsk, UnlockDo, Gate(i64), Pick(String), Next, Practice, TabPick(usize), PlayNow, FreePlay, ChooseMascot,
     Check, Install, AutoUpdate(bool), Open(String), ToggleMute, PetTap, PetHold,
 }
@@ -89,7 +89,7 @@ pub enum Title { None, Drag, Min, Max, Close }
 struct Hit { x: f32, y: f32, w: f32, h: f32, act: Do, long: Option<Do> }
 
 /// The box shown over a screen, if any.
-enum Dialog { None, Unlock, Gift { id: u8, wrap: usize, taps: u32, need: u32, tap_at: f32, open_at: f32 }, Tabuada { tab: Tabuada, q: Question, result: Option<bool>, practice: bool }, Solution(String), Reset }
+enum Dialog { None, Unlock, Gift { id: u8, wrap: usize, taps: u32, need: u32, tap_at: f32, open_at: f32 }, Tabuada { tab: Tabuada, q: Question, result: Option<bool>, practice: bool }, Solution(String), Reset, Update }
 
 /// The random small acts of one mascot (smile, hop, sing...) and the timing between them.
 struct Anim { act: Act, start: f32, hold: f32, next: f32, hop0: f32, tilt: f32, last: f32, mood: Mood, voice: Option<Act> }
@@ -278,8 +278,11 @@ impl App {
         fn tiers(&self) -> i64 { self.content.tier_count() }
     /// True when the screen has movement, so the shell must keep drawing.
     pub fn animating(&self) -> bool {
-        matches!(self.screen, Screen::Home | Screen::Play { .. } | Screen::Tabuada | Screen::Wardrobe) || self.upd_rx.is_some()
+        matches!(self.screen, Screen::Home | Screen::Play { .. } | Screen::Tabuada | Screen::Wardrobe) || self.upd_rx.is_some() || self.egg_ov.is_some()
     }
+
+    /// Milliseconds between two frames while something moves: 25 pictures a second while somebody plays, fewer when nobody has touched the game for a while (it saves power).
+    pub fn frame_ms(&self) -> u64 { if self.egg_ov.is_none() && self.now - self.last_touch > QUIET_AFTER { 120 } else { 40 } }
 
     /// She may sing on her own: not too often, and only while somebody is there.
     fn sing_ok(&self) -> bool { self.now - self.last_song > 16.0 && self.now - self.last_touch < QUIET_AFTER }
@@ -618,6 +621,7 @@ impl App {
                 self.ward.anim.cue(a, now, &mut self.rng);
                 self.sound(Kind::Rustle);
             }
+            Do::OpenUpdate => { if matches!(self.upd, Upd::Found(_)) { self.dialog = Dialog::Update; } }
             Do::OpenEgg(tier, egg) => {
                 if self.progress.egg_pending(&self.content, tier, egg) {
                     let skin = self.content.skin(&self.content.world_of_tier(tier).eggs[egg].skin).clone();
@@ -726,7 +730,7 @@ impl App {
             Do::PetHold => { let n = self.now; self.home_anim.cue(Act::Nuzzle, n, &mut self.rng); self.v_pet(); }
             Do::ToggleMute => { let m = !self.progress.muted; self.progress.set_muted(m); if !m { self.sound(Kind::Piu); } }
             Do::Check => self.start_check(),
-            Do::Install => self.start_install(),
+            Do::Install => { self.dialog = Dialog::None; self.start_install() }
             Do::AutoUpdate(on) => self.progress.set_auto_update(on),
             Do::Open(u) => self.open_url = Some(u),
             Do::CloseDialog => {

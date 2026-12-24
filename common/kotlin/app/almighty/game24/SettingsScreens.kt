@@ -90,21 +90,37 @@ fun Choice(labels: List<String>, selected: Int, columns: Int = labels.size, onPi
 }
 
 /** Theme, language, mascot gender, update check and the about section. */
+/** The small blue title of a group of settings. */
+@Composable
+private fun SectionTitle(text: String) {
+    Label(text, 14, FontWeight.Bold, Pal.Blue)
+    Spacer(Modifier.height(12.dp))
+}
+
 @Composable
 fun SettingsScreen(p: Progress, version: String, openUrl: (String) -> Unit, onBack: () -> Unit, onTheme: (Int) -> Unit, onLanguage: (Int) -> Unit, onHand: (Boolean) -> Unit = {}, onSize: (Int) -> Unit = {}) {
     var theme by remember { mutableIntStateOf(p.theme) }
     Column(Modifier.fillMaxSize()) {
         TopBar(tr("settings"), onBack)
         Column(Modifier.padding(horizontal = 16.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            // The settings are grouped in titled cards: look, language, game and sound.
             Panel(Modifier.fillMaxWidth()) {
+                SectionTitle(tr("sec_look"))
                 Label(tr("setting_theme"), 18, FontWeight.SemiBold)
                 Spacer(Modifier.height(8.dp))
                 Choice(listOf("theme_auto", "theme_light", "theme_dark", "theme_amoled").map { tr(it) }, theme) { theme = it; p.setTheme(it); onTheme(it) }
                 Spacer(Modifier.height(16.dp))
-                Label(tr("setting_language"), 18, FontWeight.SemiBold)
+                Label(tr("setting_size"), 18, FontWeight.SemiBold)
                 Spacer(Modifier.height(8.dp))
+                var size by remember { mutableIntStateOf(p.uiSize) }
+                Choice(listOf(tr("size_s"), tr("size_m"), tr("size_l"), tr("size_xl")), size, columns = 4) { size = it; onSize(it) }
+            }
+            Panel(Modifier.fillMaxWidth()) {
+                SectionTitle(tr("sec_language"))
                 Choice(listOf(tr("theme_auto"), "Português", "English"), p.language, columns = 4) { if (it != p.language) onLanguage(it) }
-                Spacer(Modifier.height(16.dp))
+            }
+            Panel(Modifier.fillMaxWidth()) {
+                SectionTitle(tr("sec_game"))
                 Label(tr("setting_gender"), 18, FontWeight.SemiBold)
                 Spacer(Modifier.height(8.dp))
                 var male by remember { mutableStateOf(p.male) }
@@ -119,20 +135,18 @@ fun SettingsScreen(p: Progress, version: String, openUrl: (String) -> Unit, onBa
                 Spacer(Modifier.height(8.dp))
                 var nudges by remember { mutableStateOf(p.indirectHelp) }
                 Choice(listOf(tr("off"), tr("on")), if (nudges) 1 else 0, columns = 4) { nudges = it == 1; p.setIndirectHelp(nudges) }
-                Spacer(Modifier.height(16.dp))
+            }
+            Panel(Modifier.fillMaxWidth()) {
+                SectionTitle(tr("sec_sound"))
                 Label(tr("setting_haptics"), 18, FontWeight.SemiBold)
                 Spacer(Modifier.height(8.dp))
                 var buzz by remember { mutableIntStateOf(p.haptics) }
                 Choice(listOf(tr("off"), tr("buzz_low"), tr("buzz_mid"), tr("buzz_high")), buzz, columns = 4) { buzz = it; p.setHaptics(it); Sounds.haptics = it; Sounds.finish() }
-                Spacer(Modifier.height(16.dp))
-                Label(tr("setting_size"), 18, FontWeight.SemiBold)
-                Spacer(Modifier.height(8.dp))
-                var size by remember { mutableIntStateOf(p.uiSize) }
-                Choice(listOf(tr("size_s"), tr("size_m"), tr("size_l"), tr("size_xl")), size, columns = 4) { size = it; onSize(it) }
             }
             if (LocalUpdates.current) Panel(Modifier.fillMaxWidth()) {
                 var auto by remember { mutableStateOf(p.autoUpdate) }
                 var status by remember { mutableStateOf("") }
+                var found by remember { mutableStateOf<app.almighty.game24.engine.Updates.Info?>(null) }
                 val scope = rememberCoroutineScope()
                 val none = tr("update_none"); val fail = tr("update_fail"); val busy = tr("update_checking"); val availFmt = tr("update_available", "§")
                 Label(tr("settings_updates"), 18, FontWeight.SemiBold)
@@ -141,12 +155,14 @@ fun SettingsScreen(p: Progress, version: String, openUrl: (String) -> Unit, onBa
                 Spacer(Modifier.height(8.dp))
                 Row(Modifier.fillMaxWidth(0.5f)) { Choice(listOf(tr("off"), tr("on")), if (auto) 1 else 0) { auto = it == 1; p.setAutoUpdate(auto) } }
                 Spacer(Modifier.height(12.dp))
+                // A found version is only offered: the player reads what is new and decides.
+                found?.let { UpdateDialog(it, onUpdate = { openUrl(it.url) }, onClose = { found = null }) }
                 // Manual update check: runs on a background thread and shows the result below the button.
                 Btn(tr("update_check"), Kind.Secondary, modifier = Modifier.fillMaxWidth()) {
                     status = busy
                     scope.launch {
                         val r = withContext(Dispatchers.IO) { runCatching { Updater.check(version) } }
-                        r.onSuccess { i -> if (i == null) status = none else { status = availFmt.replace("§", i.version); openUrl(i.url) } }.onFailure { status = fail }
+                        r.onSuccess { i -> if (i == null) status = none else { status = availFmt.replace("§", i.version); found = i } }.onFailure { status = fail }
                     }
                 }
                 if (status.isNotEmpty()) { Spacer(Modifier.height(8.dp)); Label(status, 15, FontWeight.SemiBold, C.sub) }

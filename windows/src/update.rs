@@ -34,6 +34,18 @@ pub fn is_newer(current: &str, latest: &str) -> bool {
 }
 
 /// Reads the release JSON. Gives None when there is no newer version.
+/// The short list of what is new, in the player's language: the Portuguese part comes first in the release text, the English part after "English".
+pub fn notes_for(notes: &str, portuguese: bool, max_lines: usize) -> Vec<String> {
+    let mut parts = notes.splitn(2, "**English**");
+    let first = parts.next().unwrap_or("");
+    let text = if portuguese { first } else { parts.next().unwrap_or(first) };
+    text.lines().map(|l| l.trim().trim_start_matches('-').trim().replace("**", ""))
+        .filter(|l| !l.is_empty() && l != "Português" && !l.starts_with('#'))
+        .take(max_lines)
+        .map(|l| if l.chars().count() > 140 { l.chars().take(137).collect::<String>() + "..." } else { l })
+        .collect()
+}
+
 pub fn parse_release(json: &str, current: &str) -> Option<Info> {
     let v: Value = serde_json::from_str(json).ok()?;
     let tag = v["tag_name"].as_str()?;
@@ -41,7 +53,7 @@ pub fn parse_release(json: &str, current: &str) -> Option<Info> {
     let urls: Vec<String> = v["assets"].as_array().into_iter().flatten()
         .filter_map(|a| a["browser_download_url"].as_str())
         .filter(|u| u.starts_with(DOWNLOAD) && !u.contains("..")).map(String::from).collect();
-    let notes = v["body"].as_str().unwrap_or("").chars().take(600).collect();
+    let notes = v["body"].as_str().unwrap_or("").chars().take(4000).collect();
     Some(Info {
         version: tag.trim_start_matches('v').into(),
         exe_url: urls.iter().find(|u| u.ends_with("-windows.exe")).cloned(),

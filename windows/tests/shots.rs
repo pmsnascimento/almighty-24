@@ -9,7 +9,7 @@ fn app(name: &str) -> App {
     almighty24::ui::acc::set_today(Some(plain_day()));
     let dir = std::env::temp_dir().join(format!("a24-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
-    App::new(&dir, false, "pt", "1.0.13").expect("fonts")
+    App::new(&dir, false, "pt", "1.0.14").expect("fonts")
 }
 
 fn shot(app: &mut App, name: &str, t: f32) { shot_at(app, name, t, 520, 900); }
@@ -407,7 +407,25 @@ fn effects_behind_the_cockatiel_are_drawn() {
     shot(&mut a, "behind-rainbow", 5.0);
     a.progress.wear(&skin, 167);
     shot(&mut a, "behind-sun", 5.0);
+    // The moving effects: fireworks, snow, rain with a cloud, leaves, bubbles and stars, each at two moments.
+    for (id, name) in [(141u8, "fireworks"), (168, "snow"), (187, "rain"), (188, "leaves"), (164, "bubbles"), (166, "stars")] {
+        a.progress.give_acc(id);
+        a.progress.wear(&skin, id);
+        let (f1, f2) = (a.render(520, 900, 10.0).data().to_vec(), a.render(520, 900, 11.4).data().to_vec());
+        assert_ne!(f1, f2, "{name} must move");
+        shot(&mut a, &format!("fx-{name}-1"), 10.0);
+        shot(&mut a, &format!("fx-{name}-2"), 11.4);
+    }
 }
+
+#[test]
+fn effect_numbers_are_pinned_so_both_apps_draw_the_same() {
+    // The same values are pinned in the Android test (EngineTest.effectNumbersArePinned).
+    let got: Vec<u32> = [(0, 0), (1, 2), (7, 3), (13, 4), (27, 1)].iter().map(|&(i, k)| (almighty24::ui::fx::rnd(i, k) * 1000.0) as u32).collect();
+    eprintln!("{got:?}");
+    assert_eq!(got, PINNED_FX.to_vec());
+}
+const PINNED_FX: [u32; 5] = [0, 903, 412, 192, 786];
 
 #[test]
 fn egg_waits_for_the_celebration_and_stays_closed_until_opened() {
@@ -461,4 +479,39 @@ fn a_present_that_was_not_opened_waits_in_the_list() {
     shot(&mut a, "gift-list-wrapped", 420.0);
     a.progress.give_acc(5);
     assert!(!a.progress.has_pending_gift(5) && a.progress.owns_acc(5));
+}
+
+#[test]
+fn frames_render_fast_enough() {
+    // A frame must be ready well inside the 40 ms of the animation loop, on every busy screen.
+    let mut a = app("perf");
+    for id in [1u8, 2, 3, 141, 163] { a.progress.give_acc(id); }
+    let screens: Vec<(&str, Screen)> = vec![("home", Screen::Home), ("worlds", Screen::Worlds), ("wardrobe", Screen::Wardrobe), ("tabuada", Screen::Tabuada), ("play", Screen::Play { tier: 1, level: 1, seed: 7 })];
+    let mut report = String::new();
+    for (name, s) in screens {
+        a.show(s);
+        let t0 = std::time::Instant::now();
+        let n = 40;
+        for i in 0..n { let _ = a.render(520, 900, 500.0 + i as f32 * 0.04); }
+        let ms = t0.elapsed().as_secs_f32() * 1000.0 / n as f32;
+        report.push_str(&format!("{name}: {ms:.1} ms\n"));
+        assert!(ms < 20.0, "{name} takes {ms:.1} ms per frame");
+    }
+    eprintln!("{report}");
+}
+
+#[test]
+fn a_new_version_is_offered_not_started() {
+    let mut a = app("update-offer");
+    a.force_update_found("9.9.9", "**Português**\n- Primeira novidade.\n- Segunda novidade.\n\n**English**\n- First news.\n- Second news.");
+    shot(&mut a, "update-home", 600.0);
+    a.open_update_dialog();
+    shot(&mut a, "update-dialog", 601.0);
+    // Nothing is downloaded by opening the dialog: the check state stays "found" until the player presses the button.
+    a.test_act("close_dialog");
+    shot(&mut a, "update-closed", 602.0);
+    let pt = almighty24::update::notes_for("**Português**\n- A\n- B\n\n**English**\n- C\n", true, 6);
+    let en = almighty24::update::notes_for("**Português**\n- A\n- B\n\n**English**\n- C\n", false, 6);
+    assert_eq!(pt, vec!["A", "B"]);
+    assert_eq!(en, vec!["C"]);
 }

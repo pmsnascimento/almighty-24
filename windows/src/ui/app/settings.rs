@@ -2,6 +2,9 @@
 
 use super::*;
 
+/// One row of a settings card: a title key (empty for none), the choices, the selected one and what each choice does.
+struct SettingRow { key: &'static str, labels: Vec<String>, selected: usize, columns: usize, mk: Box<dyn Fn(usize) -> Do> }
+
 /// Settings and updates.
 impl App {
     // ----- updates -----
@@ -118,56 +121,64 @@ impl App {
         let _ = BAR;
     }
 
-    /// Draws the settings screen: theme, language, cockatiel gender and a link to the about screen.
+    /// The height of a block of choices.
+    fn choice_h(w: f32, n: usize, columns: usize) -> f32 {
+        let cw = (w - 8.0 * (columns as f32 - 1.0)) / columns as f32;
+        let rows = (n + columns - 1) / columns;
+        rows as f32 * cw.min(64.0) + (rows as f32 - 1.0) * 8.0
+    }
+
+    /// Draws a card with a blue title and one or more rows of settings. Returns the height of the card.
+    fn section(&mut self, x: f32, y: f32, pw: f32, title_key: &str, rows: Vec<SettingRow>) -> f32 {
+        let c = self.cols();
+        let (ix, iw) = (x + 16.0, pw - 32.0);
+        let body: f32 = rows.iter().map(|r| if r.key.is_empty() { 0.0 } else { 20.0 } + Self::choice_h(iw, r.labels.len(), r.columns)).sum::<f32>() + 28.0 * (rows.len() as f32 - 1.0);
+        let h = 62.0 + body + 20.0;
+        self.panel(x, y, pw, h);
+        let t = self.tr(title_key);
+        self.label(&t, ix, y + 28.0, 14.0, true, BLUE, Align::Left);
+        let mut ry = y + 66.0;
+        for r in rows {
+            let off = if r.key.is_empty() { 0.0 } else { 20.0 };
+            if !r.key.is_empty() {
+                let t = self.tr(r.key);
+                self.label(&t, ix, ry, 18.0, true, c.text, Align::Left);
+            }
+            let ch = self.choice(ix, ry + off, iw, &r.labels, r.selected, r.columns, &*r.mk);
+            ry += off + ch + 28.0;
+        }
+        h
+    }
+
+    /// Draws the settings screen in titled cards: look, language, game, sound (web only) and a link to the about screen.
     pub(super) fn settings(&mut self) {
         let c = self.cols();
         let (x0, cw) = self.column();
         let pw = cw - 32.0;
         let start = self.hits.len();
-        let y = BAR - self.scroll;
-        let hx = if self.web { 76.0 } else { 0.0 };
-        self.panel(x0 + 16.0, y, pw, 252.0 + 88.0 + 208.0 + 104.0 + hx);
-        let ix = x0 + 32.0;
-        let iw = pw - 32.0;
-        let t = self.tr("setting_theme");
-        self.label(&t, ix, y + 28.0, 18.0, true, c.text, Align::Left);
-        let labels: Vec<String> = ["theme_auto", "theme_light", "theme_dark", "theme_amoled"].iter().map(|k| self.tr(k)).collect();
-        let th = self.choice(ix, y + 48.0, iw, &labels, self.progress.theme as usize, 4, &|i| Do::Theme(i as u8));
-        let ly = y + 48.0 + th + 28.0;
-        let t = self.tr("setting_language");
-        self.label(&t, ix, ly, 18.0, true, c.text, Align::Left);
-        let labels = vec![self.tr("theme_auto"), "Português".to_string(), "English".to_string()];
-        let lh = self.choice(ix, ly + 20.0, iw, &labels, self.progress.language as usize, 4, &|i| Do::Lang(i as u8));
-        let gy = ly + 20.0 + lh + 28.0;
-        let t = self.tr("setting_gender");
-        self.label(&t, ix, gy, 18.0, true, c.text, Align::Left);
-        let labels = vec![self.tr("gender_f"), self.tr("gender_m")];
-        let gh = self.choice(ix, gy + 20.0, iw, &labels, self.progress.male as usize, 4, &|i| Do::Gender(i == 1));
-        let hy = gy + 20.0 + gh + 28.0;
-        let t = self.tr("setting_hand");
-        self.label(&t, ix, hy, 18.0, true, c.text, Align::Left);
-        let labels = vec![self.tr("hand_right"), self.tr("hand_left")];
-        let hh = self.choice(ix, hy + 20.0, iw, &labels, self.progress.left_handed as usize, 4, &|i| Do::Hand(i == 1));
-        let ny = hy + 20.0 + hh + 28.0;
-        let t = self.tr("setting_nudges");
-        self.label(&t, ix, ny, 18.0, true, c.text, Align::Left);
-        let labels = vec![self.tr("off"), self.tr("on")];
-        let nh = self.choice(ix, ny + 20.0, iw, &labels, self.progress.indirect_help as usize, 4, &|i| Do::Nudges(i == 1));
-        let mut zy = ny + 20.0 + nh + 28.0;
+        let px = x0 + 16.0;
+        let mut y = BAR - self.scroll;
+        let look = vec![
+            SettingRow { key: "setting_theme", labels: ["theme_auto", "theme_light", "theme_dark", "theme_amoled"].iter().map(|k| self.tr(k)).collect(), selected: self.progress.theme as usize, columns: 4, mk: Box::new(|i| Do::Theme(i as u8)) },
+            SettingRow { key: "setting_size", labels: ["size_s", "size_m", "size_l", "size_xl"].iter().map(|k| self.tr(k)).collect(), selected: self.progress.ui_size as usize, columns: 4, mk: Box::new(|i| Do::Size(i as u8)) },
+        ];
+        y += self.section(px, y, pw, "sec_look", look) + 16.0;
+        let lang = vec![SettingRow { key: "", labels: vec![self.tr("theme_auto"), "Português".to_string(), "English".to_string()], selected: self.progress.language as usize, columns: 4, mk: Box::new(|i| Do::Lang(i as u8)) }];
+        y += self.section(px, y, pw, "sec_language", lang) + 16.0;
+        let game = vec![
+            SettingRow { key: "setting_gender", labels: vec![self.tr("gender_f"), self.tr("gender_m")], selected: self.progress.male as usize, columns: 4, mk: Box::new(|i| Do::Gender(i == 1)) },
+            SettingRow { key: "setting_hand", labels: vec![self.tr("hand_right"), self.tr("hand_left")], selected: self.progress.left_handed as usize, columns: 4, mk: Box::new(|i| Do::Hand(i == 1)) },
+            SettingRow { key: "setting_nudges", labels: vec![self.tr("off"), self.tr("on")], selected: self.progress.indirect_help as usize, columns: 4, mk: Box::new(|i| Do::Nudges(i == 1)) },
+        ];
+        y += self.section(px, y, pw, "sec_game", game) + 16.0;
         if self.web {
             // Vibration only exists in the browser version (phones); Windows has none.
-            let t = self.tr("setting_haptics");
-            self.label(&t, ix, zy, 18.0, true, c.text, Align::Left);
-            let labels = vec![self.tr("off"), self.tr("buzz_low"), self.tr("buzz_mid"), self.tr("buzz_high")];
-            let vh = self.choice(ix, zy + 20.0, iw, &labels, self.progress.haptics as usize, 4, &|i| Do::Haptics(i as u8));
-            zy += 20.0 + vh + 28.0;
+            let sound = vec![SettingRow { key: "setting_haptics", labels: vec![self.tr("off"), self.tr("buzz_low"), self.tr("buzz_mid"), self.tr("buzz_high")], selected: self.progress.haptics as usize, columns: 4, mk: Box::new(|i| Do::Haptics(i as u8)) }];
+            y += self.section(px, y, pw, "sec_sound", sound) + 16.0;
         }
-        let t = self.tr("setting_size");
-        self.label(&t, ix, zy, 18.0, true, c.text, Align::Left);
-        let labels: Vec<String> = ["size_s", "size_m", "size_l", "size_xl"].iter().map(|k| self.tr(k)).collect();
-        self.choice(ix, zy + 20.0, iw, &labels, self.progress.ui_size as usize, 4, &|i| Do::Size(i as u8));
-        let ay = y + 252.0 + 88.0 + 208.0 + 104.0 + hx + 16.0;
-        self.panel(x0 + 16.0, ay, pw, 192.0);
+        let (ix, iw) = (x0 + 32.0, pw - 32.0);
+        let ay = y;
+        self.panel(px, ay, pw, 192.0);
         self.btn(&self.tr("about_more"), ix, ay + 128.0, iw, 1, Do::Go(Screen::About));
         let t = self.tr("about");
         self.label(&t, ix, ay + 28.0, 18.0, true, c.text, Align::Left);
