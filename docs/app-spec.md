@@ -3,7 +3,7 @@
 Written in simple English. It describes what the app does today. Design history and references are in `research.md`; code layout is in `architecture.md`; tests are in `testing.md`.
 
 ## 1. Purpose
-A calm game of 24 for small children (and anyone who likes numbers), in European Portuguese and English. Four number cards, make 24. A cockatiel (caturra) mascot cheers, thinks out loud and gives hints. No ads, no accounts, no tracking.
+A calm game of 24 for small children (and anyone who likes numbers), in European Portuguese, English and Spanish. Four number cards, make 24. A cockatiel (caturra) mascot cheers, thinks out loud and gives hints. No ads, no accounts, no tracking.
 
 ## 2. Platforms
 Android (Kotlin and Jetpack Compose), Windows (Rust, one small `.exe`), browser and installable web app (the same Rust code as WebAssembly), and a Microsoft Store build of the Windows program. The three versions have the same screens, texts, sounds and rules.
@@ -55,7 +55,7 @@ Home, Levels, Games of a level (egg), Play, Win, Egg and hatch screens, Collecti
 
 ## 10. Settings
 - Theme: automatic, light, dark, AMOLED.
-- Language: automatic, Português (Portugal), English.
+- Language: automatic, Português (Portugal), English, Español. Spanish lives in its own pack, `levels/packs/lang-es.json`, copied to `common/resources/strings/es.json` and `phrases/es.json` by `tools/sync-lang.py es`. The flag accessory shows the flag of the chosen language.
 - Cockatiel: girl or boy.
 - Gentle hints from the cockatiel: on (default) or off. When on, if the player is slow, she sometimes says a light hint about the current game (random, 10 to 16 seconds apart, at most four in a row). Also used in Tabuada.
 - Vibration: off, low, medium or high (default medium). Android and the browser on phones only (the row is hidden on Windows). It does not depend on mute. Only key moments buzz: each tap on an egg or a present (it follows the loudness of the shell or paper sound in steps of 20 ms: `Chirps.haptic` and `chirps::haptic`), three taps when the egg or present opens, a small tap for each correct step (the puzzle can still be solved), a longer buzz when the 24 is reached and at parties. The patterns and levels are pinned by the same numbers in both test suites. The browser can only switch on and off, so its levels differ only a little.
@@ -87,4 +87,4 @@ Ads, accounts, leaderboards, purchases, spoken voice, a report form, telemetry, 
 - Category `Again` ("again") holds the lines said after undo or restart, so start lines are never said in the middle of a game.
 
 ## Size of the speech lists
-- Every category has at least 143 parts (openers, middles and closers together) in Portuguese and English. Categories with a single list (idea, Tabuada chat, Tabuada hint) have at least 143 lines. A test in both suites keeps this. New lines must fit a bubble (checked by the bubble-fit test) and must make sense where the category is used.
+- Every category has at least 143 parts (openers, middles and closers together) in Portuguese, English and Spanish. Categories with a single list (idea, Tabuada chat, Tabuada hint) have at least 143 lines. A test in both suites keeps this. New lines must fit a bubble (checked by the bubble-fit test) and must make sense where the category is used.

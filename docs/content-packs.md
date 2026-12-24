@@ -22,3 +22,7 @@ Worlds, eggs, skins, tiers, phrases and texts are data, not code. The format is 
 - Every text is a map from language code to text. A missing language falls back to English.
 - A tier is only a set of rules and a score band. Puzzles are always made by the generator, never stored.
 - Seeds, eggs and levels: a game gives up to 3 seeds, an egg (a level in the app) holds 6 games (12 for the metal ones), and a world (a group of levels with one difficulty step) has one egg for each cockatiel skin of its tier.
+
+## Language packs
+
+A language other than Portuguese and English lives in its own pack, `levels/packs/lang-<code>.json` (it has `languages`, `strings` and `phrases` for that code only). The Windows and web apps merge it with the base pack when they start; a missing text falls back to English. For Android run `python3 tools/sync-lang.py <code>`: it copies the texts to `common/resources/strings/<code>.json` and `common/resources/phrases/<code>.json`. Add the pack to `levels/index.json` and run `python3 levels/tools/validate.py`. Rules: the same text keys as Portuguese, at least 143 phrase parts in every category, and every phrase must fit in a speech bubble (a test checks it).

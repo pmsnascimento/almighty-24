@@ -68,9 +68,11 @@ pub fn fill(text: &dyn Fn(&str) -> String, lang: &str, line: &str, id: u8) -> St
     if id == 0 || !line.contains('{') { return line.to_string(); }
     let raw = text(&format!("acc_{id}"));
     let first = raw.split(' ').next().unwrap_or("");
-    let name = if lang == "pt" || !KEEP.contains(&first) { lower_first(&raw) } else { raw.clone() };
+    let name = if lang != "en" || !KEEP.contains(&first) { lower_first(&raw) } else { raw.clone() };
     let (o, d, n) = if lang == "pt" {
         match text(&format!("acc_g_{id}")).as_str() { "f" => ("a", "da", "na"), "mp" => ("os", "dos", "nos"), "fp" => ("as", "das", "nas"), _ => ("o", "do", "no") }
+    } else if lang == "es" {
+        match text(&format!("acc_g_{id}")).as_str() { "f" => ("la", "de la", "en la"), "mp" => ("los", "de los", "en los"), "fp" => ("las", "de las", "en las"), _ => ("el", "del", "en el") }
     } else { ("the", "the", "the") };
     let one = format!("{o} {name}");
     line.replace("{O}", &upper_first(&one)).replace("{o}", &one).replace("{do}", &format!("{d} {name}")).replace("{no}", &format!("{n} {name}"))

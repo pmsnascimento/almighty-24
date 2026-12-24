@@ -49,8 +49,9 @@ object AccSay {
         if (id == 0 || !line.contains('{')) return line
         val raw = t.get("acc_$id")
         val first = raw.substringBefore(' ')
-        val name = if (t.lang == "pt" || first !in KEEP) raw.replaceFirstChar { it.lowercase() } else raw
+        val name = if (t.lang != "en" || first !in KEEP) raw.replaceFirstChar { it.lowercase() } else raw
         val (o, d, n) = if (t.lang == "pt") when (t.get("acc_g_$id")) { "f" -> Triple("a", "da", "na"); "mp" -> Triple("os", "dos", "nos"); "fp" -> Triple("as", "das", "nas"); else -> Triple("o", "do", "no") }
+            else if (t.lang == "es") when (t.get("acc_g_$id")) { "f" -> Triple("la", "de la", "en la"); "mp" -> Triple("los", "de los", "en los"); "fp" -> Triple("las", "de las", "en las"); else -> Triple("el", "del", "en el") }
             else Triple("the", "the", "the")
         val one = "$o $name"
         return line.replace("{O}", one.replaceFirstChar { it.uppercase() }).replace("{o}", one).replace("{do}", "$d $name").replace("{no}", "$n $name")

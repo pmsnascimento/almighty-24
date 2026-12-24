@@ -180,8 +180,8 @@ impl Progress {
     }
     /// Counts one answer, and one more correct answer when it was right.
     pub fn record_answer(&mut self, right: bool) { self.answered += 1; if right { self.correct += 1; } self.save(); }
-    /// Sets the language: 0 system, 1 Portuguese, 2 English.
-    pub fn set_language(&mut self, l: u8) { self.language = l.min(2); self.save(); }
+    /// Sets the language: 0 system, then the languages in `pack::LANGS` from 1.
+    pub fn set_language(&mut self, l: u8) { self.language = l.min(crate::pack::LANGS.len() as u8); self.save(); }
     /// Sets the theme: 0 system, 1 light, 2 dark, 3 AMOLED.
     pub fn set_theme(&mut self, t: u8) { self.theme = t.min(3); self.save(); }
     /// Turns the "show solutions" setting on or off.
@@ -270,7 +270,7 @@ impl Progress {
         {
             let Ok(o) = serde_json::from_str::<Value>(text) else { return false };
             self.theme = o["theme"].as_u64().unwrap_or(0).min(3) as u8;
-            self.language = o["language"].as_u64().unwrap_or(0).min(2) as u8;
+            self.language = o["language"].as_u64().unwrap_or(0).min(crate::pack::LANGS.len() as u64) as u8;
             self.show_solutions = o["showSolutions"].as_bool().unwrap_or(false);
             self.start_tier = o["startTier"].as_i64().unwrap_or(1).max(1);
             self.auto_update = o["autoUpdate"].as_bool().unwrap_or(true);

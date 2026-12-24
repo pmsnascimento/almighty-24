@@ -163,7 +163,7 @@ impl App {
             SettingRow { key: "setting_size", labels: ["size_s", "size_m", "size_l", "size_xl"].iter().map(|k| self.tr(k)).collect(), selected: self.progress.ui_size as usize, columns: 4, mk: Box::new(|i| Do::Size(i as u8)) },
         ];
         y += self.section(px, y, pw, "sec_look", look) + 16.0;
-        let lang = vec![SettingRow { key: "", labels: vec![self.tr("theme_auto"), "Português".to_string(), "English".to_string()], selected: self.progress.language as usize, columns: 4, mk: Box::new(|i| Do::Lang(i as u8)) }];
+        let lang = vec![SettingRow { key: "", labels: std::iter::once(self.tr("theme_auto")).chain(crate::pack::LANGS.iter().map(|(_, n)| n.to_string())).collect(), selected: self.progress.language as usize, columns: 4, mk: Box::new(|i| Do::Lang(i as u8)) }];
         y += self.section(px, y, pw, "sec_language", lang) + 16.0;
         let game = vec![
             SettingRow { key: "setting_gender", labels: vec![self.tr("gender_f"), self.tr("gender_m")], selected: self.progress.male as usize, columns: 4, mk: Box::new(|i| Do::Gender(i == 1)) },

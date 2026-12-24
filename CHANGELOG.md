@@ -2,6 +2,22 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.15
+
+**Português**
+- **Nova língua: espanhol.** Todos os textos do jogo, mais de 2700 peças de frases da caturra e 188 adereços com nome e falas próprias, escritos em espanhol neutro e sem género para a caturra. Os eventos especiais foram adaptados à cultura: Día de Reyes, San Valentín, San Juan, Castañada, Día del Libro e outros.
+- **A bandeirinha segue a língua:** mostra a bandeira de Portugal, de Espanha ou do Reino Unido, conforme a língua escolhida.
+- A língua escolhe-se em Definições (Automática, Português, English, Español). Cada língua nova vive no seu próprio pacote (`levels/packs/lang-<código>.json`).
+- Testes novos: o espanhol tem os mesmos textos que o português e pelo menos 143 peças em cada categoria, e todas as frases cabem nos balões.
+- Não testado: revisão por falante nativo de espanhol e testes em aparelhos reais.
+
+**English**
+- **New language: Spanish.** All game texts, more than 2700 phrase parts for the cockatiel and 188 accessories with their own names and lines, written in neutral Spanish with no gender for the bird. Special events are adapted to the culture: Día de Reyes, San Valentín, San Juan, Castañada, Día del Libro and others.
+- **The little flag follows the language:** it shows the flag of Portugal, Spain or the United Kingdom, depending on the chosen language.
+- The language is chosen in Settings (Automatic, Português, English, Español). Each new language lives in its own pack (`levels/packs/lang-<code>.json`).
+- New tests: Spanish has the same texts as Portuguese and at least 143 parts in every category, and every phrase fits in the speech bubbles.
+- Not tested: review by a native Spanish speaker, and tests on real devices.
+
 ## 1.0.14
 
 **Português**

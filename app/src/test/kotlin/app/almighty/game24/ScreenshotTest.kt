@@ -39,7 +39,7 @@ class ScreenshotTest {
 
     @Composable
     private fun Frame(colors: Colors, content: @Composable () -> Unit) {
-        CompositionLocalProvider(LocalColors provides colors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.14") { Box(Modifier.fillMaxSize().background(colors.bg)) { content() } }
+        CompositionLocalProvider(LocalColors provides colors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.15") { Box(Modifier.fillMaxSize().background(colors.bg)) { content() } }
     }
 
     private fun play(colors: Colors, p: Progress = progress()) {
@@ -50,7 +50,7 @@ class ScreenshotTest {
     private fun tap(vararg d: String) = d.forEach { rule.onNodeWithContentDescription(it).performClick(); rule.waitForIdle() }
 
     @Test fun homeLight() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, null, {}) {} } }; shot("home-light") }
-    @Test fun homeUpdate() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, app.almighty.game24.engine.Updates.Info("1.0.15", "https://github.com/x", null), {}) {} } }; shot("home-update") }
+    @Test fun homeUpdate() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, app.almighty.game24.engine.Updates.Info("1.0.16", "https://github.com/x", null), {}) {} } }; shot("home-update") }
     @Test fun homeDark() { val p = progress(); rule.setContent { Frame(DarkColors) { HomeScreen(p, null, {}) {} } }; shot("home-dark") }
 
     @Test fun worldsAmoled() {
@@ -150,7 +150,7 @@ class ScreenshotTest {
 
     @Test fun settings() {
         val p = progress()
-        rule.setContent { Frame(LightColors) { SettingsScreen(p, "1.0.14", {}, {}, {}, {}) } }
+        rule.setContent { Frame(LightColors) { SettingsScreen(p, "1.0.15", {}, {}, {}, {}) } }
         shot("settings")
     }
 
@@ -323,7 +323,7 @@ class ScreenshotTest {
 
     /** Dozens of lines for every accessory, in both languages, with the right little word in Portuguese. Same checks as the Windows tests. */
     @Test fun accessoryLinesAreManyAndComplete() {
-        for (lang in listOf("pt", "en")) {
+        for (lang in listOf("pt", "en", "es")) {
             val t = Texts(lang)
             for (a in Accessories.all) {
                 val wear = AccSay.wearKeys(a.id)

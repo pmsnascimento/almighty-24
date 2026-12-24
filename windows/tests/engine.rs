@@ -232,7 +232,7 @@ fn times_table_phrases_exist_in_both_languages() {
     let c = Content::base();
     let mut rng = Rng::new(3);
     let mut recent = Vec::new();
-    for lang in ["pt", "en"] {
+    for lang in ["pt", "en", "es"] {
         for cat in [Cat::TabStart, Cat::TabGood, Cat::TabBad, Cat::TabStreak, Cat::TabThink, Cat::TabChat, Cat::TabMilestone, Cat::Idea, Cat::TabHint] {
             for _ in 0..20 { assert!(!c.say(lang, cat, "", &mut rng, &mut recent, false).is_empty(), "{lang} {cat:?}"); }
         }
@@ -402,6 +402,21 @@ fn pack_texts_equal_the_android_string_files() {
     }
 }
 
+/// The Spanish pack and the Android files hold exactly the same texts and phrases.
+#[test]
+fn spanish_pack_equals_the_android_files() {
+    let pack: serde_json::Value = serde_json::from_str(include_str!("../../levels/packs/lang-es.json")).unwrap();
+    let s: serde_json::Value = serde_json::from_str(include_str!("../../common/resources/strings/es.json")).unwrap();
+    let p: serde_json::Value = serde_json::from_str(include_str!("../../common/resources/phrases/es.json")).unwrap();
+    assert_eq!(pack["strings"]["es"], s);
+    assert_eq!(pack["phrases"]["es"], p);
+    let pt: serde_json::Map<String, serde_json::Value> = serde_json::from_str(include_str!("../../common/resources/strings/pt.json")).unwrap();
+    let es = s.as_object().unwrap();
+    assert!(pt.keys().all(|k| es.contains_key(k)), "a Spanish text is missing");
+    assert!(es.keys().all(|k| pt.contains_key(k)), "a Spanish text has no Portuguese twin");
+    assert!(es.values().all(|v| v.as_str().map_or(false, |t| !t.trim().is_empty())), "empty Spanish text");
+}
+
 /// Every text exists in both languages, and no text is empty.
 #[test]
 fn both_languages_have_the_same_text_keys() {
@@ -419,7 +434,7 @@ fn accessory_lines_are_many_and_complete() {
     use almighty24::ui::{acc, acc_say};
     let c = almighty24::content::Content::base();
     let mut rng = almighty24::engine::rng::Rng::new(3);
-    for lang in ["pt", "en"] {
+    for lang in ["pt", "en", "es"] {
         let text = |k: &str| c.text(lang, k, &[]);
         for a in acc::all() {
             let wear = acc_say::wear_keys(a.id);
@@ -491,8 +506,10 @@ fn buzz_levels_match_the_android_app() {
 
 #[test]
 fn every_category_has_at_least_143_parts_in_both_languages() {
-    let b = base();
-    for lang in ["pt", "en"] {
+    let mut b = base();
+    let es: serde_json::Value = serde_json::from_str(include_str!("../../levels/packs/lang-es.json")).unwrap();
+    b["phrases"]["es"] = es["phrases"]["es"].clone();
+    for lang in ["pt", "en", "es"] {
         for (cat, v) in b["phrases"][lang].as_object().unwrap() {
             let n: usize = ["openers", "middles", "closers"].iter().map(|k| v[*k].as_array().map_or(0, |a| a.len())).sum();
             assert!(n >= 143, "{lang} {cat} has {n} parts");

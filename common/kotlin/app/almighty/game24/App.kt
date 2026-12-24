@@ -60,6 +60,7 @@ fun App(
     var uiSize by remember { mutableIntStateOf(progress.uiSize) }
     val colors = when (theme) { 1 -> LightColors; 2 -> DarkColors; 3 -> AmoledColors; else -> if (systemDark) DarkColors else LightColors }
     val texts = remember(lang) { Texts(Strings.language(lang)) }
+    Accessories.flagLang = texts.lang
     SideEffect { onColors(colors); Sounds.muted = progress.muted; Sounds.haptics = progress.haptics }
     var update by remember { mutableStateOf<app.almighty.game24.engine.Updates.Info?>(null) }
     // Once at start: check for a new version, at most once a day.

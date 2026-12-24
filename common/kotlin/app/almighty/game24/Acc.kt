@@ -25,7 +25,7 @@ import kotlin.math.min
 enum class Slot(val key: String) { Head("slot_head"), Face("slot_face"), Neck("slot_neck"), Wing("slot_wing") }
 
 /** One drawing step of an accessory: a polygon, circle, oval, rectangle or line with its colours. */
-internal class AccOp(val face: Boolean, val behind: Boolean, val fill: Color?, val line: Color?, val lw: Float, val kind: Char, val n: FloatArray)
+internal class AccOp(val lang: String?, val face: Boolean, val behind: Boolean, val fill: Color?, val line: Color?, val lw: Float, val kind: Char, val n: FloatArray)
 
 /** One accessory: its id, where it is worn and the drawing steps. [x0], [y0], [x1], [y1] are its outer box. */
 class Acc internal constructor(val id: Int, val slot: Slot, val season: String? = null) {
@@ -53,10 +53,14 @@ object Accessories {
     internal fun parse(text: String): List<Acc> {
         val list = ArrayList<Acc>()
         // Each line is a new accessory ("A") or a drawing step: P polygon, C circle, E oval, R rectangle, L line.
+        var onlyLang: String? = null
         for (raw in text.lines()) {
             val t = raw.trim().split(Regex("\\s+"))
+            // "V es" starts steps that are drawn only in Spanish; "V -" ends them (for flags).
+            if (t.size == 2 && t[0] == "V") { onlyLang = if (t[1] == "-") null else t[1]; continue }
             if (t.size < 3) continue
             if (t[0] == "A") {
+                onlyLang = null
                 val slot = when (t[2]) { "H" -> Slot.Head; "F" -> Slot.Face; "N" -> Slot.Neck; else -> Slot.Wing }
                 list += Acc(t[1].toIntOrNull() ?: 0, slot, t.getOrNull(3))
                 continue
@@ -88,10 +92,13 @@ object Accessories {
                 else -> continue
             }
             cur.x0 = min(cur.x0, a - pad); cur.y0 = min(cur.y0, b - pad); cur.x1 = max(cur.x1, c + pad); cur.y1 = max(cur.y1, d + pad)
-            cur.ops += AccOp(face, behind, fill, line, lw, t[0][0], n)
+            cur.ops += AccOp(onlyLang, face, behind, fill, line, lw, t[0][0], n)
         }
         return list.filter { it.id > 0 && it.ops.isNotEmpty() }
     }
+
+    /** The language whose flag is drawn (steps marked with a language in the file are drawn only for it). */
+    @Volatile var flagLang: String = "pt"
 
     /** The text file, read once. */
     private val text: String by lazy {
@@ -150,6 +157,7 @@ private fun DrawScope.runOps(a: Acc, only: Int = 0, face: (DrawScope.() -> Unit)
         // only: 0 = every step (icons), 1 = steps in front of her, 2 = steps behind her.
         if (only == 1 && op.behind) continue
         if (only == 2 && !op.behind) continue
+        if (op.lang != null && op.lang != Accessories.flagLang) continue
         val draw: DrawScope.() -> Unit = {
             val n = op.n
             val st = Stroke(width = op.lw)

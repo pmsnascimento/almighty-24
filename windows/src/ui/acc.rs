@@ -21,7 +21,8 @@ impl Slot {
 enum Shape { Poly(Vec<(f32, f32)>), Circle(f32, f32, f32), Oval(f32, f32, f32, f32), Round(f32, f32, f32, f32, f32), Line(f32, f32, f32, f32) }
 
 /// One drawing step of an accessory: a shape with its colors, drawn in body or face space.
-struct Op { face: bool, behind: bool, fill: Option<Color>, line: Option<(Color, f32)>, shape: Shape }
+/// `lang` set means the step is drawn only in that language (the flag of its country).
+struct Op { lang: Option<String>, face: bool, behind: bool, fill: Option<Color>, line: Option<(Color, f32)>, shape: Shape }
 
 /// An accessory: its number, where it is worn, its drawing steps and its size.
 pub struct Acc { pub id: u8, pub slot: Slot, /// The special time of the year this accessory belongs to, if any.
@@ -40,10 +41,14 @@ fn nums(s: &str) -> Vec<f32> { s.split(',').filter_map(|n| n.parse().ok()).colle
 /// Reads the accessory file, one accessory per line.
 fn parse(text: &str) -> Vec<Acc> {
     let mut list: Vec<Acc> = Vec::new();
+    let mut only_lang: Option<String> = None;
     for raw in text.lines() {
         let t: Vec<&str> = raw.split_whitespace().collect();
+        // "V es" starts steps that are drawn only in Spanish; "V -" ends them (for flags).
+        if t.len() == 2 && t[0] == "V" { only_lang = if t[1] == "-" { None } else { Some(t[1].to_string()) }; continue; }
         if t.len() < 3 { continue; }
         if t[0] == "A" {
+            only_lang = None;
             let slot = match t[2] { "H" => Slot::Head, "F" => Slot::Face, "N" => Slot::Neck, _ => Slot::Wing };
             list.push(Acc { id: t[1].parse().unwrap_or(0), slot, season: t.get(3).map(|s| s.to_string()), fx: None, ops: Vec::new(), bounds: (1e9, 1e9, -1e9, -1e9) });
             continue;
@@ -81,7 +86,7 @@ fn parse(text: &str) -> Vec<Acc> {
         };
         let b = &mut cur.bounds;
         *b = (b.0.min(x0 - pad), b.1.min(y0 - pad), b.2.max(x1 + pad), b.3.max(y1 + pad));
-        cur.ops.push(Op { face, behind, fill, line, shape });
+        cur.ops.push(Op { lang: only_lang.clone(), face, behind, fill, line, shape });
     }
     // Drop accessories that have a bad number or nothing to draw.
     list.retain(|a| a.id > 0 && !a.ops.is_empty());
@@ -227,11 +232,17 @@ pub fn wrap_for(id: u8, rng: &mut crate::engine::rng::Rng) -> usize {
     super::art::wrap_code(rng.below(1 << 22) as usize, season_of(id).and_then(season_index))
 }
 
+/// The language whose flag is drawn (steps marked with a language in the file are drawn only for it).
+static FLAG_LANG: std::sync::RwLock<String> = std::sync::RwLock::new(String::new());
+/// Sets the language of the flag accessory.
+pub fn set_flag_lang(code: &str) { if *FLAG_LANG.read().unwrap() != code { *FLAG_LANG.write().unwrap() = code.to_string(); } }
+
 /// Draws all steps of an accessory. Steps in face space follow the head.
 fn run(g: &mut Gfx, a: &Acc, base: Transform, face: Transform, only: u8) {
     for op in &a.ops {
         // only: 0 = every step (icons), 1 = in front of her, 2 = behind her.
         if (only == 1 && op.behind) || (only == 2 && !op.behind) { continue; }
+        if let Some(l) = &op.lang { if *l != *FLAG_LANG.read().unwrap() { continue; } }
         let t = if op.face { face } else { base };
         let path = match &op.shape {
             Shape::Poly(p) => { if p.len() < 3 { continue; } let mut b = PathBuilder::new(); b.move_to(p[0].0, p[0].1); for q in &p[1..] { b.line_to(q.0, q.1); } b.close(); b.finish() }

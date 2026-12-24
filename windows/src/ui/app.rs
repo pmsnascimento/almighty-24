@@ -264,9 +264,14 @@ impl App {
     fn cols(&self) -> Cols {
         match self.progress.theme { 1 => LIGHT, 2 => DARK, 3 => AMOLED, _ => if self.system_dark { DARK } else { LIGHT } }
     }
-    /// The language code in use: "pt" or "en".
+    /// The language code in use, for example "pt", "en" or "es".
     fn lang(&self) -> String {
-        match self.progress.language { 1 => "pt".into(), 2 => "en".into(), _ => if self.system_lang == "pt" { "pt".into() } else { "en".into() } }
+        let code: String = match crate::pack::LANGS.get((self.progress.language as usize).wrapping_sub(1)) {
+            Some((code, _)) => (*code).into(),
+            None => if crate::pack::LANGS.iter().any(|(c, _)| *c == self.system_lang) { self.system_lang.clone() } else { "en".into() },
+        };
+        super::acc::set_flag_lang(&code);
+        code
     }
     /// Text for a key, in the language in use.
     fn tr(&self, key: &str) -> String { self.content.text(&self.lang(), key, &[]) }
@@ -399,6 +404,7 @@ impl App {
 
     // ----- frame -----
     pub fn render(&mut self, w: u32, h: u32, now: f32) -> &tiny_skia::Pixmap {
+        let _ = self.lang(); // sets the flag language
         let tb = if self.web { 0.0 } else { TB };
         // The chosen size (Settings) makes everything bigger or smaller, but never so big that the layout no longer fits.
         let fit = (w as f32 / 420.0).min(h as f32 / (760.0 + tb)).max(0.6);

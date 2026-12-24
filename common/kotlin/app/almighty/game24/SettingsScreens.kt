@@ -117,7 +117,7 @@ fun SettingsScreen(p: Progress, version: String, openUrl: (String) -> Unit, onBa
             }
             Panel(Modifier.fillMaxWidth()) {
                 SectionTitle(tr("sec_language"))
-                Choice(listOf(tr("theme_auto"), "Português", "English"), p.language, columns = 4) { if (it != p.language) onLanguage(it) }
+                Choice(listOf(tr("theme_auto")) + Strings.LANGS.map { it.second }, p.language, columns = 4) { if (it != p.language) onLanguage(it) }
             }
             Panel(Modifier.fillMaxWidth()) {
                 SectionTitle(tr("sec_game"))

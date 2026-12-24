@@ -20,13 +20,13 @@ class Pack(val openers: List<String>, val middles: List<String>, val closers: Li
 
 /**
  * Encouragement and feedback for the player, never judging. Text is picked at random and
- * the last few messages are not repeated. [lang] is "pt" or "en".
+ * the last few messages are not repeated. [lang] is "pt", "en" or another language read from a file (see [loader]).
  */
 class Phrases(private val lang: String, private val rnd: Random = Random.Default, private val male: Boolean = false) {
     private val recent = ArrayDeque<Pair<Cat, Int>>()
 
     /** The messages for [cat] in the chosen language. */
-    private fun pack(cat: Cat): Pack = (if (lang == "pt") PT else EN).getValue(cat)
+    private fun pack(cat: Cat): Pack = when (lang) { "pt" -> PT.getValue(cat); "en" -> EN.getValue(cat); else -> extra(lang)?.get(cat) ?: EN.getValue(cat) }
 
     /** How many different messages exist for [cat]. */
     fun count(cat: Cat) = pack(cat).size
@@ -243,6 +243,10 @@ class Phrases(private val lang: String, private val rnd: Random = Random.Default
             return all
         }
 
+        /** Reads the phrases of a language that is not built in ("es", ...). The app sets it; the answer is kept. */
+        @Volatile var loader: ((String) -> Map<Cat, Pack>?)? = null
+        private val loaded = java.util.concurrent.ConcurrentHashMap<String, Map<Cat, Pack>>()
+        private fun extra(lang: String): Map<Cat, Pack>? = loaded[lang] ?: loader?.invoke(lang)?.also { loaded[lang] = it }
         val PT: Map<Cat, Pack> = join(PT_BASE, PhrasesMore.PT, PhrasesMore2.PT, PhrasesMore3.PT, PhrasesMore4.PT, PhrasesMore5.PT, PhrasesMore6.PT)
         val EN: Map<Cat, Pack> = join(EN_BASE, PhrasesMore.EN, PhrasesMore2.EN, PhrasesMore3.EN, PhrasesMore4.EN, PhrasesMore5.EN, PhrasesMore6.EN)
     }

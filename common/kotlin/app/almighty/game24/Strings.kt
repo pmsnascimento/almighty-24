@@ -20,13 +20,28 @@ object Strings {
         json.keys().asSequence().associateWith { json.getString(it) }
     }
 
-    /** [setting]: 0 follow the system, 1 Portuguese (Portugal), 2 English. Returns "pt" or "en". */
+    /** The languages the player can pick, after "Automatic": code and name in that language. */
+    val LANGS = listOf("pt" to "Português", "en" to "English", "es" to "Español")
+
+    /** [setting]: 0 follow the system, then the languages of [LANGS] from 1. Returns the language code. */
     fun language(setting: Int, systemLanguage: String = java.util.Locale.getDefault().language): String =
-        when (setting) { 1 -> "pt"; 2 -> "en"; else -> if (systemLanguage == "pt") "pt" else "en" }
+        LANGS.getOrNull(setting - 1)?.first ?: if (LANGS.any { it.first == systemLanguage }) systemLanguage else "en"
+
+    /** Reads the phrases of a language from `phrases/<lang>.json` (the same texts as in its language pack). */
+    fun phrases(lang: String): Map<app.almighty.game24.engine.Cat, app.almighty.game24.engine.Pack>? {
+        val stream = Strings::class.java.getResourceAsStream("/phrases/$lang.json") ?: return null
+        val json = JSONObject(stream.bufferedReader(Charsets.UTF_8).use { it.readText() })
+        fun list(o: JSONObject, k: String) = o.optJSONArray(k)?.let { a -> List(a.length()) { a.getString(it) } } ?: emptyList()
+        return app.almighty.game24.engine.Cat.values().mapNotNull { cat ->
+            val o = json.optJSONObject(cat.name.lowercase()) ?: return@mapNotNull null
+            cat to app.almighty.game24.engine.Pack(list(o, "openers"), list(o, "middles"), list(o, "closers"))
+        }.toMap()
+    }
 }
 
 /** Texts for one language, with English as the fallback. */
 class Texts(val lang: String) {
+    init { app.almighty.game24.engine.Phrases.loader = { Strings.phrases(it) } }
     private val own = Strings.load(lang)
     private val fallback = Strings.load("en")
     /** The text for [key]. Values like %d in the text are filled from [args]. */

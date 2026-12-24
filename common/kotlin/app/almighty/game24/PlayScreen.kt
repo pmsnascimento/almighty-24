@@ -185,7 +185,7 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
                     is Hint.Step -> {
                         val n = game.cards[if (Random.nextBoolean()) h.a else h.b]?.value?.toString().orEmpty()
                         val left = game.cards.count { it != null }
-                        val word = if (lang == "pt") (when (left) { 4 -> "quatro"; 3 -> "três"; else -> "duas" }) else (when (left) { 4 -> "four"; 3 -> "three"; else -> "two" })
+                        val word = if (lang == "pt") (when (left) { 4 -> "quatro"; 3 -> "três"; else -> "duas" }) else if (lang == "es") (when (left) { 4 -> "cuatro"; 3 -> "tres"; else -> "dos" }) else (when (left) { 4 -> "four"; 3 -> "three"; else -> "two" })
                         phrases.say(Cat.Nudge, opNames.getValue(h.op)).replace("{n}", n).replace("{left}", word)
                     }
                     else -> phrases.say(Cat.Undo)

@@ -9,7 +9,7 @@ fn app(name: &str) -> App {
     almighty24::ui::acc::set_today(Some(plain_day()));
     let dir = std::env::temp_dir().join(format!("a24-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
-    App::new(&dir, false, "pt", "1.0.14").expect("fonts")
+    App::new(&dir, false, "pt", "1.0.15").expect("fonts")
 }
 
 fn shot(app: &mut App, name: &str, t: f32) { shot_at(app, name, t, 520, 900); }
@@ -208,13 +208,32 @@ fn shot_seasons() {
     }
 }
 
-/// Pictures for the Microsoft Store listing (1920 x 1080), in Portuguese and English.
+/// Spanish screens, and the flag accessory in every language.
+#[test]
+fn shot_spanish_and_flags() {
+    for (lang, code) in [(1u8, "pt"), (2u8, "en"), (3u8, "es")] {
+        let mut a = app(&format!("lang-{code}"));
+        a.progress.set_language(lang);
+        for id in almighty24::ui::acc::ids() { a.progress.give_acc(id); }
+        a.progress.put_on("lutina", 42);
+        a.show(Screen::Home);
+        shot(&mut a, &format!("lang-{code}-home"), 5.0);
+        a.show(Screen::Play { tier: 2, level: 1, seed: 7 });
+        shot(&mut a, &format!("lang-{code}-play"), 6.0);
+        a.show(Screen::Settings);
+        shot(&mut a, &format!("lang-{code}-settings"), 7.0);
+        a.force_wardrobe(0);
+        shot(&mut a, &format!("lang-{code}-wardrobe"), 8.0);
+    }
+}
+
+/// Pictures for the Microsoft Store listing (1920 x 1080), in Portuguese, English and Spanish.
 #[test]
 fn shot_store_listing() {
     use almighty24::ui::acc;
     let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../store/screenshots");
     std::fs::create_dir_all(&dir).unwrap();
-    for (lang, code) in [(1u8, "pt"), (2u8, "en")] {
+    for (lang, code) in [(1u8, "pt"), (2u8, "en"), (3u8, "es")] {
         let mut a = app(&format!("store-{code}"));
         a.progress.set_language(lang);
         for id in acc::ids() { a.progress.give_acc(id); }
@@ -392,7 +411,7 @@ fn every_phrase_fits_in_a_bubble() {
     let mut a = app("fit");
     a.render(520, 900, 1.0);
     let bad = a.phrases_that_do_not_fit(300.0);
-    assert!(bad.is_empty(), "{} phrases are too long, for example: {:?}", bad.len(), &bad[..bad.len().min(3)]);
+    assert!(bad.is_empty(), "{} phrases are too long, for example: {:?}", bad.len(), &bad[..bad.len().min(60)]);
 }
 
 #[test]

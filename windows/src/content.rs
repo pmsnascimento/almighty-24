@@ -109,7 +109,11 @@ fn list(v: &Value) -> Vec<String> { v.as_array().map(|a| a.iter().filter_map(|s|
 /// Building the content and looking things up in it.
 impl Content {
     /// The base pack that ships in the program.
-    pub fn base() -> Content { Content::from_packs(&[pack::parse(pack::BASE_PACK).expect("base pack")]) }
+    pub fn base() -> Content { {
+        let mut packs = vec![pack::parse(pack::BASE_PACK).expect("base pack")];
+        for p in pack::LANG_PACKS { packs.push(pack::parse(p).expect("language pack")); }
+        Content::from_packs(&packs)
+    } }
 
     /// Packs are added in order. The first one is the base. Later packs only add: a skin, world, tier or perk
     /// with a known id is skipped, new texts and phrases are merged.

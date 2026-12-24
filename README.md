@@ -79,7 +79,7 @@ Alguns adereços mexem-se **por trás** da caturra: fogo de artifício, neve, ch
 
 ### A caturrinha comenta tudo o que vestes
 
-Cada adereço tem dezenas de frases só dele (mais de 49 ao vestir e 36 ao tirar), em português de Portugal e em inglês: umas gerais, outras para o sítio do corpo (cabeça, cara, pescoço, asa) e, nas épocas especiais, outras da festa. Ao tirar um adereço ou todos de uma vez, ela também diz coisas diferentes (há 40 frases para quando fica só com as penas). As frases não se repetem logo a seguir.
+Cada adereço tem dezenas de frases só dele (mais de 49 ao vestir e 36 ao tirar), em português de Portugal, inglês e espanhol: umas gerais, outras para o sítio do corpo (cabeça, cara, pescoço, asa) e, nas épocas especiais, outras da festa. Ao tirar um adereço ou todos de uma vez, ela também diz coisas diferentes (há 40 frases para quando fica só com as penas). As frases não se repetem logo a seguir.
 
 ## Festinhas à caturrinha
 
@@ -116,7 +116,7 @@ Quando o ecrã é largo (um tablet deitado, uma janela larga no Windows ou no na
 
 ## Definições e temas
 
-Tema automático, claro, escuro e AMOLED. Língua automática, Português (Portugal) ou inglês. Caturrinha ou caturrinho. **Dicas leves da caturrinha** (ligadas ou desligadas). **Vibração** (desligada, baixa, média ou alta, no telemóvel). **Mão com que se joga** (direita ou esquerda) e **Tamanho** (pequeno, normal, grande ou enorme). Procurar versões novas ligado ou desligado.
+Tema automático, claro, escuro e AMOLED. Língua automática, Português (Portugal), inglês ou espanhol. Caturrinha ou caturrinho. **Dicas leves da caturrinha** (ligadas ou desligadas). **Vibração** (desligada, baixa, média ou alta, no telemóvel). **Mão com que se joga** (direita ou esquerda) e **Tamanho** (pequeno, normal, grande ou enorme). Procurar versões novas ligado ou desligado.
 
 <p align="center">
 <img src="docs/screenshots/android-home-dark.png" width="200" alt="Tema escuro">
@@ -129,7 +129,7 @@ Tema automático, claro, escuro e AMOLED. Língua automática, Português (Portu
 - Sem anúncios, sem contas, sem compras, sem recolha de dados. O progresso fica no aparelho, num ficheiro só.
 - **Menu dos pais:** manter premido o botão das Definições e responder a uma conta. Tem mostrar soluções (desligado por defeito), a dificuldade inicial, **Desbloquear tudo** (dá todos os adereços e todas as caturrinhas e caturrinhos e abre todas as épocas, só para ver; apagar o progresso desfaz) e apagar o progresso.
 - A única ligação à internet é a verificação diária de versões novas deste repositório (pode ser desligada nas Definições). Não envia dados.
-- Português de Portugal e inglês. Funciona sem internet.
+- Português de Portugal, inglês e espanhol. Funciona sem internet.
 
 <p align="center"><img src="docs/screenshots/windows-parents.png" width="200" alt="Menu dos pais"></p>
 
@@ -189,7 +189,7 @@ There are **188 accessories** (hats, glasses, bows, necklaces, a pencil, a ruler
 
 ### The cockatiel comments on everything you put on
 
-Every accessory has dozens of lines of its own (more than 49 when putting it on and 36 when taking it off), in European Portuguese and in English: some general, some for the place on the body (head, face, neck, wing) and, in special seasons, some about the celebration. When you take one off, or everything at once, she also says different things (40 lines for when she is just feathers again). A line never repeats right after itself.
+Every accessory has dozens of lines of its own (more than 49 when putting it on and 36 when taking it off), in European Portuguese, English and Spanish: some general, some for the place on the body (head, face, neck, wing) and, in special seasons, some about the celebration. When you take one off, or everything at once, she also says different things (40 lines for when she is just feathers again). A line never repeats right after itself.
 
 ### Petting the cockatiel
 
@@ -220,14 +220,14 @@ When the screen is wide (a tablet on its side, a wide window on Windows or in th
 
 ### Settings and themes
 
-Automatic, light, dark and AMOLED themes. Language: automatic, European Portuguese or English. Girl or boy cockatiel. **Gentle hints from the cockatiel** (on or off). **Vibration** (off, low, medium or high, on phones). **Hand used to play** (right or left) and **Size** (small, normal, large or huge). Check for new versions on or off.
+Automatic, light, dark and AMOLED themes. Language: automatic, European Portuguese, English or Spanish. Girl or boy cockatiel. **Gentle hints from the cockatiel** (on or off). **Vibration** (off, low, medium or high, on phones). **Hand used to play** (right or left) and **Size** (small, normal, large or huge). Check for new versions on or off.
 
 ### For parents
 
 - No ads, no accounts, no purchases, no data collected. Progress stays on the device, in one file.
 - **Parents menu:** press and hold the Settings button and answer a sum. It holds show solutions (off by default), the starting difficulty, **Unlock everything** (gives every accessory and every cockatiel and opens every season, just to look; erase progress undoes it) and erase progress.
 - The only internet use is a daily check for a new version of this repository (it can be turned off in Settings). It sends no data.
-- European Portuguese and English. It works offline.
+- European Portuguese, English and Spanish. It works offline.
 
 ### Where to play
 

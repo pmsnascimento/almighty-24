@@ -130,8 +130,8 @@ class Progress(dir: File) {
 
     /** Counts one times-table answer for the parents statistics. */
     fun recordAnswer(right: Boolean) { answered++; if (right) correct++; save() }
-    /** Saves the language setting (0 system, 1 Portuguese, 2 English). */
-    fun setLanguage(l: Int) { language = l.coerceIn(0, 2); save() }
+    /** Saves the language setting (0 system, then the languages of Strings.LANGS from 1). */
+    fun setLanguage(l: Int) { language = l.coerceIn(0, Strings.LANGS.size); save() }
     /** Saves the theme setting (0 system, 1 light, 2 dark, 3 AMOLED). */
     fun setTheme(t: Int) { theme = t.coerceIn(0, 3); save() }
     /** Saves the sound on or off setting. */
