@@ -94,7 +94,7 @@ internal object PhrasesMore {
         Cat.Start to Pack(
             listOf("Good morning, numbers!", "Attention, attention!", "Let's go!", "Tweet, we're off!", "Cards on the table!", "The numbers have arrived!", "I'm already singing!", "The game begins!", "What a lovely morning for sums!", "The moment has come!", "Put on your thinking cap!"),
             listOf("The 24 is hiding behind one of these cards.", "These four cards have a secret.", "There is always a path to 24.", "The numbers are tickling each other.", "I can smell a 24 around here.", "The cards slept well and they're ready.", "A 24 is pretending it isn't here.", "The numbers came dressed up.", "Every card has its talent.", "Even the 1 thinks it can help.", "Add, take away, multiply or divide as you like.", "The 24 only shows up for those who look kindly."),
-            listOf("I'm cheering for you!", "Tweet for you!", "Let's get them!", "No rush.", "Do it your way.", "The nest is with you.", "You're in charge.", "My crest is waving for you.", "Start whenever you like.", "It'll be fun!", "Beak first!", "Let the sums begin!"),
+            listOf("I'm cheering for you!", "Tweet for you!", "Let's get them!", "No rush.", "Do it your way.", "The nest is cheering for you.", "You're in charge.", "My crest is waving for you.", "Start whenever you like.", "It'll be fun!", "Beak first!", "Let the sums begin!"),
         ),
         Cat.Good to Pack(
             listOf("Fantastic!", "What a move!", "Look at that!", "Magnificent!", "Well, well!", "That's how it's done!", "Sensational!", "Beautiful work!"),
@@ -144,7 +144,7 @@ internal object PhrasesMore {
         Cat.TabBad to Pack(
             listOf("Almost, almost!", "By a hair!", "Oh, so close!", "Easy, it's all fine!", "No harm done!", "It was close!", "Nothing ventured, nothing gained!", "Oops, it slipped!", "It's part of it!", "That one's training!", "That's how learning goes!"),
             listOf("Results hide sometimes, too.", "Times tables are a patient friend.", "Every slip is a step towards right.", "Even the best have slipped on this sum.", "This one joins your collection of learned sums.", "The result was right next door.", "The numbers were just playing.", "Now this sum won't escape you.", "One wrong sum teaches more than ten right ones.", "The numbers were just laughing with you.", "I'm sure you'll get the next one.", "Thinking of groups of eggs helps."),
-            listOf("On to the next!", "You can do it.", "I believe in you, tweet!", "Breathe deeply and try.", "I'm on your side.", "Second time lucky.", "You're sharper now.", "You'll see!", "No stress, no rush.", "The nest is with you.", "We have plenty of time."),
+            listOf("On to the next!", "You can do it.", "I believe in you, tweet!", "Breathe deeply and try.", "I'm on your side.", "Second time lucky.", "You're sharper now.", "You'll see!", "No stress, no rush.", "The nest is cheering for you.", "We have plenty of time."),
         ),
         Cat.TabStreak to Pack(
             listOf("It's on fire!", "Nobody can stop you!", "You're flying!", "One after another!", "Another right one!", "How many so far?", "Impressive!", "Faster and faster!", "One, two, three, four!", "Tweet, tweet, in a row!", "Wonder after wonder!"),

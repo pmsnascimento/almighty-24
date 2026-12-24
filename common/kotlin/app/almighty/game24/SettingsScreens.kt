@@ -149,8 +149,7 @@ fun SettingsScreen(p: Progress, version: String, openUrl: (String) -> Unit, onBa
                 var found by remember { mutableStateOf<app.almighty.game24.engine.Updates.Info?>(null) }
                 val scope = rememberCoroutineScope()
                 val none = tr("update_none"); val fail = tr("update_fail"); val busy = tr("update_checking"); val availFmt = tr("update_available", "§")
-                Label(tr("settings_updates"), 18, FontWeight.SemiBold)
-                Spacer(Modifier.height(8.dp))
+                SectionTitle(tr("settings_updates"))
                 Label(tr("update_auto"), 15, color = C.sub)
                 Spacer(Modifier.height(8.dp))
                 Row(Modifier.fillMaxWidth(0.5f)) { Choice(listOf(tr("off"), tr("on")), if (auto) 1 else 0) { auto = it == 1; p.setAutoUpdate(auto) } }
@@ -168,8 +167,7 @@ fun SettingsScreen(p: Progress, version: String, openUrl: (String) -> Unit, onBa
                 if (status.isNotEmpty()) { Spacer(Modifier.height(8.dp)); Label(status, 15, FontWeight.SemiBold, C.sub) }
             }
             Panel(Modifier.fillMaxWidth()) {
-                Label(tr("about"), 18, FontWeight.SemiBold)
-                Spacer(Modifier.height(8.dp))
+                SectionTitle(tr("about"))
                 Label(tr("version_fmt", LocalVersion.current), 15, color = C.sub)
                 Label(tr("about_licence"), 15, color = C.sub)
                 Label(tr(if (LocalUpdates.current) "privacy_note" else "privacy_note_play"), 15, color = C.sub)

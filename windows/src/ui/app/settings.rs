@@ -90,7 +90,7 @@ impl App {
         let h2 = 168.0 + 64.0 + if found.is_some() { 64.0 + notes_h } else { 0.0 };
         self.panel(px, y, pw, h2);
         let t = self.tr("settings_updates");
-        self.label(&t, ix, y + 28.0, 18.0, true, c.text, Align::Left);
+        self.label(&t, ix, y + 28.0, 14.0, true, BLUE, Align::Left);
         self.label(&status, ix, y + 54.0, 15.0, true, if found.is_some() { BLUE } else { c.sub }, Align::Left);
         let t = self.tr("update_auto");
         self.label(&t, ix, y + 86.0, 15.0, false, c.sub, Align::Left);
@@ -181,7 +181,7 @@ impl App {
         self.panel(px, ay, pw, 192.0);
         self.btn(&self.tr("about_more"), ix, ay + 128.0, iw, 1, Do::Go(Screen::About));
         let t = self.tr("about");
-        self.label(&t, ix, ay + 28.0, 18.0, true, c.text, Align::Left);
+        self.label(&t, ix, ay + 28.0, 14.0, true, BLUE, Align::Left);
         let v = self.trn("version_fmt", &[&self.version.clone()]);
         self.label(&v, ix, ay + 56.0, 15.0, false, c.sub, Align::Left);
         let n = self.tr(self.privacy_key());
