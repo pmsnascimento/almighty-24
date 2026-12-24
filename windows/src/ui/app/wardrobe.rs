@@ -41,9 +41,10 @@ impl App {
                 let id = *id;
                 let tx = x0 + 16.0 + i as f32 * (tw + 8.0);
                 let own = self.progress.owns_acc(id);
+                let wrapped = !own && self.progress.has_pending_gift(id);
                 let place = acc::slot_of(id).unwrap_or(slot);
                 let worn = outfit[place.index()] == id;
-                self.tile(tx, y, tw, tw, if worn { c.bubble } else { c.card }, if worn { BLUE } else { c.border }, if worn { 4.0 } else { 1.0 }, Some(if own { Do::WearAcc(id) } else { Do::LockedAcc }));
+                self.tile(tx, y, tw, tw, if worn { c.bubble } else { c.card }, if worn { BLUE } else { c.border }, if worn { 4.0 } else { 1.0 }, Some(if own { Do::WearAcc(id) } else if wrapped { Do::OpenGift(id) } else { Do::LockedAcc }));
                 if own {
                     acc::draw_icon(&mut self.gfx, id, tx + tw * 0.12, y + tw * 0.12, tw * 0.76);
                     let n = self.tr(&format!("acc_{id}"));
@@ -51,7 +52,7 @@ impl App {
                     let lines = self.gfx.wrap(&n, fs, true, tw + 6.0);
                     for (k, l) in lines.iter().take(2).enumerate() { self.label(l, tx + tw / 2.0, y + tw + 10.0 + k as f32 * 13.0, fs, true, c.text, Align::Center); }
                 } else {
-                    art::gift(&mut self.gfx, tx + tw * 0.2, y + tw * 0.18, tw * 0.6, id as usize, 0.0, 0.0, -1.0, true);
+                    art::gift(&mut self.gfx, tx + tw * 0.2, y + tw * 0.18, tw * 0.6, id as usize, 0.0, 0.0, -1.0, !wrapped);
                 }
             }
             y += tw + 34.0;

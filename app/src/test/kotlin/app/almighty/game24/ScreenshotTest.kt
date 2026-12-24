@@ -39,7 +39,7 @@ class ScreenshotTest {
 
     @Composable
     private fun Frame(colors: Colors, content: @Composable () -> Unit) {
-        CompositionLocalProvider(LocalColors provides colors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.11") { Box(Modifier.fillMaxSize().background(colors.bg)) { content() } }
+        CompositionLocalProvider(LocalColors provides colors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.12") { Box(Modifier.fillMaxSize().background(colors.bg)) { content() } }
     }
 
     private fun play(colors: Colors, p: Progress = progress()) {
@@ -50,7 +50,7 @@ class ScreenshotTest {
     private fun tap(vararg d: String) = d.forEach { rule.onNodeWithContentDescription(it).performClick(); rule.waitForIdle() }
 
     @Test fun homeLight() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, null, {}) {} } }; shot("home-light") }
-    @Test fun homeUpdate() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, app.almighty.game24.engine.Updates.Info("1.0.12", "https://github.com/x", null), {}) {} } }; shot("home-update") }
+    @Test fun homeUpdate() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, app.almighty.game24.engine.Updates.Info("1.0.13", "https://github.com/x", null), {}) {} } }; shot("home-update") }
     @Test fun homeDark() { val p = progress(); rule.setContent { Frame(DarkColors) { HomeScreen(p, null, {}) {} } }; shot("home-dark") }
 
     @Test fun worldsAmoled() {
@@ -150,8 +150,27 @@ class ScreenshotTest {
 
     @Test fun settings() {
         val p = progress()
-        rule.setContent { Frame(LightColors) { SettingsScreen(p, "1.0.11", {}, {}, {}, {}) } }
+        rule.setContent { Frame(LightColors) { SettingsScreen(p, "1.0.12", {}, {}, {}, {}) } }
         shot("settings")
+    }
+
+    @Test fun fullEggStaysClosedUntilOpened() {
+        val p = progress()
+        for (l in 1..6) p.finishLevel(1, l, 3)
+        // Full, but nobody opened it yet: it waits, closed, and the cockatiel is not owned.
+        kotlin.test.assertTrue(p.eggPending(1, 0))
+        kotlin.test.assertNotNull(p.pendingEgg(1, 6))
+        kotlin.test.assertTrue(!p.eggHatched(1, 0) && !p.owns("cinzenta"))
+        // A pending egg can be opened later from the levels list.
+        kotlin.test.assertNotNull(p.hatchEgg(1, 0))
+        kotlin.test.assertTrue(p.eggHatched(1, 0) && p.owns("cinzenta") && !p.eggPending(1, 0))
+        kotlin.test.assertNull(p.hatchEgg(1, 0))
+        // A present that was won and not opened waits in the list until it is opened.
+        val id = Accessories.all.first().id
+        p.addPendingGift(id)
+        kotlin.test.assertTrue(p.hasPendingGift(id) && !p.ownsAcc(id))
+        p.giveAcc(id)
+        kotlin.test.assertTrue(!p.hasPendingGift(id) && p.ownsAcc(id))
     }
 
     @Test fun rewardRules() {

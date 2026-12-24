@@ -38,6 +38,8 @@ pub struct Progress {
     pub unlocked: bool,
     /// The accessories she owns (ids from 1) and the one she wears (0 is none).
     acc_owned: BTreeSet<u8>,
+    /// Presents that were won but not opened yet. They wait in the accessories list.
+    gifts_pending: BTreeSet<u8>,
     /// What each cockatiel wears: head, face, neck, wing (0 is nothing), by skin id.
     outfits: std::collections::BTreeMap<String, [u8; 4]>,
     /// Unix seconds of the last check.
@@ -68,7 +70,7 @@ impl Progress {
     fn blank(dir: &Path, content: &Content) -> Progress {
         let mut p = Progress {
             file: dir.join("progress.json"), bak: dir.join("progress.json.bak"), seeds: HashMap::new(), theme: 0, show_solutions: false, language: 0,
-            start_tier: 1, auto_update: true, muted: false, male: false, left_handed: false, indirect_help: true, haptics: 2, ui_size: 1, unlocked: false, acc_owned: BTreeSet::new(), outfits: Default::default(), last_check: 0, owned: BTreeSet::new(), hatched: BTreeSet::new(), selected_skin: content.default_skin.clone(), answered: 0, correct: 0, default_skin: content.default_skin.clone(), seeds_cap: content.seeds_per_game as i64, mem: false, dirty: std::cell::RefCell::new(None),
+            start_tier: 1, auto_update: true, muted: false, male: false, left_handed: false, indirect_help: true, haptics: 2, ui_size: 1, unlocked: false, acc_owned: BTreeSet::new(), gifts_pending: BTreeSet::new(), outfits: Default::default(), last_check: 0, owned: BTreeSet::new(), hatched: BTreeSet::new(), selected_skin: content.default_skin.clone(), answered: 0, correct: 0, default_skin: content.default_skin.clone(), seeds_cap: content.seeds_per_game as i64, mem: false, dirty: std::cell::RefCell::new(None),
         };
         p.owned.insert(p.default_skin.clone());
         p
@@ -129,11 +131,26 @@ impl Progress {
     /// True when the player owns this cockatiel.
     pub fn owns(&self, id: &str) -> bool { self.owned.contains(id) }
 
-    /// When the egg that holds this game is full for the first time, its cockatiel hatches.
-    pub fn claim_egg(&mut self, c: &Content, tier: i64, level: usize) -> Option<Skin> {
+    /// True when the egg is full but still closed. It stays so until the player opens it, even after leaving the game.
+    pub fn egg_pending(&self, c: &Content, tier: i64, egg: usize) -> bool { self.egg_full(c, tier, egg) && !self.egg_hatched(tier, egg) }
+
+    /// The cockatiel waiting in the full egg of this game, when that egg was not opened yet.
+    pub fn pending_egg(&self, c: &Content, tier: i64, level: usize) -> Option<Skin> {
         let w = c.world_of_tier(tier);
         let egg = w.egg_of(level);
-        if !self.egg_full(c, tier, egg) || self.egg_hatched(tier, egg) { return None; }
+        if self.egg_pending(c, tier, egg) { Some(c.skin(&w.eggs[egg].skin).clone()) } else { None }
+    }
+
+    /// Opens the egg that holds this game: its cockatiel is owned from now on. Returns None when it is not full or was opened before.
+    pub fn claim_egg(&mut self, c: &Content, tier: i64, level: usize) -> Option<Skin> {
+        let egg = c.world_of_tier(tier).egg_of(level);
+        self.hatch_egg(c, tier, egg)
+    }
+
+    /// Opens a full egg by its number.
+    pub fn hatch_egg(&mut self, c: &Content, tier: i64, egg: usize) -> Option<Skin> {
+        let w = c.world_of_tier(tier);
+        if !self.egg_pending(c, tier, egg) { return None; }
         let skin = c.skin(&w.eggs[egg].skin).clone();
         self.owned.insert(skin.id.clone());
         self.hatched.insert(format!("{tier}-{egg}"));
@@ -192,7 +209,11 @@ impl Progress {
         self.unlocked = true; crate::ui::acc::set_show_all(true); self.save();
     }
     /// Gives an accessory to the player.
-    pub fn give_acc(&mut self, id: u8) { self.acc_owned.insert(id); self.save(); }
+    pub fn give_acc(&mut self, id: u8) { self.acc_owned.insert(id); self.gifts_pending.remove(&id); self.save(); }
+    /// A present that was won and waits, wrapped, until the player opens it.
+    pub fn add_pending_gift(&mut self, id: u8) { if !self.acc_owned.contains(&id) { self.gifts_pending.insert(id); self.save(); } }
+    /// True when this present was won and not opened yet.
+    pub fn has_pending_gift(&self, id: u8) -> bool { self.gifts_pending.contains(&id) && !self.acc_owned.contains(&id) }
     /// What a cockatiel wears now: head, face, neck, wing.
     pub fn outfit(&self, skin: &str) -> [u8; 4] { self.outfits.get(skin).copied().unwrap_or([0; 4]) }
     /// Puts an accessory on a cockatiel, or takes it off when it is already on. It goes to its own place.
@@ -224,13 +245,13 @@ impl Progress {
     /// Erases the progress and the cockatiels, and goes back to the start. Settings stay.
     pub fn reset(&mut self) {
         self.seeds.clear(); self.owned.clear(); self.owned.insert(self.default_skin.clone()); self.hatched.clear();
-        self.selected_skin = self.default_skin.clone(); self.start_tier = 1; self.answered = 0; self.correct = 0; self.acc_owned.clear(); self.outfits.clear(); self.unlocked = false; crate::ui::acc::set_show_all(false); self.save();
+        self.selected_skin = self.default_skin.clone(); self.start_tier = 1; self.answered = 0; self.correct = 0; self.acc_owned.clear(); self.gifts_pending.clear(); self.outfits.clear(); self.unlocked = false; crate::ui::acc::set_show_all(false); self.save();
     }
 
     /// The progress as JSON text, ready to be saved.
     fn to_json(&self) -> String {
         let seeds: Map<String, Value> = self.seeds.iter().map(|(k, v)| (k.clone(), json!(v))).collect();
-        json!({"theme": self.theme, "language": self.language, "showSolutions": self.show_solutions, "startTier": self.start_tier, "autoUpdate": self.auto_update, "muted": self.muted, "hapticLevel": self.haptics, "unlocked": self.unlocked, "male": self.male, "leftHanded": self.left_handed, "indirectHelp": self.indirect_help, "uiSize": self.ui_size, "acc": self.acc_owned, "outfit": self.outfits, "lastCheck": self.last_check,
+        json!({"theme": self.theme, "language": self.language, "showSolutions": self.show_solutions, "startTier": self.start_tier, "autoUpdate": self.auto_update, "muted": self.muted, "hapticLevel": self.haptics, "unlocked": self.unlocked, "male": self.male, "leftHanded": self.left_handed, "indirectHelp": self.indirect_help, "uiSize": self.ui_size, "acc": self.acc_owned, "giftsPending": self.gifts_pending, "outfit": self.outfits, "lastCheck": self.last_check,
             "answered": self.answered, "correct": self.correct, "skins": self.owned, "hatched": self.hatched, "selected": self.selected_skin, "seeds": seeds}).to_string()
     }
 
@@ -260,6 +281,7 @@ impl Progress {
             self.haptics = match o["hapticLevel"].as_u64() { Some(l) => l.min(3) as u8, None => if o["haptics"].as_bool().unwrap_or(true) { 2 } else { 0 } };
             self.ui_size = (o["uiSize"].as_u64().unwrap_or(1) as u8).min(3);
             self.unlocked = o["unlocked"].as_bool().unwrap_or(false); crate::ui::acc::set_show_all(self.unlocked);
+            for a in o["giftsPending"].as_array().into_iter().flatten().filter_map(|a| a.as_u64()) { if crate::ui::acc::get(a as u8).is_some() { self.gifts_pending.insert(a as u8); } }
             for a in o["acc"].as_array().into_iter().flatten().filter_map(|a| a.as_u64()) { if crate::ui::acc::get(a as u8).is_some() { self.acc_owned.insert(a as u8); } }
             self.outfits.clear();
             if let Some(m) = o["outfit"].as_object() {

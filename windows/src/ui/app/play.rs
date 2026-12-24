@@ -58,7 +58,7 @@ impl App {
         let now = self.now;
         if pl.say != pl.last_say { pl.last_say = pl.say.clone(); pl.say_at = now; }
         let idle_from = pl.last_input.max(pl.thought_at + 4.8);
-        if pl.thought.is_none() && !pl.won && pl.lonely < MAX_LONELY && now - idle_from >= 10.0 + 2.0 * pl.lonely as f32 + (pl.thought_at * 7.0).fract() * 3.0 && now - pl.say_at > 5.0 {
+        if pl.thought.is_none() && !pl.won && pl.lonely < MAX_LONELY && now - idle_from >= 14.0 + 2.0 * pl.lonely as f32 + (pl.thought_at * 7.0).fract() * 4.0 && now - pl.say_at > SPEAK_GAP {
             pl.lonely += 1;
             let lang = self.lang();
             // Waiting a long time: she thinks (a tiny peep) or, when gentle hints are on, says a very light hint about this very game.
@@ -163,7 +163,9 @@ impl App {
         self.hits.clear();
         self.gfx.rrect(0.0, 0.0, self.lw, self.lh, 0.0, Some(color(c.bg, 1.0)), None);
         let t = self.now - pl.won_at;
-        let hatching = pl.reward.is_some();
+        // A full egg shows up only after she has celebrated for a while. Until then it is the normal win screen.
+        let celebrating = pl.reward.is_some() && pl.taps == 0 && t < EGG_DELAY;
+        let hatching = pl.reward.is_some() && !celebrating;
         let waiting = hatching && pl.taps < pl.taps_need;
         let ht = self.now - pl.hatch_at;
         let mut y = (self.lh - 560.0).max(16.0) / 2.0;
@@ -179,7 +181,7 @@ impl App {
         if !waiting && pl.extra == 0 && (if hatching { ht } else { t }) > 3.3 { pl.extra = 1; self.v_good(); }
         if !waiting && pl.extra == 1 && (if hatching { ht } else { t }) > 6.3 { pl.extra = 2; self.v_streak(); }
         let mx = x0 + cw / 2.0;
-        if let Some(rw) = &pl.reward {
+        if let Some(rw) = pl.reward.as_ref().filter(|_| hatching) {
             if waiting {
                 // A mystery egg: it sways by itself, jumps when it is tapped and cracks more each time.
                 let since = self.now - pl.tap_at;
@@ -214,7 +216,7 @@ impl App {
         for l in self.gfx.wrap(&msg, 24.0, true, cw - 64.0).iter().take(3) { self.label(l, mx, y + 14.0, 24.0, true, c.text, Align::Center); y += 30.0; }
         y += 8.0;
         if waiting { self.play = Some(pl); return; }
-        if let Some(rw) = &pl.reward {
+        if let Some(rw) = pl.reward.as_ref().filter(|_| hatching) {
             if ht > 0.8 {
                 let n = self.skin_name(&rw.id);
                 self.label(&n, mx, y + 12.0, 20.0, true, BLUE, Align::Center);
@@ -251,7 +253,7 @@ impl App {
 
     /// Clears the selected card and operation and the hint.
     pub(super) fn reset_move(&mut self) {
-        let s = self.say(Cat::Start, "");
+        let s = self.say(Cat::Again, "");
         if let Some(pl) = &mut self.play { pl.hint = None; pl.sel_a = None; pl.sel_op = None; pl.mood = Mood::Idle; pl.say = s; }
     }
 
@@ -298,8 +300,10 @@ impl App {
             } else { pl.sel_a = None; pl.sel_op = None; }
         } else { pl.sel_a = if a == Some(i) { None } else { Some(i) }; pl.sel_op = None; }
         if tick { self.buzz(&crate::chirps::BUZZ_TICK); }
+        // A remark about a move waits until the child had time to read the last line.
+        if matches!(cat, Some(Cat::Good | Cat::Curious)) && self.play.as_ref().map_or(false, |p| self.now - p.say_at < SPEAK_GAP) { cat = None; }
         let mut reward = None;
-        if let Some((t, l, n)) = won_reward { self.progress.finish_level(t, l, n); reward = self.progress.claim_egg(&self.content, t, l); }
+        if let Some((t, l, n)) = won_reward { self.progress.finish_level(t, l, n); reward = self.progress.pending_egg(&self.content, t, l); }
         if let Some(c) = cat { let s = self.say(c, ""); if let Some(pl) = &mut self.play { pl.say = s; if reward.is_some() { pl.taps = 0; pl.taps_need = 5 + self.rng.below(8) as u32; pl.tap_at = -10.0; pl.hatch_at = -10.0; pl.peeped = false; pl.chosen_at = -10.0; } pl.reward = reward; } }
         if mini { let a = self.pick(&[Act::Hop, Act::Smile, Act::Wink, Act::Nod]); self.cue_one(&[a]); }
     }

@@ -128,6 +128,12 @@ fn seeds_and_eggs_follow_the_rules() {
     for l in 1..=6 { p.finish_level(1, l, 3); }
     assert_eq!(p.claim_egg(&c, 1, 6).unwrap().id, "cinzenta");
     assert!(p.claim_egg(&c, 1, 6).is_none());
+    // A full egg stays closed until it is opened.
+    let mut r = Progress::open(&std::env::temp_dir().join(format!("a24-test-pend-{}", std::process::id())), &c);
+    for l in 1..=6 { r.finish_level(1, l, 3); }
+    assert!(r.egg_pending(&c, 1, 0) && r.pending_egg(&c, 1, 6).is_some() && !r.owns("cinzenta"));
+    assert!(r.hatch_egg(&c, 1, 0).is_some() && r.owns("cinzenta") && !r.egg_pending(&c, 1, 0));
+    assert!(r.hatch_egg(&c, 1, 0).is_none());
     assert!(!p.world_open(&c, 2));
     // 90% opens the next egg, but the cockatiel only hatches at 100%.
     assert!(!p.egg_open(&c, 1, 2));

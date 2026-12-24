@@ -49,7 +49,11 @@ const MAX_LONELY: u8 = 4;
 const QUIET_AFTER: f32 = 90.0;
 const MAX_LONELY_HOME: u8 = 5;
 /// How long a caption stays on screen, in seconds: longer texts stay longer.
-fn read_time(text: &str) -> f32 { (3.2 + 0.065 * text.chars().count() as f32).clamp(4.2, 9.0) }
+fn read_time(text: &str) -> f32 { (4.5 + 0.09 * text.chars().count() as f32).clamp(5.5, 11.0) }
+/// Seconds after a line before she may say another one on her own after a move, so a child can finish reading.
+const SPEAK_GAP: f32 = 7.0;
+/// Seconds the cockatiel celebrates before a new egg shows up.
+const EGG_DELAY: f32 = 5.5;
 
 /// The colors of one theme.
 #[derive(Clone, Copy)]
@@ -66,7 +70,7 @@ pub enum Screen { Home, Worlds, Egg(i64, usize), Play { tier: i64, level: usize,
 /// Everything a tap can do. Each tappable area stores one of these.
 #[derive(Clone)]
 enum Do {
-    Go(Screen), Back, Card(usize), Op(usize), Undo, Restart, Help, Solution, CloseDialog, Noop, Answer(usize), AskAgain, Theme(u8), Lang(u8), Gender(bool), Hand(bool), Haptics(u8), Repeat, Nudges(bool), Size(u8), WearAcc(u8), LockedAcc, PutOn(u8), TapEgg, TapGift, WardSkin(i32), WardSlot(usize), WardSpecial, Strip,
+    Go(Screen), Back, Card(usize), Op(usize), Undo, Restart, Help, Solution, CloseDialog, Noop, Answer(usize), AskAgain, Theme(u8), Lang(u8), Gender(bool), Hand(bool), Haptics(u8), Repeat, Nudges(bool), Size(u8), WearAcc(u8), LockedAcc, OpenGift(u8), OpenEgg(i64, usize), CloseEgg, PutOn(u8), TapEgg, TapGift, WardSkin(i32), WardSlot(usize), WardSpecial, Strip,
     Solutions(bool), StartTier(i64), ResetAsk, ResetDo, UnlockAsk, UnlockDo, Gate(i64), Pick(String), Next, Practice, TabPick(usize), PlayNow, FreePlay, ChooseMascot,
     Check, Install, AutoUpdate(bool), Open(String), ToggleMute, PetTap, PetHold,
 }
@@ -139,6 +143,9 @@ struct Play {
     taps: u32, taps_need: u32, tap_at: f32, hatch_at: f32, peeped: bool, chosen_at: f32, lonely: u8,
 }
 
+/// A full egg that is being opened from the levels list.
+struct EggOv { tier: i64, egg: usize, skin: Skin, taps: u32, taps_need: u32, tap_at: f32, hatch_at: f32, chosen_at: f32, peeped: bool, party: usize }
+
 /// The state of the times-table screen.
 struct TabState { tab: Tabuada, q: Question, picked: Option<usize>, picked_at: f32, text: String, text_at: f32, mood: Mood, anim: Anim, streak: u32, thought: Option<String>, thought_at: f32, last_input: f32, total: u32, next_think: f32, party: Option<(usize, f32)>, idea: bool, acc_run: u32, acc_goal: u32, lonely: u8 }
 
@@ -162,6 +169,7 @@ pub struct App {
     scroll: f32,
     scroll_max: f32,
     play: Option<Play>,
+    egg_ov: Option<EggOv>,
     dialog: Dialog,
     parents: ParentsState,
     tabuada: Option<TabState>,
@@ -239,7 +247,7 @@ impl App {
         let ward = Ward { skin: progress.selected_skin.clone(), slot: 0, special: false, text: String::new(), text_at: -100.0, anim: Anim::new(), hint_at: 1e9, last_hint: 99, given: 0 };
         App {
             content, progress, gfx: Gfx::new(520, 900, fonts), system_dark, system_lang: system_lang.into(), version: version.into(), screen: Screen::Home,
-            hits: Vec::new(), scroll: 0.0, scroll_max: 0.0, play: None, dialog: Dialog::None, parents: gate, tabuada: None, rng, recent: Vec::new(), home_anim: Anim::new(),
+            hits: Vec::new(), scroll: 0.0, scroll_max: 0.0, play: None, egg_ov: None, dialog: Dialog::None, parents: gate, tabuada: None, rng, recent: Vec::new(), home_anim: Anim::new(),
             press: None, now: 0.0, lw: 420.0, lh: 760.0, quit: false,
             upd: Upd::Idle, upd_rx: None, maximized: false, hover: Title::None, tb_px: 32, web: false, canvas: tiny_skia::Pixmap::new(1, 1).unwrap(), open_url: None, pending_sound: None, pending_buzz: Vec::new(), last_song: -100.0, busy_until: 0.0, busy_prio: 0, home_chirp_at: 2.0, mascot_rect: (0.0, 0.0, 0.0), wide: false, side_drawn: false, pet_walk: 0.0, pet_last: -10.0, pet_pos: None, last_tap: -10.0, ward, toast: None, home_idle: 0, last_touch: -1.0,
         }
@@ -412,7 +420,7 @@ impl App {
         match self.screen.clone() {
             Screen::Home => self.home(),
             Screen::Worlds => self.worlds(),
-            Screen::Egg(t, e) => self.egg_screen(t, e),
+            Screen::Egg(t, e) => { self.egg_screen(t, e); if self.egg_ov.is_some() { self.egg_overlay(); } }
             Screen::Play { .. } => self.play_screen(),
             Screen::Parents => self.parents_screen(),
             Screen::Collection => self.collection(),
@@ -532,7 +540,7 @@ impl App {
     /// Moves to a screen and sets up what that screen needs.
     fn go(&mut self, s: Screen) {
         if s == Screen::Home { self.home_chirp_at = self.now + 1.2 + self.rng.below(1800) as f32 / 1000.0; }
-        self.scroll = 0.0;
+        self.scroll = 0.0; self.egg_ov = None;
         if let Screen::Play { tier, level, seed } = s { self.start_play(tier, level, seed); return; }
         if s == Screen::Wardrobe {
             let now = self.now;
@@ -610,6 +618,24 @@ impl App {
                 self.ward.anim.cue(a, now, &mut self.rng);
                 self.sound(Kind::Rustle);
             }
+            Do::OpenEgg(tier, egg) => {
+                if self.progress.egg_pending(&self.content, tier, egg) {
+                    let skin = self.content.skin(&self.content.world_of_tier(tier).eggs[egg].skin).clone();
+                    let need = 5 + self.rng.below(8) as u32;
+                    let party = self.rng.below(art::CELEBRATIONS as i64) as usize;
+                    self.egg_ov = Some(EggOv { tier, egg, skin, taps: 0, taps_need: need, tap_at: -10.0, hatch_at: -10.0, chosen_at: -10.0, peeped: false, party });
+                    self.sound(Kind::Rustle);
+                }
+            }
+            Do::CloseEgg => { self.egg_ov = None; }
+            Do::OpenGift(id) => {
+                let wrap = acc::wrap_for(id, &mut self.rng);
+                let need = 5 + self.rng.below(8) as u32;
+                let now = self.now;
+                self.ward.text = self.tr("gift_tap"); self.ward.text_at = now;
+                self.dialog = Dialog::Gift { id, wrap, taps: 0, need, tap_at: -10.0, open_at: -1.0 };
+                self.sound(Kind::Rustle);
+            }
             Do::LockedAcc => { let now = self.now; self.ward.text = self.tr("acc_locked"); self.ward.text_at = now; self.sound(Kind::Rustle); }
             Do::WardSlot(i) => { self.ward.slot = i.min(3); self.ward.special = false; self.scroll = 0.0; }
             Do::WardSpecial => {
@@ -641,17 +667,26 @@ impl App {
             Do::TapEgg => {
                 let now = self.now;
                 let mut hatched = false;
-                if let Some(pl) = &mut self.play {
-                    if pl.reward.is_some() && pl.taps < pl.taps_need {
-                        pl.taps += 1; pl.tap_at = now;
-                        if pl.taps >= pl.taps_need { pl.hatch_at = now; hatched = true; }
+                let mut opened = None;
+                let mut tapped = false;
+                if let Some(ov) = &mut self.egg_ov {
+                    if ov.taps < ov.taps_need { tapped = true; ov.taps += 1; ov.tap_at = now; if ov.taps >= ov.taps_need { ov.hatch_at = now; hatched = true; opened = Some((ov.tier, ov.egg)); } }
+                } else if let Some(pl) = &mut self.play {
+                    if pl.reward.is_some() && pl.taps < pl.taps_need && now - pl.won_at >= EGG_DELAY {
+                        tapped = true; pl.taps += 1; pl.tap_at = now;
+                        if pl.taps >= pl.taps_need { pl.hatch_at = now; hatched = true; opened = Some((pl.tier, pl.level)); }
                     }
                 }
+                // The cockatiel is owned only now that the egg is open. Leaving before that keeps the egg closed.
+                if hatched && opened.is_some() {
+                    let (t, l) = opened.unwrap();
+                    if self.egg_ov.is_some() { self.progress.hatch_egg(&self.content, t, l); } else { self.progress.claim_egg(&self.content, t, l); }
+                }
                 // The shell cracks. The bird does not chirp from inside the egg. Each tap buzzes with its sound; the last one buzzes three times.
-                if hatched { self.sound(Kind::Crack); self.buzz(&crate::chirps::BUZZ_TRIPLE); } else { self.sound_buzz(Kind::Crack); }
+                if hatched { self.sound(Kind::Crack); self.buzz(&crate::chirps::BUZZ_TRIPLE); } else if tapped { self.sound_buzz(Kind::Crack); }
             }
             Do::PutOn(id) => {
-                let skin = self.progress.selected_skin.clone();
+                let skin = if self.screen == Screen::Wardrobe { self.ward.skin.clone() } else { self.progress.selected_skin.clone() };
                 self.progress.put_on(&skin, id);
                 self.dialog = Dialog::None;
                 let (lang, male) = (self.lang(), self.progress.male);
@@ -659,7 +694,8 @@ impl App {
                 let tr = |k: &str| c.text(&lg, k, &[]);
                 let text = acc_say::wear(&tr, &lang, id, male, &mut self.rng);
                 let now = self.now;
-                if let Some(t) = &mut self.tabuada { t.text = text; t.text_at = now; }
+                if self.screen == Screen::Wardrobe { self.ward.text = text; self.ward.text_at = now; }
+                else if let Some(t) = &mut self.tabuada { t.text = text; t.text_at = now; }
                 self.tab_cue(&[Act::Twirl, Act::Giggle, Act::Hearts, Act::Bounce]);
                 self.sound(Kind::Rustle);
             }
@@ -725,7 +761,8 @@ impl App {
             Do::ChooseMascot => {
                 let now = self.now;
                 let mut id = None;
-                if let Some(pl) = &mut self.play { if let Some(r) = &pl.reward { id = Some(r.id.clone()); pl.chosen_at = now; } }
+                if let Some(ov) = &mut self.egg_ov { id = Some(ov.skin.id.clone()); ov.chosen_at = now; }
+                else if let Some(pl) = &mut self.play { if let Some(r) = &pl.reward { id = Some(r.id.clone()); pl.chosen_at = now; } }
                 if let Some(id) = id { self.progress.select(&id); self.sound(Kind::Happy); }
             }
             Do::Repeat => {

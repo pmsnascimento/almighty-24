@@ -84,8 +84,9 @@ impl App {
     /// Picks a phrase of a kind, shows it and also plays a sound and an act that fit the kind.
     pub(super) fn say(&mut self, cat: Cat, arg: &str) -> String {
         match cat {
-            Cat::Start => { if self.rng.below(100) < 70 { self.v_greet(); } }
-            Cat::Good => { if self.rng.below(100) < 55 { self.v_good(); } self.cue_one(&[Act::Hop, Act::Bounce, Act::Nod, Act::Smile, Act::Wink, Act::Hearts, Act::Stars, Act::Dance, Act::Giggle]); }
+            Cat::Again => self.v_soft(),
+            Cat::Start => self.v_greet(),
+            Cat::Good => { self.v_good(); self.cue_one(&[Act::Hop, Act::Bounce, Act::Nod, Act::Smile, Act::Wink, Act::Hearts, Act::Stars, Act::Dance, Act::Giggle]); }
             Cat::Help => { self.v_help(); self.cue_one(&[Act::Wink, Act::Nod, Act::Crest]); }
             Cat::Win => { self.sound(Kind::Win); self.buzz(&crate::chirps::BUZZ_FINISH); }
             Cat::Curious | Cat::End | Cat::Undo => { self.v_soft(); self.cue_one(&[Act::Left, Act::Right, Act::Crest, Act::Nod]); }

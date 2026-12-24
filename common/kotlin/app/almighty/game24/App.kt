@@ -86,7 +86,7 @@ fun App(
                     Screen.Collection -> CollectionScreen(progress, onBack = { screen = Screen.Home }, onPick = { skinId = it }, onWardrobe = { screen = Screen.Wardrobe })
                     Screen.Wardrobe -> WardrobeScreen(progress, onBack = { screen = Screen.Home })
                     Screen.Worlds -> WorldsScreen(progress, onGo = { screen = it }, onBack = { screen = Screen.Home })
-                    is Screen.Egg -> EggScreen(progress, s, onGo = { screen = it }, onBack = { screen = Screen.Worlds })
+                    is Screen.Egg -> EggScreen(progress, s, onGo = { screen = it }, onBack = { screen = Screen.Worlds }, onSkin = { skinId = it })
                     Screen.Parents -> ParentsScreen(progress, onBack = { screen = Screen.Home }, onReset = { skinId = progress.selectedSkin; rev++ })
                     is Screen.Play -> key(round) { PlayScreen(progress, s, onGo = { if (it == screen) round++; screen = it }, onSkin = { skinId = it }, onExit = { screen = backOf(s) }) }
                 }

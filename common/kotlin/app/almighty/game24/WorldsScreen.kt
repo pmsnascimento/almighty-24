@@ -3,6 +3,9 @@ package app.almighty.game24
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.Role
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -54,22 +57,30 @@ fun EggTile(p: Progress, w: WorldDef, i: Int, number: Int, modifier: Modifier, o
 
 /** The games inside one egg, with the seeds of each. */
 @Composable
-fun EggScreen(p: Progress, s: Screen.Egg, onGo: (Screen) -> Unit, onBack: () -> Unit) {
+fun EggScreen(p: Progress, s: Screen.Egg, onGo: (Screen) -> Unit, onBack: () -> Unit, onSkin: (String) -> Unit = {}) {
     val w = Worlds.of(s.tier)
     val egg = w.eggs[s.egg]
     val first = w.firstLevel(s.egg)
     val missing = p.eggMaxSeeds(s.tier, s.egg) - p.eggSeeds(s.tier, s.egg)
+    // A full egg that was never opened waits here, closed. Tapping it starts the hatching.
+    var rev by remember { mutableIntStateOf(0) }
+    var hatching by remember { mutableStateOf(false) }
+    var opened by remember { mutableStateOf(false) }
+    var chosen by remember { mutableStateOf(false) }
+    var phase by remember { mutableIntStateOf(0) }
+    val pending = rev >= 0 && p.eggPending(s.tier, s.egg)
+    if (opened) LaunchedEffect(Unit) { delay(800); Sounds.delight(); phase = 1; delay(400); phase = 2 }
     Column(Modifier.fillMaxSize()) {
         TopBar(tr("level_fmt", Worlds.eggNumber(s.tier, s.egg)), onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Panel(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     if (p.eggHatched(s.tier, s.egg)) Mascot(72.dp, Mood.Idle, skin = egg.skin, lively = false)
-                    else EggMystery(Modifier.size(56.dp, 72.dp))
+                    else EggMystery(Modifier.size(56.dp, 72.dp).let { m -> if (pending) m.clickable(role = Role.Button, onClickLabel = tr("egg_tap")) { hatching = true } else m })
                     Column(Modifier.weight(1f)) {
                         Label(tr(egg.skin.nameKey), 20, FontWeight.SemiBold)
                         Label("${p.eggSeeds(s.tier, s.egg)}/${p.eggMaxSeeds(s.tier, s.egg)}", 15, color = C.sub)
-                        Label(if (missing > 0) tr("seeds_goal", missing) else tr("egg_hatched"), 13, color = C.sub)
+                        Label(if (pending) tr("egg_tap") else if (missing > 0) tr("seeds_goal", missing) else tr("egg_hatched"), 13, color = if (pending) Pal.Blue else C.sub)
                     }
                 }
             }
@@ -90,6 +101,19 @@ fun EggScreen(p: Progress, s: Screen.Egg, onGo: (Screen) -> Unit, onBack: () -> 
                 }
             }
             Spacer(Modifier.height(8.dp))
+        }
+    }
+    if (hatching) FullScreen {
+        if (!opened) Hatch(egg.skin, onOpen = { p.hatchEgg(s.tier, s.egg); opened = true; rev++ }, party = s.egg)
+        else {
+            HatchedPose(egg.skin, s.egg, hearts = chosen)
+            Label(tr("hatch_title"), 24, FontWeight.Bold, align = TextAlign.Center)
+            if (phase >= 1) Label(tr(egg.skin.nameKey), 20, FontWeight.SemiBold, Pal.Blue) else Spacer(Modifier.height(26.dp))
+            if (phase >= 2) {
+                if (chosen) Btn(tr("mascot_chosen"), modifier = Modifier.fillMaxWidth()) {}
+                else Btn(tr("choose_mascot"), Kind.Secondary, modifier = Modifier.fillMaxWidth()) { p.select(egg.skin.id); onSkin(egg.skin.id); chosen = true; Sounds.delight() }
+                Btn(tr("close"), Kind.Secondary, modifier = Modifier.fillMaxWidth()) { hatching = false }
+            } else Spacer(Modifier.height(56.dp))
         }
     }
 }

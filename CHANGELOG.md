@@ -2,6 +2,24 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.12
+
+**Português**
+- **Primeiro a festa, depois o ovo.** Quando as sementes de um ovo ficam completas, a caturra tem tempo para festejar (cerca de 5 segundos) e só depois aparece o ovo para abrir.
+- **Ovos e prendas por abrir não se perdem.** Se saíres antes de abrir o ovo, ele fica fechado mas desbloqueado na lista de níveis: toca nele e abre-o quando quiseres. A mascote só passa a ser tua depois de o ovo abrir. As prendas por abrir ficam embrulhadas nos **Adereços**: toca para as abrir.
+- **Mais tempo para ler:** as falas ficam mais tempo no ecrã, há uma pausa de 7 segundos entre falas e os pios acompanham sempre a fala (já não se perdem).
+- **Textos mais curtos** (2 a 3 palavras): "Usar mascote", "Nova mascote!", "Veste-me!", "Toca no presente!", entre outros.
+- **Português de Portugal revisto:** falas com expressões brasileiras ou traduzidas do inglês foram trocadas ("Que maravilha!", "Muito giro!", "Espetáculo!", "Está a arder!", "Outro jogo?").
+- **Falas com contexto e mais humor:** nova categoria de falas para depois de desfazer ou recomeçar (já não diz "vamos começar" a meio do jogo), e muitas falas novas com piadas.
+
+**English**
+- **First the party, then the egg.** When the seeds of an egg are complete, the cockatiel has time to celebrate (about 5 seconds) and only then the egg shows up to be opened.
+- **Unopened eggs and presents are not lost.** If you leave before opening the egg, it stays closed but unlocked in the levels list: tap it and open it whenever you like. The mascot is yours only after the egg opens. Unopened presents wait, wrapped, in **Accessories**: tap to open them.
+- **More time to read:** speech stays on screen longer, there is a 7 second pause between lines, and the chirps always go with the line (none are lost any more).
+- **Shorter texts** (2 to 3 words): "Use mascot", "New mascot!", "Dress me!", "Tap the present!", and more.
+- **Portuguese (Portugal) reviewed:** lines with Brazilian or translated-from-English wording were replaced ("Que maravilha!", "Muito giro!", "Espetáculo!", "Está a arder!", "Outro jogo?").
+- **Lines with context and more humour:** a new group of lines for after undo or restart (no more "let's start" in the middle of a game), and many new funny lines.
+
 ## 1.0.11
 
 **Português**

@@ -122,7 +122,7 @@ fun TabuadaScreen(p: Progress, onBack: () -> Unit) {
                                         accRun = 0; accGoal = Random.nextInt(10, 21)
                                         // While a special time of the year is open, some presents come wrapped for it.
                                         val pick = Accessories.pickGift({ p.ownsAcc(it) })
-                                        if (pick != null) { gift = Triple(pick, Accessories.wrapFor(pick), Random.nextInt(5, 13)); Sounds.delight() }
+                                        if (pick != null) { p.addPendingGift(pick); gift = Triple(pick, Accessories.wrapFor(pick), Random.nextInt(5, 13)); Sounds.delight() }
                                     }
                                     // Every kind of reaction has its own words, sound and movement, and the choice is random.
                                     when {

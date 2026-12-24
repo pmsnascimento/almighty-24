@@ -583,7 +583,7 @@ fun ToastHost() {
 }
 
 /** How long a caption stays: longer texts stay longer. */
-internal fun readTime(text: String): Long = (3200 + 65L * text.length).coerceIn(4200L, 9000L)
+internal fun readTime(text: String): Long = (4500 + 90L * text.length).coerceIn(5500L, 11000L)
 
 /** Widest the game is drawn (in dp). On a tablet or a wide window the screens stay this wide, in the middle. */
 val MAX_CONTENT_WIDTH = 560.dp

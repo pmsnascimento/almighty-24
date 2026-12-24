@@ -30,6 +30,9 @@ import kotlin.random.Random
 /** The most helps a player can use in one game. Each one costs a seed. */
 const val MAX_HELPS = 2
 
+/** How long after a line she keeps quiet about moves, so a child can read it (in milliseconds). */
+private const val SPEAK_GAP_MS = 7_000L
+
 /** One puzzle screen. The puzzle is made on a background thread from the seed, then the board is shown. */
 @Composable
 fun PlayScreen(p: Progress, s: Screen.Play, onGo: (Screen) -> Unit, onExit: () -> Unit, onSkin: (String) -> Unit = {}) {
@@ -57,6 +60,8 @@ fun opSymbol(op: Op) = if (op == Op.SUB) "−" else op.symbol.toString()
 private sealed interface Say {
     /** A new game starts. */
     data object Start : Say
+    /** She is back in the game after an undo or a restart. */
+    data object Again : Say
     /** A good move. */
     data class Good(val n: Int) : Say
     /** The cards can no longer make 24. */
@@ -92,14 +97,19 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
     var cue by remember { mutableStateOf<Cue?>(null) }
     LaunchedEffect(Unit) { if (Random.nextInt(100) < 70) Sounds.greet() }
     // Shows a message and plays the matching sound. Sounds are not played every time, so she does not feel noisy.
+    var speakUntil by remember { mutableLongStateOf(0L) }
     fun speak(x: Say) {
+        // A remark about a move waits until the child had time to read the last line.
+        if ((x is Say.Good || x is Say.Curious) && System.currentTimeMillis() < speakUntil) { lastInput++; return }
+        speakUntil = System.currentTimeMillis() + SPEAK_GAP_MS
         say = x; speakId++; lastInput++
         when (x) {
-            is Say.Good -> { if (Random.nextInt(100) < 55) Sounds.good(); cue = Cue(listOf(Act.Hop, Act.Bounce, Act.Nod, Act.Smile, Act.Wink, Act.Hearts, Act.Stars, Act.Dance, Act.Giggle).random()) }
+            is Say.Good -> { Sounds.good(); cue = Cue(listOf(Act.Hop, Act.Bounce, Act.Nod, Act.Smile, Act.Wink, Act.Hearts, Act.Stars, Act.Dance, Act.Giggle).random()) }
             is Say.Help -> { Sounds.help(); cue = Cue(listOf(Act.Wink, Act.Nod, Act.Crest).random()) }
             Say.Win -> Sounds.win()
             is Say.Curious, is Say.End, Say.UndoIt -> { Sounds.soft(); cue = Cue(listOf(Act.Left, Act.Right, Act.Crest, Act.Nod).random()) }
-            Say.Start -> if (Random.nextInt(100) < 70) Sounds.greet()
+            Say.Start -> Sounds.greet()
+            Say.Again -> Sounds.soft()
         }
     }
     var mood by remember { mutableStateOf(Mood.Idle) }
@@ -127,7 +137,7 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
                 if (game.finished) {
                     if (game.won) {
                         won = true; mood = Mood.Cheer; speak(Say.Win)
-                        if (s.level > 0) { p.finishLevel(s.tier, s.level, Worlds.SEEDS_PER_GAME - helps); reward = p.claimEgg(s.tier, s.level) }
+                        if (s.level > 0) { p.finishLevel(s.tier, s.level, Worlds.SEEDS_PER_GAME - helps); reward = p.pendingEgg(s.tier, s.level) }
                     } else { mood = Mood.Curious; speak(Say.End(game.moves)) }
                 } else if (Solver.isSolvable(game.cards.filterNotNull())) {
                     // Good moves are not always answered: feedback should be varied, not constant.
@@ -140,7 +150,7 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
     }
 
     // Back to a calm start after undo or restart.
-    fun reset() { tick++; hint = null; clearSel(); mood = Mood.Idle; speak(Say.Start) }
+    fun reset() { tick++; hint = null; clearSel(); mood = Mood.Idle; speak(Say.Again) }
 
     val lang = LocalTexts.current.lang
     val phrases = remember(lang, Look.male) { Phrases(lang, male = Look.male) }
@@ -149,6 +159,7 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
     val text = remember(speakId) {
         when (val sy = say) {
             Say.Start -> phrases.say(Cat.Start)
+            Say.Again -> phrases.say(Cat.Again)
             is Say.Good -> phrases.say(Cat.Good)
             is Say.Curious -> phrases.say(Cat.Curious)
             is Say.End -> phrases.say(Cat.End)
@@ -162,8 +173,9 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
     LaunchedEffect(lastInput) {
         // Nobody touching: she thinks out loud a few times, then waits quietly until the next touch.
         repeat(4) {
-            delay(Random.nextLong(10_000, 16_000))
+            delay(Random.nextLong(14_000, 22_000))
             if (won) return@LaunchedEffect
+            while (System.currentTimeMillis() < speakUntil) delay(1_000)
             // Waiting a long time: she thinks (a tiny peep) or, when gentle hints are on, says a very light hint about this very game.
             val roll = Random.nextInt(10)
             val cat = if (!p.indirectHelp) Cat.Think else if (roll < 6) Cat.Nudge else if (roll < 8) Cat.Idea else Cat.Think
@@ -277,15 +289,19 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
     // With a new cockatiel the player taps the egg until it opens; the rest of the screen waits for that.
     var opened by remember { mutableStateOf(false) }
     var phase by remember { mutableIntStateOf(0) }
+    // A full egg appears only after she has celebrated for a while. If the player leaves before it opens, it stays closed in the levels list.
+    var eggNow by remember { mutableStateOf(false) }
+    if (won && reward != null) LaunchedEffect(Unit) { delay(EGG_DELAY_MS); eggNow = true }
+    val early = won && reward != null && !eggNow && !opened
     val ready = won && (reward == null || opened)
-    if (ready) LaunchedEffect(Unit) { delay(3300); Sounds.good(); delay(3000); Sounds.streak() }
+    if (ready || early) LaunchedEffect(Unit) { delay(3300); Sounds.good(); delay(3000); Sounds.streak() }
     var chosen by remember { mutableStateOf(false) }
     if (opened) LaunchedEffect(Unit) { delay(800); Sounds.delight(); phase = 1; delay(400); phase = 2 }
-    if (won && reward != null && !opened) FullScreen {
-        Hatch(reward!!, onOpen = { opened = true }, party = party)
+    if (won && reward != null && eggNow && !opened) FullScreen {
+        Hatch(reward!!, onOpen = { p.claimEgg(s.tier, s.level); opened = true }, party = party)
     }
-    if (ready) FullScreen {
-        val rw = reward
+    if (ready || early) FullScreen {
+        val rw = if (opened) reward else null
         if (rw == null) {
             Box(contentAlignment = Alignment.Center) {
                 Celebration(party, Modifier.fillMaxWidth().height(260.dp))
@@ -316,6 +332,9 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
         Btn(tr("home"), Kind.Secondary, modifier = Modifier.fillMaxWidth()) { onExit() }
     }
 }
+
+/** Time the cockatiel celebrates before a new egg shows up. */
+const val EGG_DELAY_MS = 5_500L
 
 /** A square button with an icon and a label. The [big] one is the filled help button. */
 @Composable

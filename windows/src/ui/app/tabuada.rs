@@ -38,6 +38,7 @@ impl App {
             if let Some(id) = pick {
                 let wrap = acc::wrap_for(id, &mut self.rng);
                 let need = 5 + self.rng.below(8) as u32;
+                self.progress.add_pending_gift(id);
                 self.dialog = Dialog::Gift { id, wrap, taps: 0, need, tap_at: -10.0, open_at: -1.0 };
                 self.pick_sound(&[Kind::Happy, Kind::Trill, Kind::Cheer]);
             }

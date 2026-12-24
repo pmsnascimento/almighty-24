@@ -125,11 +125,15 @@ impl App {
         let pw = cw - 32.0;
         self.panel(x0 + 16.0, y, pw, 104.0);
         if self.progress.egg_hatched(tier, egg_i) { self.mascot_skin(&skin, x0 + 32.0, y + 16.0, 72.0, Pose::still(Mood::Idle)); }
-        else { art::egg_mystery(&mut self.gfx, x0 + 36.0, y + 16.0, 56.0, 72.0, 0.0, 0.0, 0.0); }
+        else {
+            art::egg_mystery(&mut self.gfx, x0 + 36.0, y + 16.0, 56.0, 72.0, 0.0, 0.0, 0.0);
+            if self.progress.egg_pending(&self.content, tier, egg_i) { self.hit(x0 + 16.0, y, 104.0, 104.0, Do::OpenEgg(tier, egg_i)); }
+        }
         let name = self.skin_name(&skin.id);
         self.label(&name, x0 + 120.0, y + 34.0, 20.0, true, c.text, Align::Left);
         self.label(&format!("{have}/{max}"), x0 + 120.0, y + 58.0, 15.0, false, c.sub, Align::Left);
-        let note = if missing > 0 { self.trn("seeds_goal", &[&missing.to_string()]) } else { self.tr("egg_hatched") };
+        let pending = self.progress.egg_pending(&self.content, tier, egg_i);
+        let note = if pending { self.tr("egg_tap") } else if missing > 0 { self.trn("seeds_goal", &[&missing.to_string()]) } else { self.tr("egg_hatched") };
         let lines = self.gfx.wrap(&note, 12.0, false, pw - 120.0);
         for (i, l) in lines.iter().take(2).enumerate() { self.label(l, x0 + 120.0, y + 78.0 + i as f32 * 14.0, 12.0, false, c.sub, Align::Left); }
         y += 104.0 + 16.0;
@@ -152,6 +156,55 @@ impl App {
         self.finish_scroll(start, y + self.scroll - BAR + BAR);
         let title = self.trn("level_fmt", &[&self.content.egg_number(tier, egg_i).to_string()]);
         self.top_bar(&title, true, "");
+    }
+
+    /// The egg that was full but not opened yet: a full screen on top of the egg list, with the same taps and the same opening as after a game.
+    pub(super) fn egg_overlay(&mut self) {
+        let c = self.cols();
+        let (x0, cw) = self.column();
+        let Some(mut ov) = self.egg_ov.take() else { return };
+        self.hits.clear();
+        self.gfx.rrect(0.0, 0.0, self.lw, self.lh, 0.0, Some(color(c.bg, 1.0)), None);
+        let waiting = ov.taps < ov.taps_need;
+        let ht = self.now - ov.hatch_at;
+        let mut y = (self.lh - 420.0).max(16.0) / 2.0;
+        let mx = x0 + cw / 2.0;
+        if waiting {
+            let since = self.now - ov.tap_at;
+            let jolt = if since < 0.6 { (since * 22.0).sin() * 14.0 * (1.0 - since / 0.6) } else { 0.0 };
+            let sway = (self.now * 2.4).sin() * 3.0 + (self.now * 5.3).sin() * (1.0 + 4.0 * ov.taps as f32 / ov.taps_need as f32);
+            let hop = if since < 0.3 { -(since * PI / 0.3).sin() * 14.0 } else { 0.0 };
+            let crack = ov.taps as f32 / ov.taps_need as f32;
+            art::egg_mystery(&mut self.gfx, mx - 65.0, y + 22.0 + hop, 130.0, 165.0, crack, sway + jolt, self.now);
+            self.hit(mx - 80.0, y, 160.0, 210.0, Do::TapEgg);
+        } else {
+            art::celebration(&mut self.gfx, ov.party, x0, y, cw, 200.0, (self.now % 3.2) / 3.2);
+            let k = if ht <= 0.0 { 0.0 } else { 1.0 - (-5.0 * ht).exp() * (11.0 * ht).cos() };
+            let size = 150.0 * k.max(0.01);
+            let mut pose = Anim::new().pose(self.now, Mood::Cheer, &mut self.rng, true);
+            pose.act = if ov.chosen_at > 0.0 && self.now - ov.chosen_at < 2.5 { Act::Hearts } else { Act::Hop };
+            pose.a = 1.0;
+            let skin = ov.skin.clone();
+            self.mascot_skin(&skin, mx - size / 2.0, y + 190.0 - size, size, pose);
+            if ht < 0.7 { art::egg_burst(&mut self.gfx, mx, y + 110.0, ht); }
+            if !ov.peeped && ht > 0.9 { ov.peeped = true; self.v_delight(); }
+        }
+        y += 210.0;
+        let msg = self.tr(if waiting { if ov.taps == 0 { "egg_mystery" } else { "egg_tap" } } else { "hatch_title" });
+        for l in self.gfx.wrap(&msg, 24.0, true, cw - 64.0).iter().take(2) { self.label(l, mx, y + 14.0, 24.0, true, c.text, Align::Center); y += 30.0; }
+        y += 8.0;
+        if !waiting {
+            if ht > 0.8 { let n = self.skin_name(&ov.skin.id); self.label(&n, mx, y + 12.0, 20.0, true, BLUE, Align::Center); }
+            y += 32.0;
+            if ht > 1.2 {
+                if ov.chosen_at > 0.0 { let d = self.tr("mascot_chosen"); self.btn(&d, x0 + 32.0, y, cw - 64.0, 0, Do::Noop); }
+                else { let b = self.tr("choose_mascot"); self.btn(&b, x0 + 32.0, y, cw - 64.0, 1, Do::ChooseMascot); }
+                y += 68.0;
+                let b = self.tr("close");
+                self.btn(&b, x0 + 32.0, y, cw - 64.0, 1, Do::CloseEgg);
+            }
+        }
+        self.egg_ov = Some(ov);
     }
 
     /// Draws the collection of cockatiels, owned and not yet owned.

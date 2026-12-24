@@ -45,16 +45,16 @@ impl World {
 
 /// The kinds of phrases the cockatiel can say.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
-pub enum Cat { Start, Good, Curious, End, Win, Help, Undo, Think, TabStart, TabGood, TabBad, TabStreak, TabThink, TabChat, TabMilestone, Idea, TabHint, Nudge }
+pub enum Cat { Start, Good, Curious, End, Win, Help, Undo, Think, TabStart, TabGood, TabBad, TabStreak, TabThink, TabChat, TabMilestone, Idea, TabHint, Nudge, Again }
 
 /// Names and the full list of phrase kinds.
 impl Cat {
     /// The name of the kind as written in the pack file.
     fn key(self) -> &'static str {
         match self { Cat::Start => "start", Cat::Good => "good", Cat::Curious => "curious", Cat::End => "end", Cat::Win => "win", Cat::Help => "help", Cat::Undo => "undo", Cat::Think => "think",
-            Cat::TabStart => "tabstart", Cat::TabGood => "tabgood", Cat::TabBad => "tabbad", Cat::TabStreak => "tabstreak", Cat::TabThink => "tabthink", Cat::TabChat => "tabchat", Cat::TabMilestone => "tabmilestone", Cat::Idea => "idea", Cat::TabHint => "tabhint", Cat::Nudge => "nudge" }
+            Cat::TabStart => "tabstart", Cat::TabGood => "tabgood", Cat::TabBad => "tabbad", Cat::TabStreak => "tabstreak", Cat::TabThink => "tabthink", Cat::TabChat => "tabchat", Cat::TabMilestone => "tabmilestone", Cat::Idea => "idea", Cat::TabHint => "tabhint", Cat::Nudge => "nudge", Cat::Again => "again" }
     }
-    pub const ALL: [Cat; 18] = [Cat::Start, Cat::Good, Cat::Curious, Cat::End, Cat::Win, Cat::Help, Cat::Undo, Cat::Think, Cat::TabStart, Cat::TabGood, Cat::TabBad, Cat::TabStreak, Cat::TabThink, Cat::TabChat, Cat::TabMilestone, Cat::Idea, Cat::TabHint, Cat::Nudge];
+    pub const ALL: [Cat; 19] = [Cat::Start, Cat::Good, Cat::Curious, Cat::End, Cat::Win, Cat::Help, Cat::Undo, Cat::Think, Cat::TabStart, Cat::TabGood, Cat::TabBad, Cat::TabStreak, Cat::TabThink, Cat::TabChat, Cat::TabMilestone, Cat::Idea, Cat::TabHint, Cat::Nudge, Cat::Again];
 }
 
 /// A phrase built from three lists. Any opener, middle and closer can be joined.

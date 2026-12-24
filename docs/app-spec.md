@@ -25,6 +25,8 @@ Puzzles are made by a seeded generator, never stored. The same seed gives the sa
 - At 90% of the seeds of an egg the next level opens; at 100% the egg hatches and a new cockatiel joins the collection.
 - 23 cockatiels: the lutino (first one), 18 colours in the first 18 levels, and bronze, silver, gold and platinum in the last four.
 - **Mystery egg:** the egg must be tapped a random number of times (5 to 12). Each tap makes a shell crack sound; the cockatiel only chirps after the egg opens.
+- **First the party, then the egg:** when an egg is full, the win screen first shows the normal celebration for about 5.5 seconds, then the egg to tap. The cockatiel belongs to the player only after the egg is open. If the player leaves before that, the egg stays closed but unlocked: in the levels list the egg shows "Toca no ovo!" and tapping it runs the same hatching (taps, crack sounds, vibration, then "Usar mascote").
+- **Presents wait too:** a present won in the Tabuada is saved as pending until it is opened. A pending present shows wrapped in the Accessories list and opens with the same taps.
 - When a cockatiel hatches the child can choose her as the mascot. The button changes to "Já é a tua mascote!", she shows hearts and chirps. In the Collection, choosing a cockatiel shows a short notice.
 
 ## 6. Tabuada (times table)
@@ -79,3 +81,7 @@ Nothing is sent anywhere. The only network request is the update check, and it s
 
 ## 15. Not in the app
 Ads, accounts, leaderboards, purchases, spoken voice, a report form, telemetry, downloaded content.
+
+## Speech timing and context
+- A line stays on screen `4.5 s + 0.09 s per character`, between 5.5 and 11 s. After a line, remarks about a move wait 7 s, and thoughts or hints come after 14 to 22 s of silence. A chirp always goes with a line.
+- Category `Again` ("again") holds the lines said after undo or restart, so start lines are never said in the middle of a game.

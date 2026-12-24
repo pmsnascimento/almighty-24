@@ -38,6 +38,8 @@ fun WardrobeScreen(p: Progress, onBack: () -> Unit) {
     var special by remember { mutableStateOf(false) }
     val seasons = remember { Accessories.activeSeasons() }
     var rev by remember { mutableIntStateOf(0) }
+    // A present that was never opened waits in the list, wrapped. Tapping it opens it.
+    var gift by remember { mutableStateOf<Triple<Int, Int, Int>?>(null) }
     var text by remember { mutableStateOf(T.get(if (p.accCount() > 0) "ward_hi" else "ward_empty")) }
     var speakId by remember { mutableIntStateOf(1) }
     var shown by remember { mutableStateOf(true) }
@@ -133,11 +135,12 @@ fun WardrobeScreen(p: Progress, onBack: () -> Unit) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (id in row) {
                         val own = p.ownsAcc(id)
+                        val wrapped = !own && p.hasPendingGift(id)
                         val place = Accessories.slotOf(id) ?: slot
                         val worn = dress[place.ordinal] == id
                         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Tile(null, Modifier.fillMaxWidth(), bg = if (worn) C.bubble else C.card, borderColor = if (worn) Pal.Blue else C.border, borderWidth = if (worn) 4.dp else 1.dp,
-                                desc = if (own) tr("acc_$id") else tr("locked"),
+                                desc = if (own) tr("acc_$id") else if (wrapped) tr("gift_tap") else tr("locked"),
                                 onClick = {
                                     if (own) {
                                         p.wear(skinId, id); rev++
@@ -145,10 +148,11 @@ fun WardrobeScreen(p: Progress, onBack: () -> Unit) {
                                         say(if (on) AccSay.wear(T, id, p.male) else AccSay.off(T, id, p.male))
                                         cue = Cue((if (on) listOf(Act.Twirl, Act.Giggle, Act.Hop, Act.Wink, Act.Hearts, Act.Stars, Act.Bounce) else listOf(Act.Nod, Act.Smile, Act.Wink, Act.Crest)).random())
                                         Sounds.rustle()
-                                    } else { say(T.get("acc_locked")); Sounds.rustle() }
+                                    } else if (wrapped) { gift = Triple(id, Accessories.wrapFor(id), Random.nextInt(5, 13)); say(T.get("gift_tap")); Sounds.rustle() }
+                                    else { say(T.get("acc_locked")); Sounds.rustle() }
                                 }) {
                                 if (own) AccIcon(id, 56.dp)
-                                else androidx.compose.foundation.Canvas(Modifier.size(40.dp)) { drawGift(0f, 0f, size.width, id, 0f, 0f, -1f, true) }
+                                else androidx.compose.foundation.Canvas(Modifier.size(40.dp)) { drawGift(0f, 0f, size.width, if (wrapped) Accessories.wrapFor(id) else id, 0f, 0f, -1f, !wrapped) }
                             }
                             if (own) Label(tr("acc_$id"), 11, FontWeight.SemiBold, align = TextAlign.Center) else Spacer(Modifier.height(14.dp))
                         }
@@ -159,5 +163,11 @@ fun WardrobeScreen(p: Progress, onBack: () -> Unit) {
             }
             Spacer(Modifier.height(8.dp))
         }
+    }
+    gift?.let { (id, wrap, need) ->
+        GiftDialog(id, wrap, need, onOpen = { p.giveAcc(id); rev++ }, onClose = { gift = null }, onWear = {
+            p.putOn(skinId, id); rev++; gift = null
+            say(AccSay.wear(T, id, p.male)); cue = Cue(listOf(Act.Twirl, Act.Giggle, Act.Hearts, Act.Bounce).random()); Sounds.rustle()
+        })
     }
 }

@@ -35,6 +35,8 @@ class Progress(dir: File) {
     /** True after "unlock all" in the parents menu: everything is owned and every season is open. */
     var unlocked = false; private set
     private val accOwned = linkedSetOf<Int>()
+    /** Presents that were won but not opened yet. They wait in the accessories list. */
+    private val giftsPending = linkedSetOf<Int>()
     /** What each cockatiel wears: head, face, neck, wing (0 is nothing), by skin id. */
     private val outfits = linkedMapOf<String, IntArray>()
     var lastCheck = 0L; private set
@@ -95,9 +97,17 @@ class Progress(dir: File) {
     fun owns(id: String) = id in owned
 
     /** When the egg that holds this game is full for the first time, its cockatiel hatches. Returns it, or null. */
-    fun claimEgg(tier: Int, level: Int): Skin? {
-        val egg = Worlds.of(tier).eggOf(level)
-        if (!eggFull(tier, egg) || eggHatched(tier, egg)) return null
+    fun claimEgg(tier: Int, level: Int): Skin? = hatchEgg(tier, Worlds.of(tier).eggOf(level))
+
+    /** The cockatiel waiting in a full egg that has not been opened yet (it stays closed until the player opens it), or null. */
+    fun pendingEgg(tier: Int, level: Int): Skin? = Worlds.of(tier).eggOf(level).let { if (eggPending(tier, it)) Worlds.of(tier).eggs[it].skin else null }
+
+    /** True when the egg is full but still closed. It stays so until the player opens it, even after leaving the game. */
+    fun eggPending(tier: Int, egg: Int) = eggFull(tier, egg) && !eggHatched(tier, egg)
+
+    /** Opens a full egg: its cockatiel is now owned. Returns it, or null when the egg is not full or was opened before. */
+    fun hatchEgg(tier: Int, egg: Int): Skin? {
+        if (!eggPending(tier, egg)) return null
         val skin = Worlds.of(tier).eggs[egg].skin
         owned += skin.id; hatched += "$tier-$egg"; save()
         return skin
@@ -137,7 +147,10 @@ class Progress(dir: File) {
         unlocked = true; Accessories.showAll = true; publish(); save()
     }
     /** Adds an accessory to the player's wardrobe. */
-    fun giveAcc(id: Int) { accOwned += id; save() }
+    fun giveAcc(id: Int) { accOwned += id; giftsPending -= id; save() }
+    fun addPendingGift(id: Int) { if (id !in accOwned) { giftsPending += id; save() } }
+    fun hasPendingGift(id: Int) = id in giftsPending && id !in accOwned
+    fun pendingGifts(): List<Int> = giftsPending.filter { it !in accOwned }
     /** How many accessories the player has. */
     fun accCount() = accOwned.size
     /** A copy of what this cockatiel wears (head, face, neck, wing). */
@@ -170,12 +183,12 @@ class Progress(dir: File) {
     /** Saves the first world the player starts in (1 to 10). */
     fun setStartTier(t: Int) { startTier = t.coerceIn(1, Tier.COUNT); save() }
     /** Deletes all progress and goes back to the first start. */
-    fun reset() { seeds.clear(); owned.clear(); owned += Skins.DEFAULT; hatched.clear(); selectedSkin = Skins.DEFAULT; startTier = 1; answered = 0; correct = 0; accOwned.clear(); outfits.clear(); unlocked = false; Accessories.showAll = false; publish(); save() }
+    fun reset() { seeds.clear(); owned.clear(); owned += Skins.DEFAULT; hatched.clear(); selectedSkin = Skins.DEFAULT; startTier = 1; answered = 0; correct = 0; accOwned.clear(); giftsPending.clear(); outfits.clear(); unlocked = false; Accessories.showAll = false; publish(); save() }
 
     /** Writes all saved values as one JSON text. */
     private fun toJson(): String {
         val o = JSONObject()
-        o.put("theme", theme).put("language", language).put("showSolutions", showSolutions).put("startTier", startTier).put("autoUpdate", autoUpdate).put("muted", muted).put("leftHanded", leftHanded).put("indirectHelp", indirectHelp).put("hapticLevel", haptics).put("uiSize", uiSize).put("unlocked", unlocked).put("male", male).put("acc", JSONArray(accOwned.toList())).put("outfit", JSONObject().also { j -> outfits.forEach { (k, v) -> if (v.any { it != 0 }) j.put(k, JSONArray(v.toList())) } }).put("lastCheck", lastCheck)
+        o.put("theme", theme).put("language", language).put("showSolutions", showSolutions).put("startTier", startTier).put("autoUpdate", autoUpdate).put("muted", muted).put("leftHanded", leftHanded).put("indirectHelp", indirectHelp).put("hapticLevel", haptics).put("uiSize", uiSize).put("unlocked", unlocked).put("male", male).put("acc", JSONArray(accOwned.toList())).put("giftsPending", JSONArray(giftsPending.toList())).put("outfit", JSONObject().also { j -> outfits.forEach { (k, v) -> if (v.any { it != 0 }) j.put(k, JSONArray(v.toList())) } }).put("lastCheck", lastCheck)
         o.put("answered", answered).put("correct", correct)
         o.put("skins", JSONArray(owned.toList())).put("hatched", JSONArray(hatched.toList())).put("selected", selectedSkin)
         o.put("seeds", JSONObject(seeds as Map<*, *>))
@@ -192,6 +205,7 @@ class Progress(dir: File) {
                 answered = o.optInt("answered", 0); correct = o.optInt("correct", 0)
                 o.optJSONArray("skins")?.let { a -> for (i in 0 until a.length()) owned += a.getString(i) }
                 o.optJSONArray("acc")?.let { a -> for (i in 0 until a.length()) a.getInt(i).takeIf { Accessories.get(it) != null }?.let { accOwned += it } }
+                o.optJSONArray("giftsPending")?.let { a -> for (i in 0 until a.length()) a.getInt(i).takeIf { Accessories.get(it) != null }?.let { giftsPending += it } }
                 Look.male = male
                 o.optJSONArray("hatched")?.let { a -> for (i in 0 until a.length()) hatched += a.getString(i) }
                 selectedSkin = o.optString("selected", Skins.DEFAULT).takeIf { it in owned } ?: Skins.DEFAULT

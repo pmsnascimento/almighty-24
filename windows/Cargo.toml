@@ -1,6 +1,6 @@
 [package]
 name = "almighty24"
-version = "1.0.11"
+version = "1.0.12"
 edition = "2021"
 license-file = "../LICENSE"
 description = "Almighty 24 for Windows"

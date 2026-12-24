@@ -9,8 +9,18 @@ impl App {
     pub fn force_win(&mut self, hatch: bool) {
         let skin = self.content.skins[3].clone();
         let now = self.now;
-        if let Some(pl) = &mut self.play { pl.won = true; pl.won_at = now - if hatch { 2.5 } else { 0.0 }; pl.mood = Mood::Cheer; pl.reward = if hatch { Some(skin) } else { None }; pl.taps = 5; pl.taps_need = 5; pl.hatch_at = now - 2.0; }
+        if let Some(pl) = &mut self.play { pl.won = true; pl.won_at = now - if hatch { 9.0 } else { 0.0 }; pl.mood = Mood::Cheer; pl.reward = if hatch { Some(skin) } else { None }; pl.taps = 5; pl.taps_need = 5; pl.hatch_at = now - 2.0; }
     }
+    /// For the tests only: shows the win screen of a game with a full egg, `age` seconds after the win.
+    #[doc(hidden)]
+    pub fn force_win_age(&mut self, age: f32) {
+        self.force_win(true);
+        let now = self.now;
+        if let Some(pl) = &mut self.play { pl.won_at = now - age; pl.taps = 0; pl.taps_need = 6; pl.hatch_at = -10.0; }
+    }
+    /// For the tests only: true while the egg of the levels list is being opened.
+    #[doc(hidden)]
+    pub fn egg_overlay_open(&self) -> bool { self.egg_ov.is_some() }
     /// For the picture tests only: shows the present from the times table, with some taps done or already open.
     #[doc(hidden)]
     pub fn force_gift(&mut self, id: u8, wrap: usize, taps: u32, open_at: f32) {
@@ -20,7 +30,7 @@ impl App {
     #[doc(hidden)]
     pub fn test_act(&mut self, what: &str) {
         if let Some(id) = what.strip_prefix("wear:") { self.act(Do::WearAcc(id.parse().unwrap())); return; }
-        match what { "tap_egg" => self.act(Do::TapEgg), "choose" => self.act(Do::ChooseMascot), "repeat" => self.act(Do::Repeat), "help" => self.apply_help(), _ => {} }
+        match what { "tap_egg" => self.act(Do::TapEgg), "open_egg" => { if let Screen::Egg(t, e) = self.screen.clone() { self.act(Do::OpenEgg(t, e)); } }, "close_egg" => self.act(Do::CloseEgg), "choose" => self.act(Do::ChooseMascot), "repeat" => self.act(Do::Repeat), "help" => self.apply_help(), _ => {} }
     }
     /// For the picture tests only: the parents menu with the question already answered.
     #[doc(hidden)]

@@ -9,7 +9,7 @@ fn app(name: &str) -> App {
     almighty24::ui::acc::set_today(Some(plain_day()));
     let dir = std::env::temp_dir().join(format!("a24-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
-    App::new(&dir, false, "pt", "1.0.11").expect("fonts")
+    App::new(&dir, false, "pt", "1.0.12").expect("fonts")
 }
 
 fn shot(app: &mut App, name: &str, t: f32) { shot_at(app, name, t, 520, 900); }
@@ -407,4 +407,58 @@ fn effects_behind_the_cockatiel_are_drawn() {
     shot(&mut a, "behind-rainbow", 5.0);
     a.progress.wear(&skin, 167);
     shot(&mut a, "behind-sun", 5.0);
+}
+
+#[test]
+fn egg_waits_for_the_celebration_and_stays_closed_until_opened() {
+    use almighty24::chirps::Kind;
+    let mut a = app("egg-wait");
+    a.progress.give_skin("cinzenta");
+    a.show(Screen::Play { tier: 1, level: 6, seed: 7 });
+    // Right after the win she celebrates: tapping where the egg will be does nothing yet.
+    shot(&mut a, "egg-wait-start", 400.0);
+    a.force_win_age(0.5);
+    shot(&mut a, "egg-wait-celebrate", 400.1);
+    while a.take_sound().is_some() {}
+    a.test_act("tap_egg");
+    assert!(a.take_sound().map(|s| s.0) != Some(Kind::Crack));
+    // After the celebration the egg is there and the taps count.
+    shot(&mut a, "egg-wait-mid", 400.1);
+    a.force_win_age(7.0);
+    shot(&mut a, "egg-wait-egg", 400.1);
+    a.test_act("tap_egg");
+    assert_eq!(a.take_sound().map(|s| s.0), Some(Kind::Crack));
+}
+
+#[test]
+fn a_full_egg_can_be_opened_from_the_levels_list() {
+    let mut a = app("egg-list");
+    for l in 1..=6 { a.progress.finish_level(1, l, 3); }
+    let c = almighty24::content::Content::base();
+    // Full but never opened: closed, unlocked, and the cockatiel is not owned yet.
+    assert!(a.progress.egg_pending(&c, 1, 0));
+    assert!(!a.progress.owns("cinzenta"));
+    a.show(Screen::Egg(1, 0));
+    shot(&mut a, "egg-list-closed", 410.0);
+    a.test_act("open_egg");
+    assert!(a.egg_overlay_open());
+    shot(&mut a, "egg-list-tap", 411.0);
+    for _ in 0..12 { a.test_act("tap_egg"); }
+    assert!(a.progress.egg_hatched(1, 0) && a.progress.owns("cinzenta") && !a.progress.egg_pending(&c, 1, 0));
+    shot(&mut a, "egg-list-hatched", 413.0);
+    a.test_act("choose");
+    assert_eq!(a.progress.selected_skin, "cinzenta");
+    a.test_act("close_egg");
+    assert!(!a.egg_overlay_open());
+}
+
+#[test]
+fn a_present_that_was_not_opened_waits_in_the_list() {
+    let mut a = app("gift-list");
+    a.progress.add_pending_gift(5);
+    assert!(a.progress.has_pending_gift(5) && !a.progress.owns_acc(5));
+    a.show(Screen::Wardrobe);
+    shot(&mut a, "gift-list-wrapped", 420.0);
+    a.progress.give_acc(5);
+    assert!(!a.progress.has_pending_gift(5) && a.progress.owns_acc(5));
 }
