@@ -13,8 +13,8 @@ android {
         applicationId = "app.almighty.game24"
         minSdk = 26
         targetSdk = 36
-        versionCode = 28
-        versionName = "1.0.12"
+        versionCode = 29
+        versionName = "1.0.13"
     }
 
     // Two builds of the same game. "direct" is the APK from GitHub Releases: it checks for new versions itself.

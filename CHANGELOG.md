@@ -2,6 +2,18 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.13
+
+**Português**
+- **Todas as categorias de falas ao mesmo nível:** cada momento do jogo (início, jogadas, vitória, dicas, desfazer, tabuada, conversa e outros) tem agora pelo menos 143 peças de frase, em português e em inglês. Foram acrescentadas cerca de 1000 falas por língua, com mais humor e dicas de matemática verificadas.
+- Revisão do português de Portugal: expressões como "Que beleza" e "lindo de ver" foram trocadas por outras mais naturais.
+- Novo teste que garante o mesmo número mínimo de peças em todas as categorias.
+
+**English**
+- **All speech categories at the same level:** every moment of the game (start, moves, win, hints, undo, times tables, chat and more) now has at least 143 sentence parts, in Portuguese and English. About 1000 new lines per language were added, with more humour and checked maths tips.
+- Portuguese (Portugal) review: expressions such as "Que beleza" and "lindo de ver" were replaced with more natural ones.
+- New test that keeps the same minimum number of parts in every category.
+
 ## 1.0.12
 
 **Português**

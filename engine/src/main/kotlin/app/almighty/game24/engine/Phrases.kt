@@ -50,7 +50,7 @@ class Phrases(private val lang: String, private val rnd: Random = Random.Default
 
     companion object {
         private val MASCULINE = listOf(
-            "orgulhosa" to "orgulhoso", "curiosa" to "curioso", "Pronta para" to "Pronto para", "toda contente" to "todo contente",
+            "orgulhosa" to "orgulhoso", "curiosa" to "curioso", "Pronta para" to "Pronto para", "estou pronta" to "estou pronto", "toda contente" to "todo contente",
             "A caturra mais feliz" to "O caturro mais feliz", "Até a caturra" to "Até o caturro",
         )
 
@@ -59,7 +59,7 @@ class Phrases(private val lang: String, private val rnd: Random = Random.Default
 
         private val PT_BASE: Map<Cat, Pack> = mapOf(
             Cat.Start to Pack(
-                listOf("Olá!", "Boas!", "Piu piu!", "Cá estás tu!", "Que bom ver-te!", "Já cheguei!", "Asinhas prontas!", "Chegou a hora!", "Aqui estou eu!", "Pronta para brincar!", "Que dia lindo para jogar!", "Ora viva!", "Chegaste mesmo a tempo!", "Mãos à obra!", "Toca a brincar!", "Hoje vai ser bom!", "Venha daí!"),
+                listOf("Olá!", "Boas!", "Piu piu!", "Cá estás tu!", "Que bom ver-te!", "Já cheguei!", "Asinhas prontas!", "Chegou a hora!", "Aqui estou eu!", "Pronta para brincar!", "Que dia bonito para jogar!", "Ora viva!", "Chegaste mesmo a tempo!", "Mãos à obra!", "Toca a brincar!", "Hoje vai ser bom!", "Venha daí!"),
                 listOf("Tens quatro cartas à tua frente.", "Faz 24 com todas elas.", "O 24 anda escondido por aqui.", "Cada carta só se usa uma vez.", "Podes somar, subtrair, multiplicar e dividir.", "Há sempre um caminho para o 24.", "Os números estão de bom humor.", "Vou ficar aqui no poleiro a ver.", "Esta é daquelas boas.", "Já viste as cartas?", "Junta duas cartas de cada vez.", "Pensa com calma.", "Há mais do que uma maneira de lá chegar.", "Os números gostam de brincar às escondidas.", "Cada tentativa é uma descoberta.", "Experimenta as contas que quiseres.", "Começa pela carta que mais gostares.", "Este 24 vai ser fácil de achar.", "O segredo está em tentar."),
                 listOf("Eu fico a ver.", "Ao teu ritmo.", "Tu consegues.", "Diverte-te!", "Boa sorte!", "Conta comigo.", "Estou aqui ao teu lado.", "Quando quiseres.", "Começa por onde te apetecer.", "Piu!", "Vai correr tudo bem.", "Estou a torcer por ti.", "Depois conta-me como foi.", "Se precisares, há uma ajudinha.", "Devagar se vai ao longe.", "Vai ser giro.", "Toca a pensar!", "Mexe nas cartas à vontade.", "A resposta é toda tua.")
             ),
@@ -243,7 +243,7 @@ class Phrases(private val lang: String, private val rnd: Random = Random.Default
             return all
         }
 
-        val PT: Map<Cat, Pack> = join(PT_BASE, PhrasesMore.PT, PhrasesMore2.PT, PhrasesMore3.PT)
-        val EN: Map<Cat, Pack> = join(EN_BASE, PhrasesMore.EN, PhrasesMore2.EN, PhrasesMore3.EN)
+        val PT: Map<Cat, Pack> = join(PT_BASE, PhrasesMore.PT, PhrasesMore2.PT, PhrasesMore3.PT, PhrasesMore4.PT, PhrasesMore5.PT, PhrasesMore6.PT)
+        val EN: Map<Cat, Pack> = join(EN_BASE, PhrasesMore.EN, PhrasesMore2.EN, PhrasesMore3.EN, PhrasesMore4.EN, PhrasesMore5.EN, PhrasesMore6.EN)
     }
 }

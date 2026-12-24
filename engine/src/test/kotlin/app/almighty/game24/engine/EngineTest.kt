@@ -387,4 +387,14 @@ class ChirpsTest {
         assertEquals(listOf(30, 0), Chirps.buzzScaled(intArrayOf(10, 0), 1).toList())
         assertEquals(9, Chirps.BUZZ_FINISH.size)
     }
+
+    /** Every category has the same number of parts, in both languages, so no moment of the game runs out of lines first. */
+    @Test fun everyCategoryHasAtLeast143Parts() {
+        for ((name, map) in listOf("pt" to Phrases.PT, "en" to Phrases.EN)) {
+            for (c in Cat.entries) {
+                val p = map.getValue(c)
+                assertTrue(p.openers.size + p.middles.size + p.closers.size >= 143, "$name $c has too few parts")
+            }
+        }
+    }
 }

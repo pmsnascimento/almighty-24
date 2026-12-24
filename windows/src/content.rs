@@ -210,8 +210,8 @@ impl Content {
 }
 
 /// The words a girl cockatiel says about herself, in their boy form (European Portuguese).
-const MASCULINE: [(&str, &str); 6] = [
-    ("orgulhosa", "orgulhoso"), ("curiosa", "curioso"), ("Pronta para", "Pronto para"), ("toda contente", "todo contente"),
+const MASCULINE: [(&str, &str); 7] = [
+    ("orgulhosa", "orgulhoso"), ("curiosa", "curioso"), ("Pronta para", "Pronto para"), ("estou pronta", "estou pronto"), ("toda contente", "todo contente"),
     ("A caturra mais feliz", "O caturro mais feliz"), ("Até a caturra", "Até o caturro"),
 ];
 

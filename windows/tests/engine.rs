@@ -488,3 +488,14 @@ fn buzz_levels_match_the_android_app() {
     assert_eq!(buzz_scaled(&[10, 0], 1), vec![30, 0]);
     assert_eq!(BUZZ_FINISH.len(), 9);
 }
+
+#[test]
+fn every_category_has_at_least_143_parts_in_both_languages() {
+    let b = base();
+    for lang in ["pt", "en"] {
+        for (cat, v) in b["phrases"][lang].as_object().unwrap() {
+            let n: usize = ["openers", "middles", "closers"].iter().map(|k| v[*k].as_array().map_or(0, |a| a.len())).sum();
+            assert!(n >= 143, "{lang} {cat} has {n} parts");
+        }
+    }
+}

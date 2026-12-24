@@ -85,3 +85,6 @@ Ads, accounts, leaderboards, purchases, spoken voice, a report form, telemetry, 
 ## Speech timing and context
 - A line stays on screen `4.5 s + 0.09 s per character`, between 5.5 and 11 s. After a line, remarks about a move wait 7 s, and thoughts or hints come after 14 to 22 s of silence. A chirp always goes with a line.
 - Category `Again` ("again") holds the lines said after undo or restart, so start lines are never said in the middle of a game.
+
+## Size of the speech lists
+- Every category has at least 143 parts (openers, middles and closers together) in Portuguese and English. Categories with a single list (idea, Tabuada chat, Tabuada hint) have at least 143 lines. A test in both suites keeps this. New lines must fit a bubble (checked by the bubble-fit test) and must make sense where the category is used.
