@@ -53,25 +53,25 @@ Uma caturrinha simpática joga contigo. Ela fica contente quando acertas, anima-
 
 ## Tabuada
 
-Gostas de contas? Treina a **tabuada** num jogo sem fim, sem sementes, sem ajuda e sem pressa. A caturrinha sabe que é outro jogo e fala das tabuadas, com muitas frases diferentes. Há também frases com humor, elogios, palavras de ânimo e dicas indiretas (por exemplo, truques da tabuada), nos dois jogos. De 10 em 10 respostas certas há uma festa. Com 10 a 20 respostas certas seguidas aparece um **presente**: toca nele (3 a 6 vezes) para o desembrulhar. O papel é feito na hora, com cores, riscas, bolinhas, quadrados ou losangos ao acaso, por isso nunca há dois presentes iguais. O presente abre em **ecrã inteiro** e não tem cruz para fechar: há duas escolhas, **Continuar** (o adereço fica no guarda-roupa) ou **Usar já** (a caturrinha veste-o logo; se já tinha outro adereço no mesmo sítio, o novo fica no lugar do anterior). Os ovos funcionam da mesma maneira: ao nascer, escolhe-se **Usar já como mascote** ou **Seguinte**.
+Gostas de contas? Treina a **tabuada** num jogo sem fim, sem sementes, sem ajuda e sem pressa. A caturrinha sabe que é outro jogo e fala das tabuadas, com muitas frases diferentes. Há também frases com humor, elogios, palavras de ânimo e dicas indiretas (por exemplo, truques da tabuada), nos dois jogos. De 10 em 10 respostas certas há uma festa. Com 10 a 20 respostas certas seguidas aparece um **presente**: toca nele (5 a 12 vezes, à sorte) para o desembrulhar. O papel é feito na hora, com cores, riscas, bolinhas, quadrados ou losangos ao acaso, por isso nunca há dois presentes iguais. O presente abre em **ecrã inteiro** e não tem cruz para fechar: há duas escolhas, **Continuar** (o adereço fica no guarda-roupa) ou **Usar já** (a caturrinha veste-o logo; se já tinha outro adereço no mesmo sítio, o novo fica no lugar do anterior). Os ovos funcionam da mesma maneira: ao nascer, escolhe-se **Usar já como mascote** ou **Seguinte**.
 
 <p align="center">
 <img src="docs/screenshots/android-tabuada.png" width="200" alt="Tabuada">
 <img src="docs/screenshots/windows-gift.png" width="200" alt="Presente">
 </p>
 
-## Guarda-roupa
+## Adereços
 
-Há **186 acessórios** (chapéus, óculos, laços, colares, lápis, régua, livro e muito mais) e cada um se ganha num presente. Alguns só aparecem na época certa (Natal, Carnaval, Páscoa, Halloween, Santos Populares e mais), cerca de um mês antes da data, num botão **Especial** do Guarda-roupa, e as prendas dessa altura vêm embrulhadas com o papel da época. No **Guarda-roupa** (o ícone do cabide no início) cada caturrinha veste o que quiser: uma coisa na cabeça, uma na cara, uma ao pescoço e uma na asa. **Desliza o dedo para o lado** para trocar de caturrinha ou caturrinho (uns pontos mostram em qual estás). De vez em quando ela espreita para o lado, pia e sugere que deslizes. Vestir, tirar e desembrulhar fazem só um ruído suave, sem pios.
+Há **186 adereços** (chapéus, óculos, laços, colares, lápis, régua, livro e muito mais) e cada um se ganha num presente. Alguns só aparecem na época certa (Natal, Carnaval, Páscoa, Halloween, Santos Populares e mais), cerca de um mês antes da data, num botão **Especial** do Adereços, e as prendas dessa altura vêm embrulhadas com o papel da época. No **Adereços** (o ícone do cabide no início) cada caturrinha veste o que quiser: uma coisa na cabeça, uma na cara, uma ao pescoço e uma na asa. **Desliza o dedo para o lado** para trocar de caturrinha ou caturrinho (uns pontos mostram em qual estás). De vez em quando ela espreita para o lado, pia e sugere que deslizes. Vestir, tirar e desembrulhar fazem só um ruído suave, sem pios.
 
 <p align="center">
-<img src="docs/screenshots/android-wardrobe.png" width="200" alt="Guarda-roupa">
+<img src="docs/screenshots/android-wardrobe.png" width="200" alt="Adereços">
 <img src="docs/screenshots/windows-wardrobe.png" width="200" alt="Deslizar para trocar de caturrinha ou caturrinho">
 <img src="docs/screenshots/android-dressed.png" width="200" alt="Caturrinhas e caturrinhos vestidos">
 </p>
-<p align="center"><img src="docs/screenshots/android-accessories.png" width="600" alt="Os 186 acessórios"></p>
+<p align="center"><img src="docs/screenshots/android-accessories.png" width="600" alt="Os 186 adereços"></p>
 
-<p align="center"><img src="docs/screenshots/android-special.png" width="200" alt="O botão Especial do Guarda-roupa"> <img src="docs/screenshots/windows-special.png" width="200" alt="Special button in the Wardrobe"></p>
+<p align="center"><img src="docs/screenshots/android-special.png" width="200" alt="O botão Especial dos Adereços"> <img src="docs/screenshots/windows-special.png" width="200" alt="Special button in the Wardrobe"></p>
 
 ### A caturrinha comenta tudo o que vestes
 
@@ -102,7 +102,7 @@ Os pios, os cantos e as festas são sons de passarinho criados na hora (12 tipos
 
 ## Tablet e ecrã largo
 
-Quando o ecrã é largo (um tablet deitado, uma janela larga no Windows ou no navegador), a caturrinha fica **grande de um lado** e o jogo e os menus **do outro**. Nos jogos, é ao lado dela que aparecem as frases. Em Definições escolhe-se a **mão com que se joga**: com a direita (por defeito) os menus ficam à direita e a caturrinha à esquerda; com a esquerda, ao contrário. O **Tamanho** (pequeno a enorme) ajusta tudo a ecrãs de densidades diferentes. Num ecrã baixo, a caturrinha encolhe e já não fica por cima dos botões. O Guarda-roupa fica ao centro, sem lado.
+Quando o ecrã é largo (um tablet deitado, uma janela larga no Windows ou no navegador), a caturrinha fica **grande de um lado** e o jogo e os menus **do outro**. Nos jogos, é ao lado dela que aparecem as frases. Em Definições escolhe-se a **mão com que se joga**: com a direita (por defeito) os menus ficam à direita e a caturrinha à esquerda; com a esquerda, ao contrário. O **Tamanho** (pequeno a enorme) ajusta tudo a ecrãs de densidades diferentes. Num ecrã baixo, a caturrinha encolhe e já não fica por cima dos botões. O Adereços fica ao centro, sem lado.
 
 <p align="center">
 <img src="docs/screenshots/tablet-home.png" width="330" alt="Tablet: início">
@@ -112,7 +112,7 @@ Quando o ecrã é largo (um tablet deitado, uma janela larga no Windows ou no na
 
 ## Definições e temas
 
-Tema automático, claro, escuro e AMOLED. Língua automática, Português (Portugal) ou inglês. Caturrinha ou caturrinho. **Dicas leves da caturrinha** (ligadas ou desligadas). **Vibração com os sons** (telemóvel). **Mão com que se joga** (direita ou esquerda) e **Tamanho** (pequeno, normal, grande ou enorme). Procurar versões novas ligado ou desligado.
+Tema automático, claro, escuro e AMOLED. Língua automática, Português (Portugal) ou inglês. Caturrinha ou caturrinho. **Dicas leves da caturrinha** (ligadas ou desligadas). **Vibração** (desligada, baixa, média ou alta, no telemóvel). **Mão com que se joga** (direita ou esquerda) e **Tamanho** (pequeno, normal, grande ou enorme). Procurar versões novas ligado ou desligado.
 
 <p align="center">
 <img src="docs/screenshots/android-home-dark.png" width="200" alt="Tema escuro">
@@ -177,9 +177,9 @@ A card game that makes maths fun! You get **four number cards** and you must rea
 
 ### Times table
 
-Like sums? Practise the **times table** in an endless game with no seeds, no help and no rush. The cockatiel knows it is a different game and talks about the tables, with many different phrases. There are also jokes, praise, cheering and indirect hints (for example times table tricks) in both games. Every 10 right answers there is a party. After 10 to 20 right answers in a row a **present** appears: tap it (3 to 6 times) to unwrap it. The paper is made on the spot, with random colours, stripes, dots, checks or diamonds, so no two presents look the same. The present opens **full screen** and has no cross to close it: there are two choices, **Keep going** (the accessory goes to the wardrobe) or **Use it now** (the cockatiel puts it on at once; if she already wears something in the same place, the new one replaces it). Eggs work the same way: when one hatches, choose **Use now as mascot** or **Next**.
+Like sums? Practise the **times table** in an endless game with no seeds, no help and no rush. The cockatiel knows it is a different game and talks about the tables, with many different phrases. There are also jokes, praise, cheering and indirect hints (for example times table tricks) in both games. Every 10 right answers there is a party. After 10 to 20 right answers in a row a **present** appears: tap it (5 to 12 times, random) to unwrap it. The paper is made on the spot, with random colours, stripes, dots, checks or diamonds, so no two presents look the same. The present opens **full screen** and has no cross to close it: there are two choices, **Keep going** (the accessory goes to the wardrobe) or **Use it now** (the cockatiel puts it on at once; if she already wears something in the same place, the new one replaces it). Eggs work the same way: when one hatches, choose **Use now as mascot** or **Next**.
 
-### Wardrobe
+### Accessories
 
 There are **186 accessories** (hats, glasses, bows, necklaces, a pencil, a ruler, a book and much more), and each one is won in a present. Some only show up at the right time of year (Christmas, Carnival, Easter, Halloween, Saints' Festivals and more), about a month before the date, in a **Special** button in the Wardrobe, and the presents of that time come wrapped in paper for the season. In the **Wardrobe** (the hanger icon on the home screen) each cockatiel wears what you like: one thing on the head, one on the face, one on the neck and one on the wing. **Swipe sideways** to change the cockatiel (dots show which one you are on). From time to time she peeks to the side, chirps and suggests the swipe. Wearing, removing and unwrapping make only a soft rustle, no chirps.
 
@@ -216,7 +216,7 @@ When the screen is wide (a tablet on its side, a wide window on Windows or in th
 
 ### Settings and themes
 
-Automatic, light, dark and AMOLED themes. Language: automatic, European Portuguese or English. Girl or boy cockatiel. **Gentle hints from the cockatiel** (on or off). **Vibration with the sounds** (phones). **Hand used to play** (right or left) and **Size** (small, normal, large or huge). Check for new versions on or off.
+Automatic, light, dark and AMOLED themes. Language: automatic, European Portuguese or English. Girl or boy cockatiel. **Gentle hints from the cockatiel** (on or off). **Vibration** (off, low, medium or high, on phones). **Hand used to play** (right or left) and **Size** (small, normal, large or huge). Check for new versions on or off.
 
 ### For parents
 

@@ -240,6 +240,10 @@ impl App {
             self.btn(&b, x0 + 32.0, y, cw - 64.0, 0, Do::Next);
             y += 68.0;
         }
+        // Always possible, with or without all the seeds: play the same game again.
+        let b = self.tr("repeat");
+        self.btn(&b, x0 + 32.0, y, cw - 64.0, if (pl.level >= 1 && pl.level < world_games) || pl.level == 0 { 1 } else { 0 }, Do::Repeat);
+        y += 68.0;
         let b = self.tr("home");
         self.btn(&b, x0 + 32.0, y, cw - 64.0, 1, Do::Back);
         self.play = Some(pl);
@@ -274,6 +278,7 @@ impl App {
         let (a, op) = (pl.sel_a, pl.sel_op);
         let mut cat: Option<Cat> = None;
         let mut mini = false;
+        let mut tick = false;
         let mut won_reward = None;
         if let (Some(a), Some(opi)) = (a, op) {
             if a != i {
@@ -286,12 +291,13 @@ impl App {
                         } else { pl.mood = Mood::Curious; cat = Some(Cat::End); }
                     } else {
                         let atoms: Vec<_> = pl.game.cards().iter().flatten().cloned().collect();
-                        if solver::is_solvable(&atoms) { pl.mood = Mood::Good; pl.anim.hop_now(now); if self.rng.below(100) < 45 { cat = Some(Cat::Good); } else { pl.last_input = now; if self.rng.below(100) < 35 { mini = true; } } } else { pl.mood = Mood::Curious; if self.rng.below(100) < 65 { cat = Some(Cat::Curious); } else { pl.last_input = now; } }
+                        if solver::is_solvable(&atoms) { pl.mood = Mood::Good; tick = true; pl.anim.hop_now(now); if self.rng.below(100) < 45 { cat = Some(Cat::Good); } else { pl.last_input = now; if self.rng.below(100) < 35 { mini = true; } } } else { pl.mood = Mood::Curious; if self.rng.below(100) < 65 { cat = Some(Cat::Curious); } else { pl.last_input = now; } }
                     }
                 }
                 pl.sel_a = None; pl.sel_op = None;
             } else { pl.sel_a = None; pl.sel_op = None; }
         } else { pl.sel_a = if a == Some(i) { None } else { Some(i) }; pl.sel_op = None; }
+        if tick { self.buzz(&crate::chirps::BUZZ_TICK); }
         let mut reward = None;
         if let Some((t, l, n)) = won_reward { self.progress.finish_level(t, l, n); reward = self.progress.claim_egg(&self.content, t, l); }
         if let Some(c) = cat { let s = self.say(c, ""); if let Some(pl) = &mut self.play { pl.say = s; if reward.is_some() { pl.taps = 0; pl.taps_need = 5 + self.rng.below(8) as u32; pl.tap_at = -10.0; pl.hatch_at = -10.0; pl.peeped = false; pl.chosen_at = -10.0; } pl.reward = reward; } }

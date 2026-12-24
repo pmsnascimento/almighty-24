@@ -158,8 +158,8 @@ impl App {
             // Vibration only exists in the browser version (phones); Windows has none.
             let t = self.tr("setting_haptics");
             self.label(&t, ix, zy, 18.0, true, c.text, Align::Left);
-            let labels = vec![self.tr("off"), self.tr("on")];
-            let vh = self.choice(ix, zy + 20.0, iw, &labels, self.progress.haptics as usize, 4, &|i| Do::Haptics(i == 1));
+            let labels = vec![self.tr("off"), self.tr("buzz_low"), self.tr("buzz_mid"), self.tr("buzz_high")];
+            let vh = self.choice(ix, zy + 20.0, iw, &labels, self.progress.haptics as usize, 4, &|i| Do::Haptics(i as u8));
             zy += 20.0 + vh + 28.0;
         }
         let t = self.tr("setting_size");

@@ -13,11 +13,11 @@ Faz 24 com quatro cartas! Um jogo de contas para crianças, com uma caturrinha s
 - Sementes para ganhar e ovos para chocar: cada ovo é um mistério que se abre com toques.
 - 23 caturrinhas e caturrinhos de cores diferentes para coleccionar.
 - Tabuada sem fim, com presentes para desembrulhar.
-- 186 acessórios para vestir no Guarda-roupa: chapéus, óculos, laços, colares, lápis, régua e muito mais.
+- 186 adereços para vestir: chapéus, óculos, laços, colares, lápis, régua e muito mais.
 - Sem anúncios, sem contas e sem recolha de dados. Não usa a internet.
 
 **Novidades desta versão**
-Muitos mais acessórios, presentes para desembrulhar na Tabuada, Guarda-roupa para cada caturrinha e textos revistos.
+Muitos mais adereços, presentes para desembrulhar na Tabuada, adereços para cada caturrinha e textos revistos.
 
 **Palavras-chave:** 24, contas, tabuada, crianças, caturrinha, matemática, puzzle
 

@@ -20,8 +20,8 @@ import java.util.concurrent.Executors
  */
 object Sounds {
     @Volatile var muted = false
-    /** Vibration that follows each sound (a setting). Off when muted: a quiet phone stays quiet. */
-    @Volatile var haptics = true
+    /** Vibration level (a setting): 0 off, 1 low, 2 medium, 3 high. It is independent of the sound being muted. */
+    @Volatile var haptics = 2
     private var vibrator: Vibrator? = null
     @Volatile private var away = false
     private val worker = Executors.newSingleThreadExecutor { r -> Thread(r, "sounds").apply { isDaemon = true } }
@@ -50,8 +50,9 @@ object Sounds {
     }
 
     /** Makes the phone vibrate with the strengths from [Chirps.haptic]: one value per 20 ms, merged when equal. */
-    private fun vibrate(steps: IntArray) {
+    private fun vibrate(raw: IntArray) {
         val v = vibrator ?: return
+        val steps = Chirps.buzzScaled(raw, haptics)
         if (steps.isEmpty()) return
         val times = ArrayList<Long>(); val amps = ArrayList<Int>()
         for (a in steps) { if (amps.isNotEmpty() && amps.last() == a) times[times.size - 1] = times.last() + 20 else { times += 20L; amps += a } }
@@ -74,8 +75,9 @@ object Sounds {
     }
 
     /** Plays a sound now, made from a new random seed. Does nothing when muted or when the app is away. */
-    fun play(kind: Kind, buzz: Boolean = true) {
-        if (muted || away) return
+    fun play(kind: Kind, buzz: Boolean = false) {
+        val buzzes = buzz && haptics > 0
+        if (away || (muted && !buzzes)) return
         val now = System.currentTimeMillis()
         val p = prio(kind)
         if (now < busyUntil && p < busyPrio) return
@@ -87,6 +89,7 @@ object Sounds {
                 busyUntil = System.currentTimeMillis() + pcm.size * 1000L / Chirps.RATE
                 busyPrio = p
                 track?.let { it.stop(); it.release() }
+                if (muted) { if (buzzes) vibrate(Chirps.haptic(pcm, kind)); return@runCatching }
                 val t = AudioTrack.Builder()
                     .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
                     .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(Chirps.RATE).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
@@ -96,13 +99,13 @@ object Sounds {
                 t.play()
                 track = t
                 // The buzz starts at the same moment as the sound and follows its loudness.
-                if (buzz && haptics) vibrate(Chirps.haptic(pcm, kind)) else vibrator?.cancel()
+                if (buzzes) vibrate(Chirps.haptic(pcm, kind))
             }
         }
     }
 
     /** Plays one random sound from the list. */
-    private fun pick(vararg k: Kind, buzz: Boolean = true) = play(k.random(), buzz)
+    private fun pick(vararg k: Kind) = play(k.random())
 
     // What she says with her voice. Every time she speaks there is at least a small chirp.
     fun greet() = pick(Kind.Piu, Kind.Call, Kind.Peep, Kind.Whistle, Kind.Tweet)
@@ -116,17 +119,32 @@ object Sounds {
     fun think() = play(Kind.Peep)
 
     /** Sounds of things, not of the bird: an egg shell cracking and paper rustling. */
-    fun crack() = play(Kind.Crack)
+    fun crack() = play(Kind.Crack, buzz = true)
     /** Paper rustle for the wardrobe. */
     fun rustle() = play(Kind.Rustle)
     /** A call that asks the player to look at something. */
     fun hint() = pick(Kind.Piu, Kind.Call, Kind.Peep, Kind.Tweet)
     /** The long song for a won game. */
-    fun win() = play(Kind.Win)
+    fun win() { play(Kind.Win); finish() }
+
+    // Vibration for key moments. Taps on an egg or a present buzz together with their sound (see crack and giftRustle).
+    /** A small tap: a correct step in the game. */
+    fun tick() = buzzNow(Chirps.BUZZ_TICK)
+    /** A little longer: the 24 was reached, or a party starts. */
+    fun finish() = buzzNow(Chirps.BUZZ_FINISH)
+    /** Three taps: the egg or the present opens. */
+    fun triple() = buzzNow(Chirps.BUZZ_TRIPLE)
+    /** The rustle of a present being unwrapped, with a buzz that follows it. */
+    fun giftRustle() = play(Kind.Rustle, buzz = true)
+    /** The shell opens: the last crack, then three taps. */
+    fun hatched() { play(Kind.Crack); triple() }
+    /** The present opens: the big sound, then three taps. */
+    fun giftOpened() { play(Kind.Win); triple() }
+    private fun buzzNow(p: IntArray) { if (haptics > 0 && !away) worker.execute { runCatching { vibrate(p) } } }
     /** A joyful sound for a long run of right answers. */
     fun streak() = pick(Kind.Warble, Kind.Whistle, Kind.Happy, Kind.Cheer)
     /** A sound she makes alone when nobody touches the screen. */
-    fun idle() = pick(Kind.Piu, Kind.Peep, Kind.Tweet, Kind.Call, Kind.Whistle, Kind.Warble, Kind.Trill, Kind.Peep, buzz = false)
+    fun idle() = pick(Kind.Piu, Kind.Peep, Kind.Tweet, Kind.Call, Kind.Whistle, Kind.Warble, Kind.Trill, Kind.Peep)
 
     /** Strokes and touches. */
     fun pet() = pick(Kind.Pet, Kind.Pet, Kind.Soft, Kind.Peep)
@@ -157,7 +175,7 @@ object Sounds {
         if (k == Kind.Peep) return
         // Acts that show music notes always sing (they are only picked when singReady), so these sounds are rare.
         lastAct = System.currentTimeMillis()
-        play(k, buzz = false)
+        play(k)
     }
 
     /** Acts that make a sound on their own. */

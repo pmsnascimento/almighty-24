@@ -369,4 +369,22 @@ object Chirps {
             if (a < 35) 0 else a
         }
     }
+
+    // ---- Vibration patterns for key moments. One value per 20 ms, 0 = still, 255 = strongest. ----
+    /** A small tap: a correct step in the game. */
+    val BUZZ_TICK = intArrayOf(230, 230)
+    /** A little longer: the 24 was reached, or a party starts. */
+    val BUZZ_FINISH = IntArray(9) { 255 }
+    /** Three taps: the egg or the present opens and what is inside comes out. */
+    val BUZZ_TRIPLE = intArrayOf(255, 255, 255, 0, 0, 0, 255, 255, 255, 0, 0, 0, 255, 255, 255)
+
+    /** The vibration levels of the setting: off, low, medium, high. */
+    private val BUZZ_LEVELS = doubleArrayOf(0.0, 0.45, 0.75, 1.0)
+
+    /** Makes a pattern weaker for the chosen [level] (0 off, 1 low, 2 medium, 3 high). A step that is still felt never goes under 30. */
+    fun buzzScaled(steps: IntArray, level: Int): IntArray {
+        val k = BUZZ_LEVELS[level.coerceIn(0, 3)]
+        if (k == 0.0) return IntArray(0)
+        return IntArray(steps.size) { if (steps[it] == 0) 0 else Math.round(steps[it] * k).toInt().coerceIn(30, 255) }
+    }
 }

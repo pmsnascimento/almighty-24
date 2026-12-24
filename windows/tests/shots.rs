@@ -9,7 +9,7 @@ fn app(name: &str) -> App {
     almighty24::ui::acc::set_today(Some(plain_day()));
     let dir = std::env::temp_dir().join(format!("a24-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
-    App::new(&dir, false, "pt", "1.0.10").expect("fonts")
+    App::new(&dir, false, "pt", "1.0.11").expect("fonts")
 }
 
 fn shot(app: &mut App, name: &str, t: f32) { shot_at(app, name, t, 520, 900); }
@@ -76,6 +76,12 @@ fn taps_select_cards_and_open_dialogs() {
     shot(&mut a, "help-question", 2.0);
     a.force_win(false);
     shot(&mut a, "win", 3.0);
+    // The win screen always offers Repeat (next, repeat, home): it starts the same game again.
+    a.render(520, 900, 3.1);
+    assert!(a.tap_points().len() >= 3, "next, repeat and home on the win screen");
+    a.test_act("repeat");
+    assert!(!a.is_won(), "repeat starts a fresh game");
+    a.force_win(false);
     a.force_win(true);
     shot(&mut a, "hatch", 3.0);
     a.show(Screen::Home);

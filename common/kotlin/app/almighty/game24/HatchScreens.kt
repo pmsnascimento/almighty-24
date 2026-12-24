@@ -45,8 +45,7 @@ fun Hatch(skin: Skin, onOpen: () -> Unit, party: Int) {
                         .clickable(interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) {
                             taps++; tapAt = now.value
                             // The shell cracks. The bird does not chirp from inside the egg.
-                            if (taps >= need) { hatchAt = now.value; onOpen() }
-                            Sounds.crack()
+                            if (taps >= need) { hatchAt = now.value; onOpen(); Sounds.hatched() } else Sounds.crack()
                         },
                     crack = taps.toFloat() / need, time = now,
                 )

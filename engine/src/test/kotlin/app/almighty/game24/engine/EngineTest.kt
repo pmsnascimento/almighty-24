@@ -380,4 +380,11 @@ class ChirpsTest {
         }
         assertEquals(0, Chirps.haptic(Chirps.render(Chirps.Kind.Peep, 1), Chirps.Kind.Peep).size, "a peep does not buzz")
     }
+
+    @Test fun buzzLevelsMatchTheWindowsApp() {
+        assertEquals(listOf(0, 1035, 1719, 2295), (0..3).map { Chirps.buzzScaled(Chirps.BUZZ_TRIPLE, it).sum() })
+        assertEquals(listOf(104, 104), Chirps.buzzScaled(Chirps.BUZZ_TICK, 1).toList())
+        assertEquals(listOf(30, 0), Chirps.buzzScaled(intArrayOf(10, 0), 1).toList())
+        assertEquals(9, Chirps.BUZZ_FINISH.size)
+    }
 }

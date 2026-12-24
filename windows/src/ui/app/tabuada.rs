@@ -37,7 +37,7 @@ impl App {
             let pick = { let progress = &self.progress; acc::pick_gift(|a| progress.owns_acc(a), &mut self.rng, acc::today()) };
             if let Some(id) = pick {
                 let wrap = acc::wrap_for(id, &mut self.rng);
-                let need = 3 + self.rng.below(4) as u32;
+                let need = 5 + self.rng.below(8) as u32;
                 self.dialog = Dialog::Gift { id, wrap, taps: 0, need, tap_at: -10.0, open_at: -1.0 };
                 self.pick_sound(&[Kind::Happy, Kind::Trill, Kind::Cheer]);
             }
@@ -48,7 +48,7 @@ impl App {
         let bad = self.content.text(&lang, "tabuada_bad", &[&answer]);
         let party = if cat == Cat::TabMilestone { Some(self.rng.below(art::CELEBRATIONS as i64) as usize) } else { None };
         match cat {
-            Cat::TabMilestone => { self.sound(Kind::Win); self.tab_cue(&[Act::Twirl, Act::Dance, Act::Bounce, Act::Giggle]); }
+            Cat::TabMilestone => { self.sound(Kind::Win); self.buzz(&crate::chirps::BUZZ_FINISH); self.tab_cue(&[Act::Twirl, Act::Dance, Act::Bounce, Act::Giggle]); }
             Cat::TabStreak => { self.v_streak(); self.tab_cue(&[Act::Dance, Act::Bounce, Act::Twirl, Act::Wow, Act::Stars]); }
             Cat::TabChat => { self.v_tap(); self.tab_cue(&[Act::Wink, Act::Nod, Act::Smile, Act::Giggle, Act::Crest]); }
             Cat::TabGood => { if self.rng.below(100) < 55 { self.v_good(); } self.tab_cue(&[Act::Hop, Act::Bounce, Act::Nod, Act::Hearts, Act::Stars, Act::Wink, Act::Giggle, Act::Dance, Act::Smile]); }

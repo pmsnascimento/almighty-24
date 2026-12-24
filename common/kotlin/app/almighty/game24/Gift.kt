@@ -216,7 +216,7 @@ fun DrawScope.drawRays(cx: Float, cy: Float, r: Float, t: Float, alpha: Float) {
 }
 
 /**
- * The present from the times table. The player taps it a few times (3 to 6) to unwrap it: it shakes, the bow comes undone,
+ * The present from the times table. The player taps it a few times (5 to 12) to unwrap it: it shakes, the bow comes undone,
  * then the lid flies off in a burst of paper and the accessory rises out of the box. It cannot be closed before it is open.
  */
 @Composable
@@ -246,7 +246,7 @@ fun GiftDialog(id: Int, wrap: Int, need: Int, onOpen: () -> Unit, onWear: () -> 
                 Canvas(
                     Modifier.size(minOf(LocalConfiguration.current.screenWidthDp - 48, LocalConfiguration.current.screenHeightDp - 300, 380).coerceAtLeast(160).dp).clickable(enabled = !opened, indication = null, interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }) {
                         taps++; tapAt = time.value
-                        if (taps >= need) { openAt = time.value; Sounds.win(); onOpen() } else Sounds.rustle()
+                        if (taps >= need) { openAt = time.value; Sounds.giftOpened(); onOpen() } else Sounds.giftRustle()
                     },
                 ) {
                     val s = size.width

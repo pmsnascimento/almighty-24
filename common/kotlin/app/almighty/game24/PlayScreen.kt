@@ -131,7 +131,7 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
                     } else { mood = Mood.Curious; speak(Say.End(game.moves)) }
                 } else if (Solver.isSolvable(game.cards.filterNotNull())) {
                     // Good moves are not always answered: feedback should be varied, not constant.
-                    mood = Mood.Good
+                    mood = Mood.Good; Sounds.tick()
                     if (Random.nextInt(100) < 45) speak(Say.Good(game.moves)) else { lastInput++; if (Random.nextInt(100) < 35) cue = Cue(listOf(Act.Hop, Act.Smile, Act.Wink, Act.Nod).random()) }
                 } else { mood = Mood.Curious; if (Random.nextInt(100) < 65) speak(Say.Curious(game.moves)) else lastInput++ }
             }
@@ -308,6 +308,10 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
             Btn(tr("next"), modifier = Modifier.fillMaxWidth()) { onGo(Screen.Play(s.tier, s.level + 1, s.tier * 100000L + s.level + 1)) }
         } else if (s.level == 0) {
             Btn(tr("next"), modifier = Modifier.fillMaxWidth()) { onGo(Screen.Play(s.tier, 0, System.nanoTime())) }
+        }
+        // Always possible, with or without all the seeds: play the same game again.
+        Btn(tr("repeat"), Kind.Secondary, modifier = Modifier.fillMaxWidth()) {
+            onGo(Screen.Play(s.tier, s.level, if (s.level > 0) s.tier * 100000L + s.level else System.nanoTime()))
         }
         Btn(tr("home"), Kind.Secondary, modifier = Modifier.fillMaxWidth()) { onExit() }
     }

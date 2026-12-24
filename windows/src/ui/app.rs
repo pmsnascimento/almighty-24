@@ -66,7 +66,7 @@ pub enum Screen { Home, Worlds, Egg(i64, usize), Play { tier: i64, level: usize,
 /// Everything a tap can do. Each tappable area stores one of these.
 #[derive(Clone)]
 enum Do {
-    Go(Screen), Back, Card(usize), Op(usize), Undo, Restart, Help, Solution, CloseDialog, Noop, Answer(usize), AskAgain, Theme(u8), Lang(u8), Gender(bool), Hand(bool), Haptics(bool), Nudges(bool), Size(u8), WearAcc(u8), LockedAcc, PutOn(u8), TapEgg, TapGift, WardSkin(i32), WardSlot(usize), WardSpecial, Strip,
+    Go(Screen), Back, Card(usize), Op(usize), Undo, Restart, Help, Solution, CloseDialog, Noop, Answer(usize), AskAgain, Theme(u8), Lang(u8), Gender(bool), Hand(bool), Haptics(u8), Repeat, Nudges(bool), Size(u8), WearAcc(u8), LockedAcc, PutOn(u8), TapEgg, TapGift, WardSkin(i32), WardSlot(usize), WardSpecial, Strip,
     Solutions(bool), StartTier(i64), ResetAsk, ResetDo, UnlockAsk, UnlockDo, Gate(i64), Pick(String), Next, Practice, TabPick(usize), PlayNow, FreePlay, ChooseMascot,
     Check, Install, AutoUpdate(bool), Open(String), ToggleMute, PetTap, PetHold,
 }
@@ -186,9 +186,8 @@ pub struct App {
     pub open_url: Option<String>,
     /// A sound the shell should play: the kind and a seed.
     pending_sound: Option<(Kind, i64)>,
-    /// True when the pending sound should also buzz (not for sounds she makes alone).
-    pending_buzz: bool,
-    alone: bool,
+    /// The vibration waiting for the shell (strengths per 20 ms, before the level is applied).
+    pending_buzz: Vec<u8>,
     last_song: f32,
     busy_until: f32,
     busy_prio: u8,
@@ -242,7 +241,7 @@ impl App {
             content, progress, gfx: Gfx::new(520, 900, fonts), system_dark, system_lang: system_lang.into(), version: version.into(), screen: Screen::Home,
             hits: Vec::new(), scroll: 0.0, scroll_max: 0.0, play: None, dialog: Dialog::None, parents: gate, tabuada: None, rng, recent: Vec::new(), home_anim: Anim::new(),
             press: None, now: 0.0, lw: 420.0, lh: 760.0, quit: false,
-            upd: Upd::Idle, upd_rx: None, maximized: false, hover: Title::None, tb_px: 32, web: false, canvas: tiny_skia::Pixmap::new(1, 1).unwrap(), open_url: None, pending_sound: None, pending_buzz: false, alone: false, last_song: -100.0, busy_until: 0.0, busy_prio: 0, home_chirp_at: 2.0, mascot_rect: (0.0, 0.0, 0.0), wide: false, side_drawn: false, pet_walk: 0.0, pet_last: -10.0, pet_pos: None, last_tap: -10.0, ward, toast: None, home_idle: 0, last_touch: -1.0,
+            upd: Upd::Idle, upd_rx: None, maximized: false, hover: Title::None, tb_px: 32, web: false, canvas: tiny_skia::Pixmap::new(1, 1).unwrap(), open_url: None, pending_sound: None, pending_buzz: Vec::new(), last_song: -100.0, busy_until: 0.0, busy_prio: 0, home_chirp_at: 2.0, mascot_rect: (0.0, 0.0, 0.0), wide: false, side_drawn: false, pet_walk: 0.0, pet_last: -10.0, pet_pos: None, last_tap: -10.0, ward, toast: None, home_idle: 0, last_touch: -1.0,
         }
     }
 
@@ -592,7 +591,7 @@ impl App {
             Do::Gender(m) => self.progress.set_male(m),
             Do::Hand(l) => self.progress.set_left_handed(l),
             Do::Nudges(on) => self.progress.set_indirect_help(on),
-            Do::Haptics(on) => self.progress.set_haptics(on),
+            Do::Haptics(level) => { self.progress.set_haptics(level); self.buzz(&crate::chirps::BUZZ_FINISH); }
             Do::Size(i) => self.progress.set_ui_size(i),
             Do::WearAcc(id) => {
                 let skin = self.ward.skin.clone();
@@ -635,20 +634,21 @@ impl App {
                     if *open_at < 0.0 { *taps += 1; *tap_at = now; if *taps >= *need { *open_at = now; opened = Some(*id); } }
                 }
                 match opened {
-                    Some(id) => { self.progress.give_acc(id); self.sound(Kind::Win); }
-                    None => self.sound(Kind::Rustle),
+                    Some(id) => { self.progress.give_acc(id); self.sound(Kind::Win); self.buzz(&crate::chirps::BUZZ_TRIPLE); }
+                    None => self.sound_buzz(Kind::Rustle),
                 }
             }
             Do::TapEgg => {
                 let now = self.now;
+                let mut hatched = false;
                 if let Some(pl) = &mut self.play {
                     if pl.reward.is_some() && pl.taps < pl.taps_need {
                         pl.taps += 1; pl.tap_at = now;
-                        if pl.taps >= pl.taps_need { pl.hatch_at = now; }
+                        if pl.taps >= pl.taps_need { pl.hatch_at = now; hatched = true; }
                     }
                 }
-                // The shell cracks. The bird does not chirp from inside the egg.
-                self.sound(Kind::Crack);
+                // The shell cracks. The bird does not chirp from inside the egg. Each tap buzzes with its sound; the last one buzzes three times.
+                if hatched { self.sound(Kind::Crack); self.buzz(&crate::chirps::BUZZ_TRIPLE); } else { self.sound_buzz(Kind::Crack); }
             }
             Do::PutOn(id) => {
                 let skin = self.progress.selected_skin.clone();
@@ -727,6 +727,12 @@ impl App {
                 let mut id = None;
                 if let Some(pl) = &mut self.play { if let Some(r) = &pl.reward { id = Some(r.id.clone()); pl.chosen_at = now; } }
                 if let Some(id) = id { self.progress.select(&id); self.sound(Kind::Happy); }
+            }
+            Do::Repeat => {
+                if let Some(pl) = &self.play {
+                    let (t, l) = (pl.tier, pl.level);
+                    if l == 0 { self.go(Screen::Play { tier: t, level: 0, seed: clock_seed() }); } else { self.go(Screen::Play { tier: t, level: l, seed: t * 100000 + l as i64 }); }
+                }
             }
             Do::Next => {
                 if let Some(pl) = &self.play {

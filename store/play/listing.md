@@ -20,8 +20,8 @@ Cada jogo dá sementes. Com as sementes de um ovo, ele choca: toca no ovo mister
 TABUADA
 Treina a tabuada num jogo sem fim e sem pressa. A cada 10 a 20 respostas certas seguidas aparece um presente para desembrulhar.
 
-GUARDA-ROUPA
-186 acessórios (chapéus, óculos, laços, colares, lápis, régua, livro e muito mais) para cada caturrinha vestir. Desliza o dedo para trocar de caturrinha ou caturrinho.
+ADEREÇOS
+186 adereços (chapéus, óculos, laços, colares, lápis, régua, livro e muito mais) para cada caturrinha vestir. Desliza o dedo para trocar de caturrinha ou caturrinho.
 
 PARA OS PAIS
 • Sem anúncios, sem contas, sem compras e sem recolha de dados. A aplicação não usa a internet.

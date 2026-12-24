@@ -20,7 +20,7 @@ impl App {
     #[doc(hidden)]
     pub fn test_act(&mut self, what: &str) {
         if let Some(id) = what.strip_prefix("wear:") { self.act(Do::WearAcc(id.parse().unwrap())); return; }
-        match what { "tap_egg" => self.act(Do::TapEgg), "choose" => self.act(Do::ChooseMascot), "help" => self.apply_help(), _ => {} }
+        match what { "tap_egg" => self.act(Do::TapEgg), "choose" => self.act(Do::ChooseMascot), "repeat" => self.act(Do::Repeat), "help" => self.apply_help(), _ => {} }
     }
     /// For the picture tests only: the parents menu with the question already answered.
     #[doc(hidden)]

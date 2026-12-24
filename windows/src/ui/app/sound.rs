@@ -19,7 +19,6 @@ impl App {
         self.busy_until = self.now + secs;
         self.busy_prio = prio;
         self.pending_sound = Some((kind, clock_seed()));
-        self.pending_buzz = self.progress.haptics && !self.alone;
     }
 
     /// A random item from a list.
@@ -37,7 +36,7 @@ impl App {
     /// A long happy sound for a streak of right answers.
     pub(super) fn v_streak(&mut self) { self.pick_sound(&[Kind::Warble, Kind::Whistle, Kind::Happy, Kind::Cheer]) }
     /// A sound for when she is alone and thinks out loud.
-    pub(super) fn v_idle(&mut self) { self.alone = true; self.pick_sound(&[Kind::Piu, Kind::Peep, Kind::Tweet, Kind::Call, Kind::Whistle, Kind::Warble, Kind::Trill, Kind::Peep]); self.alone = false; }
+    pub(super) fn v_idle(&mut self) { self.pick_sound(&[Kind::Piu, Kind::Peep, Kind::Tweet, Kind::Call, Kind::Whistle, Kind::Warble, Kind::Trill, Kind::Peep]) }
     /// A soft sound when the player pets her.
     pub(super) fn v_pet(&mut self) { self.pick_sound(&[Kind::Pet, Kind::Pet, Kind::Soft, Kind::Peep]) }
     /// A short sound when the player taps her.
@@ -66,8 +65,21 @@ impl App {
 
     /// The sound waiting to be played, if any.
     pub fn take_sound(&mut self) -> Option<(Kind, i64)> { self.pending_sound.take() }
-    /// True when the sound just taken should also make the phone vibrate.
-    pub fn sound_buzzes(&self) -> bool { self.pending_buzz }
+    /// The vibration waiting to be played, already made weaker or stronger for the chosen level. Empty when there is none.
+    pub fn take_buzz(&mut self) -> Vec<u8> {
+        let raw = std::mem::take(&mut self.pending_buzz);
+        crate::chirps::buzz_scaled(&raw, self.progress.haptics)
+    }
+    /// Asks for a vibration at a key moment (nothing when the level is off).
+    pub(super) fn buzz(&mut self, steps: &[u8]) { if self.progress.haptics > 0 { self.pending_buzz = steps.to_vec(); } }
+    /// Plays a sound and also asks for a vibration that follows its loudness. The buzz does not depend on mute.
+    pub(super) fn sound_buzz(&mut self, kind: Kind) {
+        self.sound(kind);
+        if self.progress.haptics > 0 {
+            let seed = self.pending_sound.map(|s| s.1).unwrap_or_else(clock_seed);
+            self.pending_buzz = crate::chirps::haptic(&crate::chirps::render_voice(kind, seed, self.progress.male), kind);
+        }
+    }
 
     /// Picks a phrase of a kind, shows it and also plays a sound and an act that fit the kind.
     pub(super) fn say(&mut self, cat: Cat, arg: &str) -> String {
@@ -75,7 +87,7 @@ impl App {
             Cat::Start => { if self.rng.below(100) < 70 { self.v_greet(); } }
             Cat::Good => { if self.rng.below(100) < 55 { self.v_good(); } self.cue_one(&[Act::Hop, Act::Bounce, Act::Nod, Act::Smile, Act::Wink, Act::Hearts, Act::Stars, Act::Dance, Act::Giggle]); }
             Cat::Help => { self.v_help(); self.cue_one(&[Act::Wink, Act::Nod, Act::Crest]); }
-            Cat::Win => self.sound(Kind::Win),
+            Cat::Win => { self.sound(Kind::Win); self.buzz(&crate::chirps::BUZZ_FINISH); }
             Cat::Curious | Cat::End | Cat::Undo => { self.v_soft(); self.cue_one(&[Act::Left, Act::Right, Act::Crest, Act::Nod]); }
             _ => {}
         }

@@ -388,3 +388,18 @@ pub fn haptic(pcm: &[i16], kind: Kind) -> Vec<u8> {
         if a < 35 { 0 } else { a as u8 }
     }).collect()
 }
+
+// ---- Vibration patterns for key moments. One value per 20 ms, 0 = still, 255 = strongest. ----
+/// A small tap: a correct step in the game.
+pub const BUZZ_TICK: [u8; 2] = [230, 230];
+/// A little longer: the 24 was reached, or a party starts.
+pub const BUZZ_FINISH: [u8; 9] = [255; 9];
+/// Three taps: the egg or the present opens and what is inside comes out.
+pub const BUZZ_TRIPLE: [u8; 15] = [255, 255, 255, 0, 0, 0, 255, 255, 255, 0, 0, 0, 255, 255, 255];
+
+/// Makes a pattern weaker for the chosen `level` (0 off, 1 low, 2 medium, 3 high). A step that is still felt never goes under 30.
+pub fn buzz_scaled(steps: &[u8], level: u8) -> Vec<u8> {
+    let k = [0.0f64, 0.45, 0.75, 1.0][level.min(3) as usize];
+    if k == 0.0 { return Vec::new(); }
+    steps.iter().map(|s| if *s == 0 { 0 } else { ((*s as f64 * k).round() as i64).clamp(30, 255) as u8 }).collect()
+}

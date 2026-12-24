@@ -122,8 +122,8 @@ fun SettingsScreen(p: Progress, version: String, openUrl: (String) -> Unit, onBa
                 Spacer(Modifier.height(16.dp))
                 Label(tr("setting_haptics"), 18, FontWeight.SemiBold)
                 Spacer(Modifier.height(8.dp))
-                var buzz by remember { mutableStateOf(p.haptics) }
-                Choice(listOf(tr("off"), tr("on")), if (buzz) 1 else 0, columns = 4) { buzz = it == 1; p.setHaptics(buzz); Sounds.haptics = buzz; if (buzz) Sounds.rustle() }
+                var buzz by remember { mutableIntStateOf(p.haptics) }
+                Choice(listOf(tr("off"), tr("buzz_low"), tr("buzz_mid"), tr("buzz_high")), buzz, columns = 4) { buzz = it; p.setHaptics(it); Sounds.haptics = it; Sounds.finish() }
                 Spacer(Modifier.height(16.dp))
                 Label(tr("setting_size"), 18, FontWeight.SemiBold)
                 Spacer(Modifier.height(8.dp))

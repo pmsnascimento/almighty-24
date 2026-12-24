@@ -28,7 +28,7 @@ Puzzles are made by a seeded generator, never stored. The same seed gives the sa
 - When a cockatiel hatches the child can choose her as the mascot. The button changes to "Já é a tua mascote!", she shows hearts and chirps. In the Collection, choosing a cockatiel shows a short notice.
 
 ## 6. Tabuada (times table)
-A separate endless game: no seeds, no help, no timer. The cockatiel has her own phrases. Every 10 right answers there is a small party. After 10 to 20 right answers in a row a **present** appears: tap it 3 to 6 times to unwrap it and find an accessory.
+A separate endless game: no seeds, no help, no timer. The cockatiel has her own phrases. Every 10 right answers there is a small party. After 10 to 20 right answers in a row a **present** appears: tap it 5 to 12 times (random) to unwrap it and find an accessory.
 
 ## 7. Accessories and Wardrobe
 - 186 accessories in 4 slots (head, face, neck, wing), defined in `common/resources/accessories.txt`. A drawing step with layer `2` is drawn behind the cockatiel and breathes gently with the animation (rainbow, fireworks, sun...); icons show it still.
@@ -56,7 +56,7 @@ Home, Levels, Games of a level (egg), Play, Win, Egg and hatch screens, Collecti
 - Language: automatic, Português (Portugal), English.
 - Cockatiel: girl or boy.
 - Gentle hints from the cockatiel: on (default) or off. When on, if the player is slow, she sometimes says a light hint about the current game (random, 10 to 16 seconds apart, at most four in a row). Also used in Tabuada.
-- Vibration with the sounds: on (default) or off. Android and the browser on phones only (the row is hidden on Windows). Each sound makes the phone vibrate at the same time, following its loudness in steps of 20 ms (`Chirps.haptic` and `chirps::haptic`, same numbers pinned in both test suites). No buzz when muted, for small peeps, or for sounds she makes alone.
+- Vibration: off, low, medium or high (default medium). Android and the browser on phones only (the row is hidden on Windows). It does not depend on mute. Only key moments buzz: each tap on an egg or a present (it follows the loudness of the shell or paper sound in steps of 20 ms: `Chirps.haptic` and `chirps::haptic`), three taps when the egg or present opens, a small tap for each correct step (the puzzle can still be solved), a longer buzz when the 24 is reached and at parties. The patterns and levels are pinned by the same numbers in both test suites. The browser can only switch on and off, so its levels differ only a little.
 - Hand used to play: right (default) or left. Only changes a wide window (see section 9).
 - Size: small, normal, large or huge. Android scales every dp by 0.85, 1, 1.15 or 1.3. Windows and web scale the whole picture the same way, but never so much that the layout no longer fits.
 - Sounds on or off (also the mute button on Home).

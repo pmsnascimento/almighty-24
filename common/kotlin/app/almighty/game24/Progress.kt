@@ -29,7 +29,7 @@ class Progress(dir: File) {
     /** True when the cockatiel may give gentle hints on her own while the player is slow. */
     var indirectHelp = true; private set
     /** Vibration that follows the sounds. */
-    var haptics = true; private set
+    var haptics = 2; private set
     /** The size of everything: 0 small, 1 normal, 2 large, 3 extra large. */
     var uiSize = 1; private set
     /** True after "unlock all" in the parents menu: everything is owned and every season is open. */
@@ -125,7 +125,7 @@ class Progress(dir: File) {
     /** Saves whether the cockatiel is a boy, and tells the drawing code. */
     fun setLeftHanded(on: Boolean) { leftHanded = on; save() }
     fun setIndirectHelp(on: Boolean) { indirectHelp = on; save() }
-    fun setHaptics(on: Boolean) { haptics = on; save() }
+    fun setHaptics(level: Int) { haptics = level.coerceIn(0, 3); save() }
     fun setUiSize(i: Int) { uiSize = i.coerceIn(0, UI_SIZES.size - 1); save() }
     fun setMale(on: Boolean) { male = on; Look.male = on; save() }
     /** True when the player has this accessory. */
@@ -175,7 +175,7 @@ class Progress(dir: File) {
     /** Writes all saved values as one JSON text. */
     private fun toJson(): String {
         val o = JSONObject()
-        o.put("theme", theme).put("language", language).put("showSolutions", showSolutions).put("startTier", startTier).put("autoUpdate", autoUpdate).put("muted", muted).put("leftHanded", leftHanded).put("indirectHelp", indirectHelp).put("haptics", haptics).put("uiSize", uiSize).put("unlocked", unlocked).put("male", male).put("acc", JSONArray(accOwned.toList())).put("outfit", JSONObject().also { j -> outfits.forEach { (k, v) -> if (v.any { it != 0 }) j.put(k, JSONArray(v.toList())) } }).put("lastCheck", lastCheck)
+        o.put("theme", theme).put("language", language).put("showSolutions", showSolutions).put("startTier", startTier).put("autoUpdate", autoUpdate).put("muted", muted).put("leftHanded", leftHanded).put("indirectHelp", indirectHelp).put("hapticLevel", haptics).put("uiSize", uiSize).put("unlocked", unlocked).put("male", male).put("acc", JSONArray(accOwned.toList())).put("outfit", JSONObject().also { j -> outfits.forEach { (k, v) -> if (v.any { it != 0 }) j.put(k, JSONArray(v.toList())) } }).put("lastCheck", lastCheck)
         o.put("answered", answered).put("correct", correct)
         o.put("skins", JSONArray(owned.toList())).put("hatched", JSONArray(hatched.toList())).put("selected", selectedSkin)
         o.put("seeds", JSONObject(seeds as Map<*, *>))
@@ -188,7 +188,7 @@ class Progress(dir: File) {
             try {
                 if (!f.exists()) continue
                 val o = JSONObject(f.readText())
-                theme = o.optInt("theme", 0); language = o.optInt("language", 0); showSolutions = o.optBoolean("showSolutions", false); startTier = o.optInt("startTier", 1); autoUpdate = o.optBoolean("autoUpdate", true); unlocked = o.optBoolean("unlocked", false); leftHanded = o.optBoolean("leftHanded", false); indirectHelp = o.optBoolean("indirectHelp", true); haptics = o.optBoolean("haptics", true); uiSize = o.optInt("uiSize", 1).coerceIn(0, UI_SIZES.size - 1); Accessories.showAll = unlocked; muted = o.optBoolean("muted", false); male = o.optBoolean("male", false); lastCheck = o.optLong("lastCheck", 0L)
+                theme = o.optInt("theme", 0); language = o.optInt("language", 0); showSolutions = o.optBoolean("showSolutions", false); startTier = o.optInt("startTier", 1); autoUpdate = o.optBoolean("autoUpdate", true); unlocked = o.optBoolean("unlocked", false); leftHanded = o.optBoolean("leftHanded", false); indirectHelp = o.optBoolean("indirectHelp", true); haptics = if (o.has("hapticLevel")) o.optInt("hapticLevel", 2).coerceIn(0, 3) else if (o.optBoolean("haptics", true)) 2 else 0; uiSize = o.optInt("uiSize", 1).coerceIn(0, UI_SIZES.size - 1); Accessories.showAll = unlocked; muted = o.optBoolean("muted", false); male = o.optBoolean("male", false); lastCheck = o.optLong("lastCheck", 0L)
                 answered = o.optInt("answered", 0); correct = o.optInt("correct", 0)
                 o.optJSONArray("skins")?.let { a -> for (i in 0 until a.length()) owned += a.getString(i) }
                 o.optJSONArray("acc")?.let { a -> for (i in 0 until a.length()) a.getInt(i).takeIf { Accessories.get(it) != null }?.let { accOwned += it } }

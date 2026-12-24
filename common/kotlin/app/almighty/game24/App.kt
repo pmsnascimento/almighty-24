@@ -50,6 +50,8 @@ fun App(
 ) {
     // App state: the current screen and the saved choices that change the look.
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
+    // Counts how many times the same game was started again (Repeat), so the game screen starts fresh.
+    var round by remember { mutableIntStateOf(0) }
     var rev by remember { mutableIntStateOf(0) }
     var theme by remember { mutableIntStateOf(progress.theme) }
     var lang by remember { mutableIntStateOf(progress.language) }
@@ -86,7 +88,7 @@ fun App(
                     Screen.Worlds -> WorldsScreen(progress, onGo = { screen = it }, onBack = { screen = Screen.Home })
                     is Screen.Egg -> EggScreen(progress, s, onGo = { screen = it }, onBack = { screen = Screen.Worlds })
                     Screen.Parents -> ParentsScreen(progress, onBack = { screen = Screen.Home }, onReset = { skinId = progress.selectedSkin; rev++ })
-                    is Screen.Play -> PlayScreen(progress, s, onGo = { screen = it }, onSkin = { skinId = it }, onExit = { screen = backOf(s) })
+                    is Screen.Play -> key(round) { PlayScreen(progress, s, onGo = { if (it == screen) round++; screen = it }, onSkin = { skinId = it }, onExit = { screen = backOf(s) }) }
                 }
             } } }
             ToastHost()

@@ -472,3 +472,13 @@ fn haptic_follows_the_sound_like_the_android_app() {
     assert!(haptic(&render(Kind::Peep, 1), Kind::Peep).is_empty(), "a peep does not buzz");
     assert!(got.iter().all(|(n, s)| *n > 0 && *s > 0 && *n <= 150));
 }
+
+#[test]
+fn buzz_levels_match_the_android_app() {
+    use almighty24::chirps::*;
+    let sum = |v: Vec<u8>| v.iter().map(|x| *x as u32).sum::<u32>();
+    assert_eq!([0u8, 1, 2, 3].map(|l| sum(buzz_scaled(&BUZZ_TRIPLE, l))), [0, 1035, 1719, 2295]);
+    assert_eq!(buzz_scaled(&BUZZ_TICK, 1), vec![104, 104]);
+    assert_eq!(buzz_scaled(&[10, 0], 1), vec![30, 0]);
+    assert_eq!(BUZZ_FINISH.len(), 9);
+}

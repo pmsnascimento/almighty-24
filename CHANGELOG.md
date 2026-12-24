@@ -2,6 +2,22 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.11
+
+**Português**
+- **Fim de jogo:** o ecrã final tem sempre três opções: **Seguinte**, **Repetir** (o mesmo jogo outra vez) e **Início**, quer o jogo acabe com todas as sementes ou não.
+- **Vibração só nos momentos-chave** (ajustada ao que pediste): cada toque num ovo ou numa prenda vibra com o seu som, e três toques seguidos quando o item sai; cada conta certa dá uma pequena pancada; ao chegar ao 24 e nas festas há uma vibração um pouco mais longa. Os pios normais já não vibram.
+- Em Definições, **Vibração** passa a ter níveis: desligada, baixa, média e alta. A vibração já não depende do modo mudo.
+- As prendas passam a precisar de 5 a 12 toques à sorte, como os ovos (antes eram 3 a 6).
+- Textos mais simples: ao nascer uma caturra diz-se **mascote** ("Nasceu uma nova mascote!", ecrã "Mascotes"), e o antigo guarda-roupa e armário passam a chamar-se **Adereços**.
+
+**English**
+- **End of a game:** the final screen always has three options: **Next**, **Repeat** (the same game again) and **Home**, whether or not the game ended with all the seeds.
+- **Vibration only at key moments** (as you asked): each tap on an egg or a present buzzes with its sound, and three taps in a row when the item comes out; every correct step gives a small tap; reaching 24 and the parties give a slightly longer buzz. Normal chirps no longer vibrate.
+- In Settings, **Vibration** now has levels: off, low, medium and high. Vibration no longer depends on mute.
+- Presents now need 5 to 12 random taps, like eggs (before it was 3 to 6).
+- Simpler texts: a new cockatiel is called a **mascot** ("A new mascot hatched!", screen "Mascots"), and the old wardrobe and cupboard are now called **Accessories**.
+
 ## 1.0.10
 
 **Português**
