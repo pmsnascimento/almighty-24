@@ -57,7 +57,12 @@ function draw(now) {
   ctx2d.putImageData(image, 0, 0);
   adapt(now, performance.now() - t0);
   const k = game.sound_kind();
-  if (k >= 0) playWav(game.sound_wav());
+  if (k >= 0) {
+    playWav(game.sound_wav());
+    // The phone buzzes together with the sound (where the browser allows it).
+    const b = game.sound_buzz();
+    if (b.length && navigator.vibrate) navigator.vibrate(Array.from(b));
+  }
   if (game.muted()) stopSound();
   const save = game.take_save();
   if (save !== undefined && save !== null) { try { localStorage.setItem(KEY, save); } catch (_) {} }
