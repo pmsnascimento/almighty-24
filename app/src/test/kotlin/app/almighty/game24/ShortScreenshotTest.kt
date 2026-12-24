@@ -26,7 +26,7 @@ class ShortScreenshotTest {
     @Test fun home() {
         val p = Progress(ApplicationProvider.getApplicationContext<android.content.Context>().filesDir).also { it.reset() }
         rule.setContent {
-            CompositionLocalProvider(LocalColors provides LightColors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.15") {
+            CompositionLocalProvider(LocalColors provides LightColors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.16") {
                 Box(Modifier.fillMaxSize().background(LightColors.bg)) { Adaptive(false) { HomeScreen(p, null, {}) {} } }
             }
         }

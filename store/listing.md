@@ -47,4 +47,4 @@ Many more accessories, presents to unwrap in the times table, a Wardrobe for eve
 - Privacy policy URL: https://pmsnascimento.github.io/almighty-24/privacy.html
 - Pricing: free. Markets: all, or Portugal and the countries the player wants.
 - Package: Almighty24-0.9.4-store.msix (built with store/build-msix.ps1 from the Store build, cargo feature `store`).
-- Screenshots: `store/screenshots/` (1920 x 1080, Portuguese, English and Spanish).
+- Screenshots: `store/screenshots/` (1920 x 1080, Portuguese, English, Spanish and French).

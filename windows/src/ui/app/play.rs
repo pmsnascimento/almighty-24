@@ -73,7 +73,7 @@ impl App {
                         let n = pl.game.cards()[pick].as_ref().map(|e| e.value().to_string()).unwrap_or_default();
                         let noun = self.tr(Self::op_noun(op));
                         let left = pl.game.cards().iter().flatten().count();
-                        let word = match (lang.as_str(), left) { ("pt", 4) => "quatro", ("pt", 3) => "três", ("pt", _) => "duas", ("es", 4) => "cuatro", ("es", 3) => "tres", ("es", _) => "dos", (_, 4) => "four", (_, 3) => "three", _ => "two" };
+                        let word = match (lang.as_str(), left) { ("pt", 4) => "quatro", ("pt", 3) => "três", ("pt", _) => "duas", ("es", 4) => "cuatro", ("es", 3) => "tres", ("es", _) => "dos", ("fr", 4) => "quatre", ("fr", 3) => "trois", ("fr", _) => "deux", (_, 4) => "four", (_, 3) => "three", _ => "two" };
                         self.content.say(&lang, Cat::Nudge, &noun, &mut self.rng, &mut self.recent, male).replace("{n}", &n).replace("{left}", word)
                     }
                     _ => self.content.say(&lang, Cat::Undo, "", &mut self.rng, &mut self.recent, male),

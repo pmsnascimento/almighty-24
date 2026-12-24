@@ -52,9 +52,16 @@ object AccSay {
         val name = if (t.lang != "en" || first !in KEEP) raw.replaceFirstChar { it.lowercase() } else raw
         val (o, d, n) = if (t.lang == "pt") when (t.get("acc_g_$id")) { "f" -> Triple("a", "da", "na"); "mp" -> Triple("os", "dos", "nos"); "fp" -> Triple("as", "das", "nas"); else -> Triple("o", "do", "no") }
             else if (t.lang == "es") when (t.get("acc_g_$id")) { "f" -> Triple("la", "de la", "en la"); "mp" -> Triple("los", "de los", "en los"); "fp" -> Triple("las", "de las", "en las"); else -> Triple("el", "del", "en el") }
+            else if (t.lang == "fr") {
+                // "le", "la", "l'" before a vowel or a mute h, "les" for plurals.
+                val g = t.get("acc_g_$id")
+                val vowel = name.firstOrNull()?.let { it in "aeiouyàâäéèêëîïôöûüœh" } == true && !name.startsWith("haut") && !name.startsWith("houx")
+                when { g == "mp" || g == "fp" -> Triple("les", "des", "dans les"); vowel -> Triple("l'", "de l'", "dans l'"); g == "f" -> Triple("la", "de la", "dans la"); else -> Triple("le", "du", "dans le") }
+            }
             else Triple("the", "the", "the")
-        val one = "$o $name"
-        return line.replace("{O}", one.replaceFirstChar { it.uppercase() }).replace("{o}", one).replace("{do}", "$d $name").replace("{no}", "$n $name")
+        fun join(a: String) = if (a.endsWith("'")) "$a$name" else "$a $name"
+        val one = join(o)
+        return line.replace("{O}", one.replaceFirstChar { it.uppercase() }).replace("{o}", one).replace("{do}", join(d)).replace("{no}", join(n))
     }
     /** English first words that keep their capital letter. */
     private val KEEP = setOf("Santa", "Christmas", "Carnival", "Easter", "St", "King's", "Dad's", "Cupid's", "New")

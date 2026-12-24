@@ -13,19 +13,23 @@ import kotlin.test.assertTrue
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class SpanishTest {
-    @Test fun spanishTextsHaveEveryKeyOfPortuguese() {
-        val es = Texts("es")
+    @Test fun extraLanguagesHaveEveryKeyOfPortuguese() {
         val keys = Strings.load("pt").keys
         assertTrue(keys.size > 900)
-        for (k in keys) assertTrue(es.get(k).isNotBlank() && es.get(k) != k, "missing Spanish text $k")
-        assertEquals(keys, Strings.load("es").keys)
+        for (lang in listOf("es", "fr")) {
+            val t = Texts(lang)
+            for (k in keys) assertTrue(t.get(k).isNotBlank() && t.get(k) != k, "missing $lang text $k")
+            assertEquals(keys, Strings.load(lang).keys)
+        }
     }
 
-    @Test fun spanishPhrasesWork() {
-        Texts("es")
-        val ph = Phrases("es")
-        assertTrue(ph.total() >= 100_000, "total ${ph.total()}")
-        for (c in Cat.entries) repeat(50) { assertTrue(ph.say(c, "la suma").isNotBlank()) }
-        repeat(20) { assertTrue("la multiplicación" in Phrases("es").say(Cat.Help, "la multiplicación")) }
+    @Test fun extraLanguagePhrasesWork() {
+        for (lang in listOf("es", "fr")) {
+            Texts(lang)
+            val ph = Phrases(lang)
+            assertTrue(ph.total() >= 100_000, "$lang total ${ph.total()}")
+            for (c in Cat.entries) repeat(50) { assertTrue(ph.say(c, "la suma").isNotBlank()) }
+            repeat(20) { assertTrue("la multiplicación" in Phrases(lang).say(Cat.Help, "la multiplicación")) }
+        }
     }
 }

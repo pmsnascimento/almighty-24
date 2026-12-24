@@ -73,7 +73,18 @@ pub fn fill(text: &dyn Fn(&str) -> String, lang: &str, line: &str, id: u8) -> St
         match text(&format!("acc_g_{id}")).as_str() { "f" => ("a", "da", "na"), "mp" => ("os", "dos", "nos"), "fp" => ("as", "das", "nas"), _ => ("o", "do", "no") }
     } else if lang == "es" {
         match text(&format!("acc_g_{id}")).as_str() { "f" => ("la", "de la", "en la"), "mp" => ("los", "de los", "en los"), "fp" => ("las", "de las", "en las"), _ => ("el", "del", "en el") }
+    } else if lang == "fr" {
+        // "le", "la", "l'" before a vowel or a mute h, "les" for plurals.
+        let g = text(&format!("acc_g_{id}"));
+        let vowel = name.chars().next().map_or(false, |c| "aeiouyàâäéèêëîïôöûüœh".contains(c)) && !name.starts_with("haut") && !name.starts_with("houx");
+        match g.as_str() {
+            "mp" | "fp" => ("les", "des", "dans les"),
+            _ if vowel => ("l'", "de l'", "dans l'"),
+            "f" => ("la", "de la", "dans la"),
+            _ => ("le", "du", "dans le"),
+        }
     } else { ("the", "the", "the") };
-    let one = format!("{o} {name}");
-    line.replace("{O}", &upper_first(&one)).replace("{o}", &one).replace("{do}", &format!("{d} {name}")).replace("{no}", &format!("{n} {name}"))
+    let join = |a: &str| if a.ends_with('\'') { format!("{a}{name}") } else { format!("{a} {name}") };
+    let one = join(o);
+    line.replace("{O}", &upper_first(&one)).replace("{o}", &one).replace("{do}", &join(d)).replace("{no}", &join(n))
 }

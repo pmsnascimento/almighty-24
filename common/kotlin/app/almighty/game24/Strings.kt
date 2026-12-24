@@ -21,7 +21,7 @@ object Strings {
     }
 
     /** The languages the player can pick, after "Automatic": code and name in that language. */
-    val LANGS = listOf("pt" to "Português", "en" to "English", "es" to "Español")
+    val LANGS = listOf("pt" to "Português", "en" to "English", "es" to "Español", "fr" to "Français")
 
     /** [setting]: 0 follow the system, then the languages of [LANGS] from 1. Returns the language code. */
     fun language(setting: Int, systemLanguage: String = java.util.Locale.getDefault().language): String =

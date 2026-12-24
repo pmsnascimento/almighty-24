@@ -73,14 +73,14 @@ impl App {
     #[doc(hidden)]
     pub fn phrases_that_do_not_fit(&mut self, width: f32) -> Vec<String> {
         let mut bad = Vec::new();
-        for lang in ["pt", "en", "es"] {
+        for lang in ["pt", "en", "es", "fr"] {
             for cat in Cat::ALL {
                 let Some(p) = self.content.parts(lang, cat) else { continue };
                 let top = |v: &Vec<String>| { let mut w = v.clone(); w.sort_by_key(|t| std::cmp::Reverse(t.chars().count())); w.truncate(4); if w.is_empty() { w.push(String::new()); } w };
                 let (o, m, c) = (top(&p.openers), top(&p.middles), top(&p.closers));
                 for a in &o { for b in &m { for d in &c {
                     // placeholders are replaced by the longest values they can have
-                    let t = format!("{a} {b} {d}").replace("{op}", if lang == "es" { "la multiplicación" } else { "a multiplicação" }).replace("{n}", "12").replace("{left}", if lang == "es" { "cuatro" } else { "quatro" }).split_whitespace().collect::<Vec<_>>().join(" ");
+                    let t = format!("{a} {b} {d}").replace("{op}", match lang { "es" => "la multiplicación", "fr" => "la multiplication", _ => "a multiplicação" }).replace("{n}", "12").replace("{left}", match lang { "es" => "cuatro", "fr" => "quatre", _ => "quatro" }).split_whitespace().collect::<Vec<_>>().join(" ");
                     let lines = self.gfx.wrap(&t, 13.0, true, width - 32.0);
                     if lines.len() > 4 { bad.push(format!("{lang}/{cat:?}: {t}")); }
                 } } }

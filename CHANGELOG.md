@@ -2,6 +2,22 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.16
+
+**Português**
+- **Nova língua: francês.** Todos os textos do jogo, mais de 2700 peças de frases da caturra e 188 adereços com nome e falas próprias, escritos em francês e sem género para a ave. As épocas foram adaptadas à cultura: Épiphanie (galette des rois), Poisson d'avril, Fête de la musique, Saint-Martin, Fête des grands-pères e outras.
+- A bandeirinha mostra também a bandeira de França.
+- A língua escolhe-se em Definições (Automática, Português, English, Español, Français).
+- Testes novos: o francês tem os mesmos textos que o português e pelo menos 143 peças em cada categoria, e todas as frases cabem nos balões.
+- Não testado: revisão por falante nativo de francês e testes em aparelhos reais.
+
+**English**
+- **New language: French.** All game texts, more than 2700 phrase parts for the cockatiel and 188 accessories with their own names and lines, written in French with no gender for the bird. Special times of the year are adapted to the culture: Épiphanie (galette des rois), Poisson d'avril, Fête de la musique, Saint-Martin, Fête des grands-pères and others.
+- The little flag also shows the flag of France.
+- The language is chosen in Settings (Automatic, Português, English, Español, Français).
+- New tests: French has the same texts as Portuguese and at least 143 parts in every category, and every phrase fits in the speech bubbles.
+- Not tested: review by a native French speaker, and tests on real devices.
+
 ## 1.0.15
 
 **Português**
