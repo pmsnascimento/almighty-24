@@ -27,7 +27,7 @@ PARA OS PAIS
 • Sem anúncios, sem contas, sem compras e sem recolha de dados. A aplicação não usa a internet.
 • Os jogos são criados por um algoritmo: nunca são iguais e ficam mais difíceis aos poucos.
 • Sons de passarinho criados na hora, com botão para silenciar. Não há voz falada.
-• Temas claro, escuro e AMOLED. Português de Portugal e inglês.
+• Temas claro, escuro e AMOLED. Português de Portugal, inglês, espanhol e francês.
 • Menu escondido para pais (manter premido o botão das Definições).
 
 ## en-GB
@@ -55,8 +55,62 @@ FOR PARENTS
 • No ads, no accounts, no purchases and no data collection. The app does not use the internet.
 • Games are made by an algorithm, so they are never the same and slowly get harder.
 • Bird sounds made on the spot, with a mute button. There is no spoken voice.
-• Light, dark and AMOLED themes. European Portuguese and English.
+• Light, dark and AMOLED themes. European Portuguese, English, Spanish and French.
 • Hidden parents menu (press and hold the Settings button).
+
+## es-ES
+
+**Nombre:** Almighty 24
+
+**Descripción corta:** ¡Haz 24 con cuatro cartas! Un juego de cuentas para niños, con una calopsita.
+
+**Descripción completa**
+Tienes cuatro cartas con números y debes llegar al 24 uniéndolas con + − × ÷. Una calopsita simpática juega contigo: se alegra cuando aciertas y te anima cuando no sale.
+
+CÓMO SE JUEGA
+Toca una carta, una operación y otra carta. Las dos se juntan en una. Cuando quede una carta, ¡si es 24, has ganado! Puedes deshacer y empezar de nuevo cuando quieras, a tu ritmo.
+
+SEMILLAS, HUEVOS Y CALOPSITAS
+Cada juego da semillas. Con las semillas de un huevo, este eclosiona: toca el huevo misterioso hasta que se abra y conoce una calopsita nueva.
+
+TABLAS
+Practica las tablas en un juego sin fin y sin prisa. Cada 10 a 20 respuestas correctas seguidas aparece un regalo para desenvolver.
+
+ACCESORIOS
+188 accesorios (sombreros, gafas, lazos, collares, lápiz, regla, libro y mucho más) para vestir a cada calopsita. La banderita cambia con el idioma.
+
+PARA LOS PADRES
+• Sin anuncios, sin cuentas, sin compras y sin recogida de datos. La aplicación no usa internet.
+• Los juegos los crea un algoritmo: nunca son iguales y se vuelven más difíciles poco a poco.
+• Sonidos de pajarito creados al momento, con botón para silenciar. No hay voz hablada.
+• Temas claro, oscuro y AMOLED. Portugués, inglés, español y francés.
+
+## fr-FR
+
+**Nom :** Almighty 24
+
+**Description courte :** Fais 24 avec quatre cartes ! Un jeu de calcul pour enfants, avec une perruche.
+
+**Description complète**
+Tu as quatre cartes avec des nombres et tu dois arriver à 24 en les reliant avec + − × ÷. Une perruche sympathique joue avec toi : elle se réjouit quand tu réussis et t'encourage quand ça ne marche pas.
+
+COMMENT JOUER
+Touche une carte, une opération et une autre carte. Les deux n'en font plus qu'une. Quand il reste une carte, si c'est 24, tu as gagné ! Tu peux annuler et recommencer quand tu veux, à ton rythme.
+
+GRAINES, ŒUFS ET PERRUCHES
+Chaque partie donne des graines. Avec les graines d'un œuf, il éclôt : touche l'œuf mystère jusqu'à ce qu'il s'ouvre et fais connaissance avec une nouvelle perruche.
+
+TABLES
+Entraîne-toi aux tables dans un jeu sans fin et sans hâte. Toutes les 10 à 20 bonnes réponses de suite, un cadeau apparaît à déballer.
+
+ACCESSOIRES
+188 accessoires (chapeaux, lunettes, nœuds, colliers, crayon, règle, livre et bien plus) pour habiller chaque perruche. Le petit drapeau change avec la langue.
+
+POUR LES PARENTS
+• Sans publicité, sans compte, sans achat et sans collecte de données. L'application n'utilise pas internet.
+• Les parties sont créées par un algorithme : jamais les mêmes, de plus en plus difficiles peu à peu.
+• Sons d'oiseau créés à la volée, avec un bouton pour couper le son. Pas de voix parlée.
+• Thèmes clair, sombre et AMOLED. Portugais, anglais, espagnol et français.
 
 ## Graphics (in this folder)
 

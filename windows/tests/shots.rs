@@ -233,7 +233,7 @@ fn shot_store_listing() {
     use almighty24::ui::acc;
     let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../store/screenshots");
     std::fs::create_dir_all(&dir).unwrap();
-    for (lang, code) in [(1u8, "pt"), (2u8, "en"), (3u8, "es")] {
+    for (lang, code) in [(1u8, "pt"), (2u8, "en"), (3u8, "es"), (4u8, "fr")] {
         let mut a = app(&format!("store-{code}"));
         a.progress.set_language(lang);
         for id in acc::ids() { a.progress.give_acc(id); }

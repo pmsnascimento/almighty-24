@@ -40,6 +40,44 @@ Many more accessories, presents to unwrap in the times table, a Wardrobe for eve
 
 **Keywords:** 24, maths, times tables, kids, cockatiel, puzzle
 
+## es-ES
+
+**Nombre:** Almighty 24
+
+**Descripción**
+¡Haz 24 con cuatro cartas! Un juego de cuentas para niños, con una calopsita simpática que aplaude, canta y hace fiestas.
+
+- Muchos niveles, de fáciles a difíciles, siempre con puzles nuevos.
+- Semillas para ganar y huevos para incubar: cada huevo es un misterio que se abre con toques.
+- 23 calopsitas de distintos colores para coleccionar.
+- Tablas sin fin, con regalos para desenvolver.
+- 188 accesorios para vestir: sombreros, gafas, lazos, collares, lápiz, regla y mucho más.
+- Sin anuncios, sin cuentas y sin recogida de datos. No usa internet.
+
+**Novedades de esta versión**
+Nueva lengua: español, con textos y fiestas adaptados, y una banderita que cambia con el idioma.
+
+**Palabras clave:** 24, cuentas, tablas, niños, calopsita, matemáticas, puzle
+
+## fr-FR
+
+**Nom :** Almighty 24
+
+**Description**
+Fais 24 avec quatre cartes ! Un jeu de calcul pour les enfants, avec une perruche sympathique qui applaudit, chante et fait la fête.
+
+- Beaucoup de niveaux, de faciles à difficiles, toujours avec de nouveaux casse-têtes.
+- Des graines à gagner et des œufs à faire éclore : chaque œuf est un mystère qui s'ouvre en le touchant.
+- 23 perruches de couleurs différentes à collectionner.
+- Des tables sans fin, avec des cadeaux à déballer.
+- 188 accessoires à porter : chapeaux, lunettes, nœuds, colliers, crayon, règle et bien plus.
+- Sans publicité, sans compte et sans collecte de données. N'utilise pas internet.
+
+**Nouveautés de cette version**
+Nouvelle langue : le français, avec des textes et des fêtes adaptés, et un petit drapeau qui change avec la langue.
+
+**Mots-clés :** 24, calcul, tables, enfants, perruche, maths, casse-tête
+
 ## Other fields
 
 - Category: Games, Puzzle and trivia (or Education).
