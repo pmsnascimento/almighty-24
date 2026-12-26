@@ -22,7 +22,7 @@ Puzzles are made by a seeded generator, never stored. The same seed gives the sa
 ## 5. Seeds, eggs, levels and cockatiels
 - A game gives up to **3 seeds** (3 without help, 2 with one help, 1 with two). A replay never lowers the seeds already earned and never shows fewer than the game holds.
 - There are **22 levels**. Each level is an **egg** that holds 6 games (12 in the last four levels, the metal ones). The egg shows the colour of the cockatiel inside and its seeds. Levels are grouped in 10 difficulty steps (tiers), with 3 levels in each of the first six steps and 1 in each of the last four.
-- At 90% of the seeds of an egg the next level opens; at 100% the egg hatches and a new cockatiel joins the collection.
+- At 90% of the seeds of an egg the next level opens. When every game of the egg has been won at least once (any number of seeds), the mystery egg appears and, when opened, a new cockatiel joins the collection.
 - 23 cockatiels: the lutino (first one), 18 colours in the first 18 levels, and bronze, silver, gold and platinum in the last four.
 - **Mystery egg:** the egg must be tapped a random number of times (5 to 12). Each tap makes a shell crack sound; the cockatiel only chirps after the egg opens.
 - **First the party, then the egg:** when an egg is full, the win screen first shows the normal celebration for about 5.5 seconds, then the egg to tap. The cockatiel belongs to the player only after the egg is open. If the player leaves before that, the egg stays closed but unlocked: in the levels list the egg shows "Toca no ovo!" and tapping it runs the same hatching (taps, crack sounds, vibration, then "Usar mascote").

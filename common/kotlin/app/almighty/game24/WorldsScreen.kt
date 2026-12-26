@@ -80,7 +80,7 @@ fun EggScreen(p: Progress, s: Screen.Egg, onGo: (Screen) -> Unit, onBack: () -> 
                     Column(Modifier.weight(1f)) {
                         Label(if (p.eggHatched(s.tier, s.egg)) tr(egg.skin.nameKey) else tr("egg_secret"), 20, FontWeight.SemiBold)
                         Label("${p.eggSeeds(s.tier, s.egg)}/${p.eggMaxSeeds(s.tier, s.egg)}", 15, color = C.sub)
-                        Label(if (pending) tr("egg_tap") else if (missing > 0) tr("seeds_goal", missing) else tr("egg_hatched"), 13, color = if (pending) Pal.Blue else C.sub)
+                        Label(if (pending) tr("egg_tap") else if (missing > 0 && !p.eggHatched(s.tier, s.egg)) tr("seeds_goal", missing) else tr("egg_hatched"), 13, color = if (pending) Pal.Blue else C.sub)
                     }
                 }
             }

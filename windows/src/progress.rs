@@ -104,8 +104,8 @@ impl Progress {
     pub fn egg_seeds(&self, c: &Content, tier: i64, egg: usize) -> i64 { Self::egg_range(c, tier, egg).map(|l| self.seeds_for(tier, l)).sum() }
     /// The most seeds the games of one egg can give.
     pub fn egg_max_seeds(&self, c: &Content, tier: i64, egg: usize) -> i64 { Self::egg_range(c, tier, egg).len() as i64 * c.seeds_per_game as i64 }
-    /// True when the egg has all its seeds.
-    pub fn egg_full(&self, c: &Content, tier: i64, egg: usize) -> bool { self.egg_seeds(c, tier, egg) >= self.egg_max_seeds(c, tier, egg) }
+    /// True when every game of the egg was won at least once, with any number of seeds.
+    pub fn egg_full(&self, c: &Content, tier: i64, egg: usize) -> bool { Self::egg_range(c, tier, egg).all(|l| self.seeds_for(tier, l) > 0) }
     /// True when the cockatiel of this egg has already hatched.
     pub fn egg_hatched(&self, tier: i64, egg: usize) -> bool { self.hatched.contains(&format!("{tier}-{egg}")) }
     /// True when every egg of the world is full.

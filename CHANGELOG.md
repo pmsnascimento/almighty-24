@@ -2,6 +2,18 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.17
+
+**Português**
+- **O ovo misterioso aparece quando todos os jogos do nível estão ganhos.** Antes, o ovo só aparecia com as 3 sementes em todos os jogos; quem usava ajudas continuava a avançar de nível sem nunca ver o ovo. Agora basta ganhar cada jogo do ovo uma vez: depois da festa aparece o ovo para tocar e a caturra nasce. As sementes continuam a contar para abrir o ovo seguinte.
+- Ovos já abertos deixam de mostrar a meta de sementes na lista de jogos.
+- Não testado: instalação e atualização em aparelhos reais.
+
+**English**
+- **The mystery egg now appears when every game of the level is won.** Before, the egg only appeared with all 3 seeds in every game; players who used helps kept moving on and never saw the egg. Now each game of the egg only has to be won once: after the party the egg appears to tap and the cockatiel hatches. Seeds still count for opening the next egg.
+- Eggs that are already open no longer show the seed goal in the games list.
+- Not tested: install and update on real devices.
+
 ## 1.0.16
 
 **Português**

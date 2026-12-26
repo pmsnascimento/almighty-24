@@ -133,7 +133,7 @@ impl App {
         self.label(&name, x0 + 120.0, y + 34.0, 20.0, true, c.text, Align::Left);
         self.label(&format!("{have}/{max}"), x0 + 120.0, y + 58.0, 15.0, false, c.sub, Align::Left);
         let pending = self.progress.egg_pending(&self.content, tier, egg_i);
-        let note = if pending { self.tr("egg_tap") } else if missing > 0 { self.trn("seeds_goal", &[&missing.to_string()]) } else { self.tr("egg_hatched") };
+        let note = if pending { self.tr("egg_tap") } else if missing > 0 && !self.progress.egg_hatched(tier, egg_i) { self.trn("seeds_goal", &[&missing.to_string()]) } else { self.tr("egg_hatched") };
         let lines = self.gfx.wrap(&note, 12.0, false, pw - 120.0);
         for (i, l) in lines.iter().take(2).enumerate() { self.label(l, x0 + 120.0, y + 78.0 + i as f32 * 14.0, 12.0, false, c.sub, Align::Left); }
         y += 104.0 + 16.0;

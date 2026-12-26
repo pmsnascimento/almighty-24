@@ -123,8 +123,10 @@ fn seeds_and_eggs_follow_the_rules() {
     let dir = std::env::temp_dir().join(format!("a24-test-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let mut p = Progress::open(&dir, &c);
-    for l in 1..=6 { p.finish_level(1, l, 2); }
-    assert!(p.claim_egg(&c, 1, 6).is_none());
+    for l in 1..=5 { p.finish_level(1, l, 2); }
+    assert!(p.claim_egg(&c, 1, 5).is_none()); // the sixth game was not won yet
+    p.finish_level(1, 6, 1); // one seed is enough: every game of the egg was won once
+    assert!(p.egg_full(&c, 1, 0));
     for l in 1..=6 { p.finish_level(1, l, 3); }
     assert_eq!(p.claim_egg(&c, 1, 6).unwrap().id, "cinzenta");
     assert!(p.claim_egg(&c, 1, 6).is_none());
@@ -135,12 +137,11 @@ fn seeds_and_eggs_follow_the_rules() {
     assert!(r.hatch_egg(&c, 1, 0).is_some() && r.owns("cinzenta") && !r.egg_pending(&c, 1, 0));
     assert!(r.hatch_egg(&c, 1, 0).is_none());
     assert!(!p.world_open(&c, 2));
-    // 90% opens the next egg, but the cockatiel only hatches at 100%.
+    // 90% opens the next egg, and the egg is ready once every game was won.
     assert!(!p.egg_open(&c, 1, 2));
     for l in 7..=17 { p.finish_level(1, l, 3); }
     p.finish_level(1, 18, 2);
-    assert!(p.egg_percent(&c, 1, 2) >= 90 && !p.egg_full(&c, 1, 2));
-    assert!(p.claim_egg(&c, 1, 18).is_none());
+    assert!(p.egg_percent(&c, 1, 2) >= 90 && p.egg_full(&c, 1, 2));
     assert!(p.world_open(&c, 2));
     p.finish_level(1, 18, 3);
     assert!(p.claim_egg(&c, 1, 18).is_some());

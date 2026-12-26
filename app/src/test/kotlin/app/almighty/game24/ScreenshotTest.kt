@@ -39,7 +39,7 @@ class ScreenshotTest {
 
     @Composable
     private fun Frame(colors: Colors, content: @Composable () -> Unit) {
-        CompositionLocalProvider(LocalColors provides colors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.16") { Box(Modifier.fillMaxSize().background(colors.bg)) { content() } }
+        CompositionLocalProvider(LocalColors provides colors, LocalTexts provides Texts("pt"), LocalVersion provides "1.0.17") { Box(Modifier.fillMaxSize().background(colors.bg)) { content() } }
     }
 
     private fun play(colors: Colors, p: Progress = progress()) {
@@ -50,7 +50,7 @@ class ScreenshotTest {
     private fun tap(vararg d: String) = d.forEach { rule.onNodeWithContentDescription(it).performClick(); rule.waitForIdle() }
 
     @Test fun homeLight() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, null, {}) {} } }; shot("home-light") }
-    @Test fun homeUpdate() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, app.almighty.game24.engine.Updates.Info("1.0.17", "https://github.com/x", null), {}) {} } }; shot("home-update") }
+    @Test fun homeUpdate() { val p = progress(); rule.setContent { Frame(LightColors) { HomeScreen(p, app.almighty.game24.engine.Updates.Info("1.0.18", "https://github.com/x", null), {}) {} } }; shot("home-update") }
     @Test fun homeDark() { val p = progress(); rule.setContent { Frame(DarkColors) { HomeScreen(p, null, {}) {} } }; shot("home-dark") }
 
     @Test fun worldsAmoled() {
@@ -150,7 +150,7 @@ class ScreenshotTest {
 
     @Test fun settings() {
         val p = progress()
-        rule.setContent { Frame(LightColors) { SettingsScreen(p, "1.0.16", {}, {}, {}, {}) } }
+        rule.setContent { Frame(LightColors) { SettingsScreen(p, "1.0.17", {}, {}, {}, {}) } }
         shot("settings")
     }
 
@@ -175,12 +175,11 @@ class ScreenshotTest {
 
     @Test fun rewardRules() {
         val p = progress()
-        for (l in 1..6) p.finishLevel(1, l, 2) // all games played, but only 2 seeds each
-        kotlin.test.assertNull(p.claimEgg(1, 6))
+        for (l in 1..5) p.finishLevel(1, l, 2)
+        kotlin.test.assertNull(p.claimEgg(1, 5)) // the sixth game was not won yet
         kotlin.test.assertTrue(!p.eggFull(1, 0))
-        for (l in 1..5) p.finishLevel(1, l, 3)
-        kotlin.test.assertNull(p.claimEgg(1, 5)) // the sixth game is still short
-        p.finishLevel(1, 6, 3)
+        p.finishLevel(1, 6, 1) // one seed is enough: every game of the egg was won once
+        kotlin.test.assertTrue(p.eggFull(1, 0))
         val s = p.claimEgg(1, 6)
         kotlin.test.assertNotNull(s)
         kotlin.test.assertEquals("cinzenta", s.id)
@@ -191,10 +190,9 @@ class ScreenshotTest {
         for (l in 7..12) p.finishLevel(1, l, 3)
         for (l in 13..17) p.finishLevel(1, l, 3)
         p.finishLevel(1, 18, 2)
-        kotlin.test.assertTrue(p.eggPercent(1, 2) >= 90 && !p.eggFull(1, 2))
-        kotlin.test.assertNull(p.claimEgg(1, 18))
+        kotlin.test.assertTrue(p.eggPercent(1, 2) >= 90 && p.eggFull(1, 2))
         kotlin.test.assertTrue(p.worldOpen(2))
-        p.finishLevel(1, 18, 3); p.claimEgg(1, 18)
+        p.claimEgg(1, 18)
         kotlin.test.assertTrue(p.worldDone(1))
         kotlin.test.assertTrue(p.worldOpen(2))
         for (t in 7..10) for (l in 1..Worlds.of(t).games) { p.finishLevel(t, l, 3) }

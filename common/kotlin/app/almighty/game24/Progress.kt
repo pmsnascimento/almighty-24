@@ -60,7 +60,7 @@ class Progress(dir: File) {
     /** Seeds earned in the whole game. */
     fun totalSeeds() = seeds.values.sum()
 
-    /** An egg is full when every game in it has all its seeds. */
+    /** An egg is full when every game in it was won once. */
     private fun eggRange(tier: Int, egg: Int): IntRange {
         val w = Worlds.of(tier)
         val first = w.firstLevel(egg)
@@ -70,8 +70,8 @@ class Progress(dir: File) {
     fun eggSeeds(tier: Int, egg: Int) = eggRange(tier, egg).sumOf { seedsFor(tier, it) }
     /** The most seeds an egg can give. */
     fun eggMaxSeeds(tier: Int, egg: Int) = eggRange(tier, egg).count() * Worlds.SEEDS_PER_GAME
-    /** True when every game of the egg has all its seeds. */
-    fun eggFull(tier: Int, egg: Int) = eggSeeds(tier, egg) >= eggMaxSeeds(tier, egg)
+    /** True when every game of the egg was won at least once, with any number of seeds. */
+    fun eggFull(tier: Int, egg: Int) = eggRange(tier, egg).all { seedsFor(tier, it) > 0 }
     /** True when the cockatiel of this egg was already given to the player. */
     fun eggHatched(tier: Int, egg: Int) = "$tier-$egg" in hatched
     /** True when all eggs of the world are full. */
@@ -79,7 +79,7 @@ class Progress(dir: File) {
     /** How much of the egg is done, from 0 to 100. */
     fun eggPercent(tier: Int, egg: Int) = eggSeeds(tier, egg) * 100 / eggMaxSeeds(tier, egg)
 
-    /** An egg opens when the one before it has 90% of its seeds. The cockatiel only hatches at 100%. */
+    /** An egg opens when the one before it has 90% of its seeds. The cockatiel is ready when every game of the egg was won once. */
     fun eggOpen(tier: Int, egg: Int): Boolean = when {
         tier < startTier || (tier == startTier && egg == 0) -> true
         egg > 0 -> eggPercent(tier, egg - 1) >= OPEN_PERCENT
