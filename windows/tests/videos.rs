@@ -11,7 +11,7 @@ fn app(name: &str) -> App {
     almighty24::ui::acc::set_today(Some(almighty24::ui::acc::days_from_civil(2026, 11, 20)));
     let dir = std::env::temp_dir().join(format!("a24-video-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
-    App::new(&dir, false, "pt", "1.0.17").expect("fonts")
+    App::new(&dir, false, "pt", "1.0.18").expect("fonts")
 }
 
 /// Sounds to play: (second, kind, seed).

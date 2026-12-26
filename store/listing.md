@@ -7,7 +7,7 @@ Texts for the Partner Center. Portuguese first, English below.
 **Nome:** Almighty 24
 
 **Descrição**
-Faz 24 com quatro cartas! Um jogo de contas para crianças, com uma caturrinha simpática que aplaude, canta e faz festas.
+Faz 24 com quatro números! Um jogo de contas para crianças, com uma caturrinha simpática que aplaude, canta e faz festas.
 
 - Muitos níveis, de fáceis a difíceis, sempre com puzzles novos.
 - Sementes para ganhar e ovos para chocar: cada ovo é um mistério que se abre com toques.
@@ -26,7 +26,7 @@ Muitos mais adereços, presentes para desembrulhar na Tabuada, adereços para ca
 **Name:** Almighty 24
 
 **Description**
-Make 24 with four cards! A maths game for children, with a friendly cockatiel that cheers, sings and celebrates.
+Make 24 with four numbers! A maths game for children, with a friendly cockatiel that cheers, sings and celebrates.
 
 - Many levels, from easy to hard, always with new puzzles.
 - Seeds to earn and eggs to hatch: every egg is a mystery that opens with taps.
@@ -45,7 +45,7 @@ Many more accessories, presents to unwrap in the times table, a Wardrobe for eve
 **Nombre:** Almighty 24
 
 **Descripción**
-¡Haz 24 con cuatro cartas! Un juego de cuentas para niños, con una calopsita simpática que aplaude, canta y hace fiestas.
+¡Haz 24 con cuatro números! Un juego de cuentas para niños, con una calopsita simpática que aplaude, canta y hace fiestas.
 
 - Muchos niveles, de fáciles a difíciles, siempre con puzles nuevos.
 - Semillas para ganar y huevos para incubar: cada huevo es un misterio que se abre con toques.
@@ -64,7 +64,7 @@ Nueva lengua: español, con textos y fiestas adaptados, y una banderita que camb
 **Nom :** Almighty 24
 
 **Description**
-Fais 24 avec quatre cartes ! Un jeu de calcul pour les enfants, avec une perruche sympathique qui applaudit, chante et fait la fête.
+Fais 24 avec quatre nombres ! Un jeu de calcul pour les enfants, avec une perruche sympathique qui applaudit, chante et fait la fête.
 
 - Beaucoup de niveaux, de faciles à difficiles, toujours avec de nouveaux casse-têtes.
 - Des graines à gagner et des œufs à faire éclore : chaque œuf est un mystère qui s'ouvre en le touchant.

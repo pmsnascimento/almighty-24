@@ -4,23 +4,23 @@
     {
       "id": "base",
       "file": "packs/base.json",
-      "version": "1.0.17",
+      "version": "1.0.18",
       "minApp": "0.9.0",
-      "sha256": "6c08343e8c48b51eba961b3aa4288ef2a9ce76e820642a2b96b29fbe334d3f7c"
+      "sha256": "00184e76fa55a88a69ab6dd7d690a9be13f9eec23f5bae8a939323ecd7725fbc"
     },
     {
       "id": "lang-es",
       "file": "packs/lang-es.json",
-      "version": "1.0.17",
+      "version": "1.0.18",
       "minApp": "0.9.0",
-      "sha256": "8db4a29d885932afc42de8615b68f4c44bfb19c621f68aade989c9854c1d69e8"
+      "sha256": "ecd26360241e307a11ad94d4257dba328a04f2ae00b91c82ad3725df598d02c2"
     },
     {
       "id": "lang-fr",
       "file": "packs/lang-fr.json",
-      "version": "1.0.17",
+      "version": "1.0.18",
       "minApp": "0.9.0",
-      "sha256": "7de436ce6a607ed7f7b655ab40af5534ae7b2ef13fac23fcac51ebcc25d62108"
+      "sha256": "06d6dfb6608d49933e9b973bca12a15354805639bf7b4f3fbca9ab13c32e5548"
     }
   ]
 }

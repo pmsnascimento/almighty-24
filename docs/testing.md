@@ -16,7 +16,7 @@ You need JDK 17+, the Android SDK (`ANDROID_HOME`), `gradle`, Rust (`cargo`) and
 | Layer | Where | What it proves |
 |---|---|---|
 | Content packs | `levels/tools/validate.py` | The pack follows the schema, texts are not too long, the SHA-256 in `levels/index.json` is right. |
-| Kotlin engine | `engine/src/test/.../EngineTest.kt` (43 tests) | Exact fractions, solver counts over all four-card sets, generator rules per tier, moves, undo, hints, times-table questions, message variety, update version rules, chirp sounds. |
+| Kotlin engine | `engine/src/test/.../EngineTest.kt` (43 tests) | Exact fractions, solver counts over all four-number sets, generator rules per tier, moves, undo, hints, times-table questions, message variety, update version rules, chirp sounds. |
 | Android screens | `app/src/test/.../ScreenshotTest.kt` (28 tests), `TabletScreenshotTest.kt` (9 tests), `ShortScreenshotTest.kt` (1 test) | Every screen and state renders in light, dark and AMOLED, and the main screens fit in a 1280 x 800 dp landscape window (tablets, right and left hand, huge size) and in a short window. The pictures go to `app/build/shots/`. |
 | Rust engine | `windows/tests/engine.rs` | The same checks as Kotlin on the Rust port, plus saving and loading of progress, accessories, seeds and eggs, update parsing, text parity (see below). |
 | Rust screens | `windows/tests/shots.rs` | Every screen renders, taps do the right thing, the sounds and the wardrobe swipe work, random taps never crash, and the cockatiel goes quiet when nobody touches the screen. The pictures go to `windows/target/shots/`. |

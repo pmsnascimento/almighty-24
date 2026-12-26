@@ -2,6 +2,18 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.18
+
+**Português**
+- **"Números" em vez de "cartas".** Os quatro valores do jogo são números, não cartas: todas as falas da caturra, os textos da app, as descrições, o README, a documentação e as fichas das lojas foram reescritos. A carta de amor e a carta para a mãe (adereços) mantêm o nome.
+- Vale para português, inglês, espanhol e francês (em francês, "nombres").
+- Não testado: revisão por falantes nativos de espanhol e francês e testes em aparelhos reais.
+
+**English**
+- **"Numbers" instead of "cards".** The four values in the game are numbers, not cards: all cockatiel lines, app texts, descriptions, README, documentation and store listings were rewritten. The love letter and the letter for mum (accessories) keep their names.
+- Applies to Portuguese, English, Spanish and French (in French, "nombres").
+- Not tested: review by native Spanish and French speakers and tests on real devices.
+
 ## 1.0.17
 
 **Português**

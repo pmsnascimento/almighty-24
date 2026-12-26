@@ -6,7 +6,7 @@
 
 ## O que é?
 
-Um jogo de cartas para aprender a fazer contas! Tens **quatro cartas com números** e tens de chegar ao **24**, juntando as cartas com **+ − × ÷**.
+Um jogo de números para aprender a fazer contas! Tens **quatro números** e tens de chegar ao **24**, juntando-os com **+ − × ÷**.
 
 Uma caturrinha simpática joga contigo. Ela fica contente quando acertas, anima-te a tentar outra vez, pensa em voz alta e canta quando ganhas. É sempre simpática! Em vez de voz falada, ela fala em balões de texto e com pios de passarinho.
 
@@ -18,15 +18,15 @@ Uma caturrinha simpática joga contigo. Ela fica contente quando acertas, anima-
 
 ## Como se joga?
 
-1. Toca numa carta, depois numa conta (+ − × ÷), depois noutra carta.
-2. As duas cartas juntam-se numa só. Repete até sobrar uma carta.
+1. Toca num número, depois numa conta (+ − × ÷), depois noutro número.
+2. Os dois números juntam-se num só. Repete até sobrar um número.
 3. Se der **24**, ganhaste! 🎉
 
-- **Desfazer** volta um passo atrás e **Recomeçar** põe as cartas como estavam. Os dois são grátis, sempre.
+- **Desfazer** volta um passo atrás e **Recomeçar** põe os números como estavam. Os dois são grátis, sempre.
 - **Ajuda** (no máximo duas por jogo): responde a uma pergunta da tabuada e a caturrinha mostra um bom passo seguinte. Se o 24 já não der, ela sugere desfazer. Cada ajuda gasta uma semente do jogo.
 - As divisões que não dão certo ficam em fração (por exemplo 8/3), nunca arredondadas.
 - Jogas ao teu ritmo, com todo o tempo do mundo, e podes tentar quantas vezes quiseres.
-- Os jogos são criados por um algoritmo: nunca são iguais e ficam mais difíceis aos poucos (10 graus de dificuldade). A caturrinha reage ao que está mesmo certo ou errado nas cartas, não a uma resposta guardada.
+- Os jogos são criados por um algoritmo: nunca são iguais e ficam mais difíceis aos poucos (10 graus de dificuldade). A caturrinha reage ao que está mesmo certo ou errado nos números, não a uma resposta guardada.
 
 <p align="center">
 <img src="docs/screenshots/windows-help.png" width="200" alt="Pergunta da ajuda">
@@ -157,15 +157,15 @@ Todos os direitos reservados. Uso pessoal gratuito. Ver [LICENSE](LICENSE).
 
 # Almighty 24 🐦
 
-A card game that makes maths fun! You get **four number cards** and you must reach **24** by joining them with **+ − × ÷**. A friendly cockatiel plays with you: she cheers when you do well, cheers you on to try again, thinks out loud and sings when you win. She is always kind! Instead of a spoken voice, she talks in text bubbles and bird chirps.
+A number game that makes maths fun! You get **four numbers** and you must reach **24** by joining them with **+ − × ÷**. A friendly cockatiel plays with you: she cheers when you do well, cheers you on to try again, thinks out loud and sings when you win. She is always kind! Instead of a spoken voice, she talks in text bubbles and bird chirps.
 
 ### How to play
 
-1. Tap a card, then an operation (+ − × ÷), then another card.
-2. The two cards become one. Keep going until one card is left.
+1. Tap a number, then an operation (+ − × ÷), then another number.
+2. The two numbers become one. Keep going until one number is left.
 3. If it is **24**, you win! 🎉
 
-- **Undo** goes one step back and **Restart** puts the cards back as they were. Both are free, always.
+- **Undo** goes one step back and **Restart** puts the numbers back as they were. Both are free, always.
 - **Help** (at most two per game): answer a times-table question and the cockatiel shows a good next step. If 24 can no longer be reached, she suggests Undo. Each help costs one seed of the game.
 - Divisions that do not come out whole stay as fractions (for example 8/3), never rounded.
 - You play at your own pace, with all the time in the world, and can try as many times as you like.
