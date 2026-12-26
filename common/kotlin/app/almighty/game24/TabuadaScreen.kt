@@ -50,7 +50,8 @@ fun TabuadaScreen(p: Progress, onBack: () -> Unit) {
     // She knows this is the times table, so she speaks about the times table.
     LaunchedEffect(Unit) { text = phrases.say(Cat.TabStart); speakId++; Sounds.greet() }
     LaunchedEffect(party) { if (party != null) { delay(3600); party = null } }
-    LaunchedEffect(speakId) { if (speakId > 0) { shown = true; delay(readTime(text)); shown = false } }
+    var speakUntil by remember { mutableLongStateOf(0L) }
+    LaunchedEffect(speakId) { if (speakId > 0) { shown = true; speakUntil = System.currentTimeMillis() + readTime(text) + SPEECH_PAUSE_MS; delay(readTime(text)); shown = false } }
     // After an answer, wait a moment and then show the next question.
     LaunchedEffect(picked) {
         if (picked != null) { delay(1700); q = tab.helpQuestion(); picked = null; mood = Mood.Idle }
@@ -61,10 +62,13 @@ fun TabuadaScreen(p: Progress, onBack: () -> Unit) {
         // While she waits she thinks out loud or chats about something, with a small chirp each time.
         if (picked == null) {
             delay(Random.nextLong(9000, 12000))
+            // Never in the middle of a line she is still saying: wait until it was read.
+            while (System.currentTimeMillis() < speakUntil) delay(500)
             // Only when the player is slow: she thinks (a tiny peep) or gives a times table hint.
             hint = p.indirectHelp && Random.nextBoolean()
             thought = phrases.say(if (hint) Cat.TabHint else Cat.TabThink)
             Sounds.think(); cue = Cue(Act.Think)
+            speakUntil = System.currentTimeMillis() + readTime(thought ?: "") + SPEECH_PAUSE_MS
             delay(readTime(thought ?: "")); thought = null
         }
     }
@@ -76,15 +80,16 @@ fun TabuadaScreen(p: Progress, onBack: () -> Unit) {
             val t = (side - GAP * 2) / 3
             val land = LocalLayout.current.landscape
             if (land) SideContent {
-                Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Mascot(220.dp, mood, pulse, cue = cue)
-                    Box(Modifier.widthIn(max = 380.dp).heightIn(min = 120.dp), contentAlignment = Alignment.TopCenter) {
-                        val content = if (shown) text to false else thought?.let { it to !hint }
-                        val holder = remember { arrayOf("" to false) }
-                        if (content != null) holder[0] = content
-                        Pop(content != null) { Bubble(holder[0].first, thought = holder[0].second) }
-                    }
-                }
+                // The bubble sits above her with its tail pointing down, in a band of fixed height so she never moves.
+                BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { val sideH = this.maxHeight; Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                     Box(Modifier.widthIn(max = 380.dp).heightIn(min = 150.dp), contentAlignment = Alignment.BottomCenter) {
+                         val content = if (shown) text to false else thought?.let { it to !hint }
+                         val holder = remember { arrayOf("" to false) }
+                         if (content != null) holder[0] = content
+                         Pop(content != null) { Bubble(holder[0].first, thought = holder[0].second, down = true) }
+                     }
+                     Mascot(minOf(220.dp, (sideH - 230.dp).coerceAtLeast(100.dp)), mood, pulse, cue = cue)
+                 } }
             }
             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(GAP * 2, Alignment.CenterVertically)) {
                 if (!land) Row(Modifier.width(side).height(96.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -139,7 +144,7 @@ fun TabuadaScreen(p: Progress, onBack: () -> Unit) {
                                             cue = Cue(listOf(Act.Wink, Act.Nod, Act.Smile, Act.Giggle, Act.Crest).random())
                                         }
                                         else -> {
-                                            text = phrases.say(Cat.TabGood); if (Random.nextInt(100) < 55) Sounds.good()
+                                            text = phrases.say(Cat.TabGood); Sounds.good()
                                             cue = Cue(listOf(Act.Hop, Act.Bounce, Act.Nod, Act.Hearts, Act.Stars, Act.Wink, Act.Giggle, Act.Dance, Act.Smile).random())
                                         }
                                     }

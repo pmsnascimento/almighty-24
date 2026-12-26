@@ -63,7 +63,7 @@ fun WardrobeScreen(p: Progress, onBack: () -> Unit) {
             text = T.get("ward_swipe_${n + 1}"); speakId++
             cue = Cue(if (Random.nextBoolean()) Act.Left else Act.Right)
             Sounds.hint()
-            delay(readTime(text).toLong() * 1000 + Random.nextLong(12000, 26000))
+            delay(readTime(text) + Random.nextLong(12000, 26000))
         }
     }
     val skin = Skins.byId(skinId)

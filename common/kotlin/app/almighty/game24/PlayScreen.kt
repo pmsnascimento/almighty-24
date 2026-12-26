@@ -31,7 +31,6 @@ import kotlin.random.Random
 const val MAX_HELPS = 2
 
 /** How long after a line she keeps quiet about moves, so a child can read it (in milliseconds). */
-private const val SPEAK_GAP_MS = 7_000L
 
 /** One puzzle screen. The puzzle is made on a background thread from the seed, then the board is shown. */
 @Composable
@@ -101,7 +100,6 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
     fun speak(x: Say) {
         // A remark about a move waits until the child had time to read the last line.
         if ((x is Say.Good || x is Say.Curious) && System.currentTimeMillis() < speakUntil) { lastInput++; return }
-        speakUntil = System.currentTimeMillis() + SPEAK_GAP_MS
         say = x; speakId++; lastInput++
         when (x) {
             is Say.Good -> { Sounds.good(); cue = Cue(listOf(Act.Hop, Act.Bounce, Act.Nod, Act.Smile, Act.Wink, Act.Hearts, Act.Stars, Act.Dance, Act.Giggle).random()) }
@@ -169,7 +167,8 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
         }
     }
     // The bubble is only there while she speaks. When the player waits for a while she thinks out loud.
-    LaunchedEffect(speakId) { shown = true; delay(readTime(text)); shown = false }
+    // A line is shown for the whole reading time; nothing of her own (thought, remark about a move) starts before it ends.
+    LaunchedEffect(speakId) { shown = true; speakUntil = System.currentTimeMillis() + readTime(text) + SPEECH_PAUSE_MS; delay(readTime(text)); shown = false }
     LaunchedEffect(lastInput) {
         // Nobody touching: she thinks out loud a few times, then waits quietly until the next touch.
         repeat(4) {
@@ -192,6 +191,7 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
                 }
             } else phrases.say(cat)
             Sounds.think(); cue = Cue(Act.Think)
+            speakUntil = System.currentTimeMillis() + readTime(thought ?: "") + SPEECH_PAUSE_MS
             delay(readTime(thought ?: ""))
             thought = null
         }
@@ -205,15 +205,16 @@ fun Board(p: Progress, s: Screen.Play, pz: Puzzle, onGo: (Screen) -> Unit, onExi
         val head = if (land) 0.dp else 96.dp
         val avail = maxHeight - head - GAP * (if (land) 3 else 4) - 16.dp - (if (p.showSolutions) 52.dp else 0.dp)
         if (land) SideContent {
-            Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Mascot(220.dp, mood, pulse, cue = cue)
-                Box(Modifier.widthIn(max = 380.dp).heightIn(min = 120.dp), contentAlignment = Alignment.TopCenter) {
-                    val content = if (shown) text to false else thought?.let { it to !idea }
-                    val holder = remember { arrayOf("" to false) }
-                    if (content != null) holder[0] = content
-                    Pop(content != null) { Bubble(holder[0].first, thought = holder[0].second) }
-                }
-            }
+            // The bubble sits above her with its tail pointing down, in a band of fixed height so she never moves.
+            BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { val sideH = this.maxHeight; Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                 Box(Modifier.widthIn(max = 380.dp).heightIn(min = 150.dp), contentAlignment = Alignment.BottomCenter) {
+                     val content = if (shown) text to false else thought?.let { it to !idea }
+                     val holder = remember { arrayOf("" to false) }
+                     if (content != null) holder[0] = content
+                     Pop(content != null) { Bubble(holder[0].first, thought = holder[0].second, down = true) }
+                 }
+                 Mascot(minOf(220.dp, (sideH - 230.dp).coerceAtLeast(100.dp)), mood, pulse, cue = cue)
+             } }
         }
         val side = minOf(maxWidth - 32.dp, (avail + GAP * 1.5f) / 1.5f)
         val card = (side - GAP) / 2

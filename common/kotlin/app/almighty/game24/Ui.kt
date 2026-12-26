@@ -395,16 +395,28 @@ fun Celebration(variant: Int, modifier: Modifier = Modifier) {
 @Composable
 fun Confetti(modifier: Modifier = Modifier) = Celebration(0, modifier)
 
-/** Speech bubble (with a small tail) or thought bubble (with small circles), both pointing left to the mascot. */
+/**
+ * Speech bubble (with a small tail) or thought bubble (with small circles). By default it points left to the mascot;
+ * with [down] it sits above her and the tail (or the circles) point down to her.
+ */
 @Composable
-fun Bubble(text: String, modifier: Modifier = Modifier, thought: Boolean = false) {
+fun Bubble(text: String, modifier: Modifier = Modifier, thought: Boolean = false, down: Boolean = false) {
     val fill = if (thought) C.card else C.bubble
     val line = C.border
-    Box(
-        modifier.drawBehind {
+    Box(modifier.padding(bottom = if (down) 24.dp else 0.dp)) { Box(
+        Modifier.drawBehind {
             val r = minOf(if (thought) 30.dp.toPx() else 20.dp.toPx(), size.height * 0.45f)
             val d = density
-            if (thought) {
+            if (down) {
+                val cx = size.width / 2f
+                if (thought) {
+                    drawCircle(fill, 5f * d, Offset(cx, size.height + 8f * d)); drawCircle(line, 5f * d, Offset(cx, size.height + 8f * d), style = Stroke(1f * d))
+                    drawCircle(fill, 3f * d, Offset(cx + 4f * d, size.height + 19f * d)); drawCircle(line, 3f * d, Offset(cx + 4f * d, size.height + 19f * d), style = Stroke(1f * d))
+                } else {
+                    val tail = Path().apply { moveTo(cx - 10f * d, size.height - 2f * d); lineTo(cx, size.height + 14f * d); lineTo(cx + 10f * d, size.height - 2f * d); close() }
+                    drawPath(tail, fill)
+                }
+            } else if (thought) {
                 drawCircle(fill, 5f * d, Offset(-8f * d, size.height * 0.55f)); drawCircle(line, 5f * d, Offset(-8f * d, size.height * 0.55f), style = Stroke(1f * d))
                 drawCircle(fill, 3f * d, Offset(-18f * d, size.height * 0.75f)); drawCircle(line, 3f * d, Offset(-18f * d, size.height * 0.75f), style = Stroke(1f * d))
             } else {
@@ -414,7 +426,7 @@ fun Bubble(text: String, modifier: Modifier = Modifier, thought: Boolean = false
             drawRoundRect(fill, cornerRadius = androidx.compose.ui.geometry.CornerRadius(r))
             if (thought) drawRoundRect(line, cornerRadius = androidx.compose.ui.geometry.CornerRadius(r), style = Stroke(1f * d))
         }.padding(horizontal = 16.dp, vertical = 12.dp),
-    ) { Label(text, 17, FontWeight.SemiBold, if (thought) C.sub else C.text) }
+    ) { Label(text, 17, FontWeight.SemiBold, if (thought) C.sub else C.text) } }
 }
 
 /** The small icons of the game. All are drawn with code, no image files. */
@@ -583,7 +595,10 @@ fun ToastHost() {
 }
 
 /** How long a caption stays: longer texts stay longer. */
-internal fun readTime(text: String): Long = (4500 + 90L * text.length).coerceIn(5500L, 11000L)
+internal fun readTime(text: String): Long = (5000 + 110L * text.length).coerceIn(6500L, 13000L)
+
+/** Quiet time after a line has been read, before the next remark of her own (a thought, a nudge) may start. */
+internal const val SPEECH_PAUSE_MS = 1_500L
 
 /** Widest the game is drawn (in dp). On a tablet or a wide window the screens stay this wide, in the middle. */
 val MAX_CONTENT_WIDTH = 560.dp

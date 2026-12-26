@@ -50,7 +50,7 @@ impl App {
         let skin_id = self.progress.selected_skin.clone();
         let sing = self.sing_ok();
         let pose = pl.anim.pose(self.now, pl.mood, &mut self.rng, sing);
-        let (mx, my, ms) = if self.wide { (self.side_cx() - 110.0, self.lh * 0.5 - 220.0, 220.0) } else { (sx, y + 8.0, 80.0) };
+        let (mx, my, ms) = if self.wide { let (wm, wt, _) = self.wide_mascot(); (self.side_cx() - wm / 2.0, wt, wm) } else { (sx, y + 8.0, 80.0) };
         self.mascot(&skin_id, mx, my, ms, pose);
         self.side_drawn = true;
         self.mascot_rect = (0.0, 0.0, 0.0);
@@ -58,7 +58,7 @@ impl App {
         let now = self.now;
         if pl.say != pl.last_say { pl.last_say = pl.say.clone(); pl.say_at = now; }
         let idle_from = pl.last_input.max(pl.thought_at + 4.8);
-        if pl.thought.is_none() && !pl.won && pl.lonely < MAX_LONELY && now - idle_from >= 14.0 + 2.0 * pl.lonely as f32 + (pl.thought_at * 7.0).fract() * 4.0 && now - pl.say_at > SPEAK_GAP {
+        if pl.thought.is_none() && !pl.won && pl.lonely < MAX_LONELY && now - idle_from >= 14.0 + 2.0 * pl.lonely as f32 + (pl.thought_at * 7.0).fract() * 4.0 && now - pl.say_at > read_time(&pl.say) + SPEECH_PAUSE {
             pl.lonely += 1;
             let lang = self.lang();
             // Waiting a long time: she thinks (a tiny peep) or, when gentle hints are on, says a very light hint about this very game.
@@ -89,7 +89,7 @@ impl App {
             else if let Some(t) = &pl.thought { (t.clone(), now - pl.thought_at, read_time(t), !pl.idea) } else { (String::new(), -1.0, 0.0, false) };
         let k = Self::pop(age, life);
         if k > 0.02 {
-            if self.wide { self.bubble(&text, self.side_cx() - 150.0, my + ms + 60.0, 300.0, k, thought); } else { self.bubble(&text, sx + 92.0, y + 48.0, side - 92.0, k, thought); }
+            if self.wide { let (_, _, bb) = self.wide_mascot(); self.bubble_above(&text, self.side_cx(), bb, 300.0, k, thought); } else { self.bubble(&text, sx + 92.0, y + 48.0, side - 92.0, k, thought); }
         }
         y += head + if self.wide { 0.0 } else { GAP };
         // cards
@@ -301,7 +301,7 @@ impl App {
         } else { pl.sel_a = if a == Some(i) { None } else { Some(i) }; pl.sel_op = None; }
         if tick { self.buzz(&crate::chirps::BUZZ_TICK); }
         // A remark about a move waits until the child had time to read the last line.
-        if matches!(cat, Some(Cat::Good | Cat::Curious)) && self.play.as_ref().map_or(false, |p| self.now - p.say_at < SPEAK_GAP) { cat = None; }
+        if matches!(cat, Some(Cat::Good | Cat::Curious)) && self.play.as_ref().map_or(false, |p| self.now - p.say_at < read_time(&p.say) + SPEECH_PAUSE || p.thought.is_some()) { cat = None; }
         let mut reward = None;
         if let Some((t, l, n)) = won_reward { self.progress.finish_level(t, l, n); reward = self.progress.pending_egg(&self.content, t, l); }
         if let Some(c) = cat { let s = self.say(c, ""); if let Some(pl) = &mut self.play { pl.say = s; if reward.is_some() { pl.taps = 0; pl.taps_need = 5 + self.rng.below(8) as u32; pl.tap_at = -10.0; pl.hatch_at = -10.0; pl.peeped = false; pl.chosen_at = -10.0; } pl.reward = reward; } }

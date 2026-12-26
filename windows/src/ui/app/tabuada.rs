@@ -52,7 +52,7 @@ impl App {
             Cat::TabMilestone => { self.sound(Kind::Win); self.buzz(&crate::chirps::BUZZ_FINISH); self.tab_cue(&[Act::Twirl, Act::Dance, Act::Bounce, Act::Giggle]); }
             Cat::TabStreak => { self.v_streak(); self.tab_cue(&[Act::Dance, Act::Bounce, Act::Twirl, Act::Wow, Act::Stars]); }
             Cat::TabChat => { self.v_tap(); self.tab_cue(&[Act::Wink, Act::Nod, Act::Smile, Act::Giggle, Act::Crest]); }
-            Cat::TabGood => { if self.rng.below(100) < 55 { self.v_good(); } self.tab_cue(&[Act::Hop, Act::Bounce, Act::Nod, Act::Hearts, Act::Stars, Act::Wink, Act::Giggle, Act::Dance, Act::Smile]); }
+            Cat::TabGood => { self.v_good(); self.tab_cue(&[Act::Hop, Act::Bounce, Act::Nod, Act::Hearts, Act::Stars, Act::Wink, Act::Giggle, Act::Dance, Act::Smile]); }
             _ => { self.v_soft(); self.tab_cue(&[Act::Left, Act::Right, Act::Nod, Act::Crest]); }
         }
         if let Some(t) = &mut self.tabuada {
@@ -87,12 +87,12 @@ impl App {
         let skin_id = self.progress.selected_skin.clone();
         let sing = self.sing_ok();
         let pose = t.anim.pose(now, t.mood, &mut self.rng, sing);
-        let (mx, my, ms) = if self.wide { (self.side_cx() - 110.0, self.lh * 0.5 - 220.0, 220.0) } else { (sx, y + 8.0, 80.0) };
+        let (mx, my, ms) = if self.wide { let (wm, wt, _) = self.wide_mascot(); (self.side_cx() - wm / 2.0, wt, wm) } else { (sx, y + 8.0, 80.0) };
         self.mascot(&skin_id, mx, my, ms, pose);
         self.side_drawn = true;
         self.mascot_rect = (0.0, 0.0, 0.0);
         // She speaks about the times table; when the player waits, she thinks out loud.
-        if t.thought.is_none() && t.picked.is_none() && t.lonely < MAX_LONELY && now >= t.next_think && now - t.text_at >= 4.6 && now - t.last_input >= 6.0 {
+        if t.thought.is_none() && t.picked.is_none() && t.lonely < MAX_LONELY && now >= t.next_think && now - t.text_at >= read_time(&t.text) + SPEECH_PAUSE && now - t.last_input >= 6.0 {
             let lang = self.lang();
             // Only when the player is slow: she thinks (a tiny peep) or gives a times table hint.
             t.idea = self.progress.indirect_help && self.rng.below(2) == 0;
@@ -109,7 +109,7 @@ impl App {
             else if let Some(th) = &t.thought { (th.clone(), now - t.thought_at, read_time(th), !t.idea) } else { (String::new(), -1.0, 0.0, false) };
         let k = if age < 0.0 { 0.0 } else { Self::pop(age, life) };
         if k > 0.02 {
-            if self.wide { self.bubble(&txt, self.side_cx() - 150.0, my + ms + 60.0, 300.0, k, thought); } else { self.bubble(&txt, sx + 92.0, y + 48.0, side - 92.0, k, thought); }
+            if self.wide { let (_, _, bb) = self.wide_mascot(); self.bubble_above(&txt, self.side_cx(), bb, 300.0, k, thought); } else { self.bubble(&txt, sx + 92.0, y + 48.0, side - 92.0, k, thought); }
         }
         y += head + GAP * 2.0;
         self.gfx.rrect(sx, y, side, qh, 28.0, Some(color(c.card, 1.0)), Some((color(c.border, 1.0), 1.0)));

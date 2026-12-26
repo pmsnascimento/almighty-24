@@ -2,6 +2,24 @@
 
 As notas de cada versão estão primeiro em português e depois em inglês. / Release notes are in Portuguese first, then English.
 
+## 1.0.19
+
+**Português**
+- **Balões por cima da caturra no modo horizontal.** Com o ecrã deitado, o balão da fala (ou do pensamento) fica por cima dela e a seta aponta para baixo, para ela. A caturra ajusta o tamanho em ecrãs baixos.
+- **Mais tempo para ler.** Cada balão dura mais (entre 6,5 e 13 segundos, conforme o tamanho do texto).
+- **Tempos alinhados.** Uma fala nunca é cortada nem se mistura com outra: depois de uma fala ou de um pensamento há uma pequena pausa antes da seguinte. Os pensamentos da Tabuada esperam que a fala acabe. Respostas diretas (vitória, ajuda, desfazer) continuam a responder logo.
+- **Todas as falas têm o seu pio.** Na Tabuada, as respostas certas faziam pio só às vezes; agora fazem sempre. Os adereços mantêm só o som de roupa.
+- Corrigido: a dica do roupeiro quase nunca se repetia.
+- Não testado: aparelhos reais.
+
+**English**
+- **Bubbles above the cockatiel in landscape.** With the screen on its side, the speech (or thought) bubble sits above her and the tail points down to her. She shrinks a little on short screens.
+- **More time to read.** Each bubble stays longer (6.5 to 13 seconds, by text length).
+- **Aligned timings.** A line is never cut or mixed with another: after a line or a thought there is a short pause before the next one. Tabuada thoughts wait until the line is finished. Direct answers (win, help, undo) still answer at once.
+- **Every line has its chirp.** In Tabuada, right answers only chirped sometimes; now they always do. Accessories keep the rustle sound only.
+- Fixed: the wardrobe hint almost never repeated.
+- Not tested: real devices.
+
 ## 1.0.18
 
 **Português**

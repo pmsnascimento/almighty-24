@@ -49,9 +49,10 @@ const MAX_LONELY: u8 = 4;
 const QUIET_AFTER: f32 = 90.0;
 const MAX_LONELY_HOME: u8 = 5;
 /// How long a caption stays on screen, in seconds: longer texts stay longer.
-fn read_time(text: &str) -> f32 { (4.5 + 0.09 * text.chars().count() as f32).clamp(5.5, 11.0) }
+fn read_time(text: &str) -> f32 { (5.0 + 0.11 * text.chars().count() as f32).clamp(6.5, 13.0) }
 /// Seconds after a line before she may say another one on her own after a move, so a child can finish reading.
-const SPEAK_GAP: f32 = 7.0;
+/// Quiet time after a line was read, before the next remark of her own (a thought, a nudge) may start.
+const SPEECH_PAUSE: f32 = 1.5;
 /// Seconds the cockatiel celebrates before a new egg shows up.
 const EGG_DELAY: f32 = 5.5;
 
@@ -352,6 +353,14 @@ impl App {
     }
 
     /// Springy grow-in, then a soft shrink at the end of its life.
+    /// In a wide window the bubble sits above the mascot. Returns her size and top, and the bottom edge of the bubble band.
+    fn wide_mascot(&self) -> (f32, f32, f32) {
+        let ms = (self.lh - BAR - 150.0).clamp(120.0, 220.0);
+        let group = 118.0 + ms;
+        let top = BAR + ((self.lh - BAR - group) / 2.0).max(0.0);
+        (ms, top + 118.0, top + 112.0)
+    }
+
     fn pop(age: f32, life: f32) -> f32 {
         if age < 0.0 || age > life + 0.35 { return 0.0; }
         let k = (1.0 - (-9.0 * age).exp() * (11.0 * age).cos()).max(0.0);
@@ -383,6 +392,38 @@ impl App {
         if k > 0.85 {
             for (i, l) in lines.iter().take(4).enumerate() {
                 self.label(l, x + 16.0, cy - h / 2.0 + 12.0 + size / 2.0 + i as f32 * (size + 5.0), size, true, if thought { c.sub } else { c.text }, Align::Left);
+            }
+        }
+    }
+
+    /// A speech or thought bubble above the mascot, centred on `cx`, with its bottom edge at `bottom`. The tail (or the small circles) point down to her.
+    fn bubble_above(&mut self, text: &str, cx: f32, bottom: f32, w: f32, k: f32, thought: bool) {
+        let c = self.cols();
+        let size = 16.0;
+        let lines = self.gfx.wrap(text, size, true, w - 32.0);
+        let (size, lines) = if lines.len() > 3 { (13.0, self.gfx.wrap(text, 13.0, true, w - 32.0)) } else { (size, lines) };
+        let h = (lines.len().min(4) as f32 * (size + 5.0) + 24.0).min(96.0);
+        let mut tw = 0.0f32;
+        for l in lines.iter().take(4) { tw = tw.max(self.gfx.text_width(l, size, true)); }
+        let w = (tw + 32.0).min(w);
+        let (bw, bh) = (w * k, h * k);
+        let fill = if thought { c.card } else { c.bubble };
+        let rad = (if thought { 30.0 } else { 20.0f32 }).min(h * 0.45) * k.min(1.0);
+        let left = cx - bw / 2.0;
+        let top = bottom - 22.0 * k - bh;
+        let base = top + bh;
+        if thought {
+            self.gfx.circle(cx, base + 8.0 * k, 5.0 * k, Some(color(fill, 1.0)), Some((color(c.border, 1.0), 1.0)));
+            self.gfx.circle(cx + 4.0 * k, base + 19.0 * k, 3.0 * k, Some(color(fill, 1.0)), Some((color(c.border, 1.0), 1.0)));
+        } else {
+            let mut t = tiny_skia::PathBuilder::new();
+            t.move_to(cx - 10.0 * k, base - 2.0 * k); t.line_to(cx, base + 14.0 * k); t.line_to(cx + 10.0 * k, base - 2.0 * k); t.close();
+            self.gfx.path(&t.finish().unwrap(), tiny_skia::Transform::identity(), Some(color(fill, 1.0)), None, false);
+        }
+        self.gfx.rrect(left, top, bw, bh, rad, Some(color(fill, 1.0)), if thought { Some((color(c.border, 1.0), 1.0)) } else { None });
+        if k > 0.85 {
+            for (i, l) in lines.iter().take(4).enumerate() {
+                self.label(l, left + 16.0, top + 12.0 + size / 2.0 + i as f32 * (size + 5.0), size, true, if thought { c.sub } else { c.text }, Align::Left);
             }
         }
     }

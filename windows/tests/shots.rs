@@ -9,7 +9,7 @@ fn app(name: &str) -> App {
     almighty24::ui::acc::set_today(Some(plain_day()));
     let dir = std::env::temp_dir().join(format!("a24-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
-    App::new(&dir, false, "pt", "1.0.18").expect("fonts")
+    App::new(&dir, false, "pt", "1.0.19").expect("fonts")
 }
 
 fn shot(app: &mut App, name: &str, t: f32) { shot_at(app, name, t, 520, 900); }
@@ -367,6 +367,22 @@ fn she_goes_quiet_when_nobody_touches_the_screen() {
 }
 
 /// A tablet held sideways: the cockatiel on one side, the game and menus on the other (right hand first, then left hand).
+/// In a wide window the bubble sits above the cockatiel, also in a short one (a landscape phone).
+#[test]
+fn shot_wide_short_window_bubble_above() {
+    let mut a = app("widebubble");
+    a.show(Screen::Play { tier: 1, level: 1, seed: 77 });
+    a.render(1024, 560, 0.8);
+    shot_at(&mut a, "wide-short-play", 2.0, 1024, 560);
+    a.show(Screen::Tabuada);
+    a.render(1024, 560, 2.5);
+    shot_at(&mut a, "wide-short-tabuada", 3.5, 1024, 560);
+    let mut b = app("widebubble2");
+    b.show(Screen::Play { tier: 1, level: 1, seed: 77 });
+    b.render(1280, 800, 0.8);
+    shot_at(&mut b, "wide-play-speaking", 2.0, 1280, 800);
+}
+
 #[test]
 fn shot_wide_window_and_hand_and_size() {
     let mut a = app("wide");
