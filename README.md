@@ -1,3 +1,5 @@
+Português: [README.pt.md](README.pt.md)
+
 <p align="center"><img src="media/icon-512.png" width="120" alt="Almighty 24"></p>
 
 # Almighty 24
@@ -54,7 +56,7 @@ O jogo está em teste na Google Play. Para jogar já:
 
 ## Licença
 
-Utilização pessoal gratuita. Não é permitida utilização comercial, cópia nem engenharia inversa. Ver [LICENSE](../LICENSE).
+Utilização pessoal gratuita. Não é permitida utilização comercial, cópia nem engenharia inversa. Ver [LICENSE](LICENSE).
 
 ---
 
@@ -111,4 +113,4 @@ The game is in testing on Google Play. To play now:
 
 ### Licence
 
-Free for personal use. Commercial use, copying and reverse engineering are not allowed. See [LICENSE](../LICENSE).
+Free for personal use. Commercial use, copying and reverse engineering are not allowed. See [LICENSE](LICENSE).
