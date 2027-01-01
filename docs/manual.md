@@ -2,18 +2,14 @@
 
 A short summary is in the [README](../README.md). This file is the full manual. A Portuguese version is in [manual.pt.md](manual.pt.md).
 
-**The proposal.** To educate and entertain children safely, without the risks of the internet, ads and telemetry. The hint shows only the next step, never the solution, and is unlocked with times-table questions.
-
-**Privacy.** No ads, accounts, purchases or telemetry. Progress stays on the device. The only network connection is the update check of the direct downloads (APK and `.exe`), plus the download of a new version, when confirmed, on Android and Windows. Store versions have no update check.
-
-A number game that makes maths fun. **Four numbers** are given and the goal is to reach **24** by joining them with **+ − × ÷**. A friendly cockatiel plays along: she cheers good moves, encourages another try, thinks out loud and sings after a win. She is always kind. Instead of a spoken voice, she talks in text bubbles and bird chirps.
+A number game. Four numbers must be joined with **+ − × ÷** to reach **24**. A cockatiel mascot reacts to every move: she cheers on good moves, encourages another try after a miss, thinks out loud and sings on a win. There is no spoken voice, only text bubbles and bird chirps.
 
 ## Features
 
 - **Number puzzles.** Four numbers, reach 24 with + − × ÷. Fractions stay exact, never rounded.
 - **Always new games.** Made on the spot, 10 difficulty steps, 22 levels.
-- **Friendly cockatiel.** Talks in speech bubbles, chirps, reacts to what is really on the table.
-- **Rewards.** Seeds, mystery eggs, 23 cockatiels to collect, 188 accessories with seasonal ones.
+- **Cockatiel mascot.** Talks in speech bubbles, chirps, reacts to what is on the table.
+- **Rewards.** Seeds, mystery eggs, 23 cockatiels to collect, 200 accessories with seasonal ones.
 - **Times table.** Endless practice mode, and help that asks a times-table question first.
 - **Parents menu.** Starting difficulty, show solutions, unlock everything, reset progress.
 - **Themes.** Automatic, light, dark and AMOLED. Four text sizes.
@@ -24,58 +20,58 @@ A number game that makes maths fun. **Four numbers** are given and the goal is t
 ## How to play
 
 1. Tap a number, then an operation (+ − × ÷), then another number.
-2. The two numbers become one. Repeat until one number is left.
-3. If it is **24**, the game is won! 🎉
+2. The two numbers become one. Keep going until one number is left.
+3. If it is **24**, the game is won. 🎉
 
 - **Undo** goes one step back and **Restart** puts the numbers back as they were. Both are free, always.
-- **Help** (at most two per game): after a times-table question is answered, the cockatiel shows a good next step. If 24 can no longer be reached, she suggests Undo. Each help costs one seed of the game.
+- **Help** (at most two per game): a right answer to a times-table question makes the cockatiel show a good next step. If 24 can no longer be reached, she suggests Undo. Each help costs one seed of the game.
 - Divisions that do not come out whole stay as fractions (for example 8/3), never rounded.
-- There is no timer and attempts are unlimited.
-- Games are made by an algorithm, so they are never the same and slowly get harder (10 difficulty steps). The cockatiel reacts to what is really right or wrong on the table, not to a stored answer.
+- There is no timer. Every game can be tried as many times as needed.
+- Games are made by an algorithm, so they are never the same and get harder step by step (10 difficulty steps). The cockatiel reacts to what is on the table, checked by the solver, not to a stored answer.
 
 <p align="center"><img src="screenshots/en/home.png" width="190" alt="Home"> <img src="screenshots/en/play-selected.png" width="190" alt="Playing"> <img src="screenshots/en/win.png" width="190" alt="A win"> <img src="screenshots/en/help.png" width="190" alt="Help"></p>
 
 ## Seeds, eggs and cockatiels
 
 - Every game gives up to **3 seeds** 🌻 (3 without help, 2 with one help, 1 with two). Replaying a game never takes seeds away.
-- There are **22 levels** and each level is an **egg** with 6 games (12 in the last four levels, the metal ones). The higher the level, the harder the games (10 difficulty steps). 90% of a level's seeds open the next one.
-- With all the seeds the egg **hatches**! It is a **mystery egg**: it must be tapped many times (the number is random, between 5 and 12). Every tap makes the click of a shell cracking, and only after it opens is the cockatiel glad.
-- There are **23 cockatiels** to collect (girls and boys): the lutino (the first one), 18 different colours, and **bronze, silver, gold and platinum** ones. A newly hatched one can be chosen as the **mascot**: the button changes to "Current mascot", and she shows hearts and chirps happily. The mascot can also be changed on the Mascots screen.
-- Settings offers a girl or a boy cockatiel. The texts and the voice change.
+- There are **22 levels** and each level is an **egg** with 6 games (12 in the last four levels, the metal ones). Games get harder level by level (10 difficulty steps). With 90% of the seeds of a level, the next one opens.
+- With all the seeds the egg **hatches**. It is a **mystery egg**: it must be tapped a random number of times (5 to 12). Every tap makes a shell-cracking click, and the cockatiel only chirps after the egg opens.
+- There are **23 cockatiels** to collect (girls and boys): the lutino (the first one), 18 different colours, and **bronze, silver, gold and platinum** ones. When a new one hatches, she can be chosen as the **mascot**: the button changes and she shows hearts and chirps. The mascot can also be changed in the Collection.
+- Settings has a choice of girl or boy cockatiel. The texts and the chirps change.
 
-<p align="center"><img src="screenshots/en/worlds.png" width="190" alt="Levels"> <img src="screenshots/en/hatch.png" width="190" alt="A new cockatiel"> <img src="screenshots/en/collection.png" width="190" alt="Mascots"></p>
+<p align="center"><img src="screenshots/en/worlds.png" width="190" alt="Levels"> <img src="screenshots/en/hatch.png" width="190" alt="A new cockatiel"> <img src="screenshots/en/collection.png" width="190" alt="Collection"></p>
 
 ## Times table
 
-For those who like sums, the **times table** can be practised in an endless game with no seeds, no help and no rush. The cockatiel knows it is a different game and talks about the tables, with many different phrases. There are also jokes, praise, cheering and indirect hints (for example times table tricks) in both games. Every 10 right answers there is a party. After 10 to 20 right answers in a row a **present** appears: tap it (5 to 12 times, random) to unwrap it. The paper is made on the spot, with random colours, stripes, dots, checks or diamonds, so no two presents look the same. The present opens **full screen** and has no cross to close it: there are two choices, **Keep going** (the accessory goes to Accessories) or **Use it now** (the cockatiel puts it on at once; if she already wears something in the same place, the new one replaces it). Eggs work the same way: when one hatches, choose **Use now as mascot** or **Next**.
+The **times table** is an endless game with no seeds, no help and no timer. The cockatiel has her own phrases about the tables. Both games also have jokes, praise, cheering and indirect hints (for example times-table tricks). Every 10 right answers there is a party. After 10 to 20 right answers in a row a **present** appears: it is unwrapped by tapping it 5 to 12 times (random). The paper is made on the spot, with random colours, stripes, dots, checks or diamonds, so no two presents look the same. The present opens **full screen** with no cross. There are two choices: **Keep going** (the accessory goes to the wardrobe) or **Use it now** (the cockatiel puts it on at once, replacing what she wears in the same place). Eggs work the same way: when one hatches, the choice is **Use mascot** or **Next**.
 
 <p align="center"><img src="screenshots/en/tabuada.png" width="190" alt="Times table"> <img src="screenshots/en/gift.png" width="190" alt="Present"></p>
 
 ## Accessories
 
-There are **188 accessories** (hats, glasses, bows, necklaces, a pencil, a ruler, a book and much more), and each one is won in a present. Some only show up at the right time of year (Christmas, Carnival, Easter, Halloween, Saints' Festivals and more), about a month before the date, in a **Special** button in Accessories, and the presents of that time come wrapped in paper for the season. On the **Accessories** screen (the hanger icon on the home screen) each cockatiel can be dressed freely: one thing on the head, one on the face, one on the neck and one on the wing. **Swipe sideways** to change the cockatiel (dots show which one is in view). From time to time she peeks to the side, chirps and suggests the swipe. Wearing, removing and unwrapping make only a soft rustle, no chirps. Some accessories move **behind** her: fireworks, falling snow, rain with a dark cloud and lightning, autumn leaves, bubbles and twinkling stars.
+There are **200 accessories** (hats, glasses, bows, necklaces, a pencil, a ruler, a book, a wooden sword, a superhero cape, a rocket and much more), and each one is won in a present. Some only show up at the right time of year (Christmas, Carnival, Easter, Halloween, Saints' Festivals and more), about a month before the date, in a **Special** button in the Wardrobe, and the presents of that time come wrapped in paper for the season. In the **Wardrobe** (the hanger icon on the home screen) each cockatiel wears one thing on the head, one on the face, one on the neck and one on the wing. **Swiping sideways** changes the cockatiel (dots show which one is on screen). From time to time she peeks to the side, chirps and suggests the swipe. Wearing, removing and unwrapping make only a soft rustle, no chirps. Some accessories move **behind** her: fireworks, falling snow, rain with a dark cloud and lightning, autumn leaves, bubbles and twinkling stars.
 
-<p align="center"><img src="screenshots/android-accessories.png" width="600" alt="The 188 accessories"></p>
+<p align="center"><img src="screenshots/android-accessories.png" width="600" alt="Os 200 adereços"></p>
 
-<p align="center"><img src="screenshots/windows-effect-fireworks.png" width="200" alt="Fireworks"> <img src="screenshots/windows-effect-rain.png" width="200" alt="Rain and cloud"></p>
+<p align="center"><img src="screenshots/windows-effect-fireworks.png" width="200" alt="Fogo de artifício"> <img src="screenshots/windows-effect-rain.png" width="200" alt="Chuva e nuvem"></p>
 
-## The cockatiel comments on every accessory
+## Comments on accessories
 
-Every accessory has dozens of lines of its own (more than 49 when putting it on and 36 when taking it off), in European Portuguese, English, Spanish and French: some general, some for the place on the body (head, face, neck, wing) and, in special seasons, some about the celebration. When one is taken off, or everything at once, she also says different things (40 lines for when she is just feathers again). A line never repeats right after itself.
+Every accessory has dozens of lines of its own (more than 49 when putting it on and 36 when taking it off), in European Portuguese, English, Spanish and French: some general, some for the place on the body (head, face, neck, wing) and, in special seasons, some about the celebration. Taking one off, or everything at once, also has its own lines (40 lines for when she has only feathers again). A line never repeats right after itself.
 
-## Petting the cockatiel
+## Reactions on the home screen
 
 On the home screen the cockatiel reacts in several ways (and each reaction picks a different chirp or song):
 
 - **One tap:** she winks, smiles, hops, nods, giggles or gasps.
 - **Two quick taps:** she twirls, dances or bounces with joy.
-- **Press and hold:** she nuzzles into the hand (a soft happy chirp).
-- **Stroke over her (touch screens):** she responds, with hearts and giggles.
-- **Leave her alone:** now and then she chirps or talks to herself, then goes quiet to save battery.
+- **Press and hold:** she nuzzles (a soft happy chirp).
+- **Stroking over her (touch screens):** she nuzzles back, with hearts and giggles.
+- **No touch:** now and then she chirps or talks to herself, then goes quiet to save battery.
 
 ## See and hear
 
-Short clips of the Windows version, with sound (open the MP4 file to hear the chirps):
+Short clips of the Windows version, with sound (the MP4 files have the chirps):
 
 | Egg cracking | Chirping | 24 made | Present |
 |---|---|---|---|
@@ -84,17 +80,17 @@ Short clips of the Windows version, with sound (open the MP4 file to hear the ch
 
 ## Sounds
 
-The chirps, songs and cheers are bird sounds made on the spot (12 kinds, plus the egg crack and the rustle of props), so they never repeat. A **mute** button sits next to Settings. When nobody touches the screen she chirps and talks to herself only a few times and then goes quiet (it saves battery). There is no spoken voice.
+The chirps, songs and cheers are bird sounds made on the spot (12 kinds, plus the egg crack and the rustle of props), so they never repeat. A **mute** button sits next to Settings. When nobody touches the screen she chirps and talks to herself only a few times and then goes quiet (saves battery). There is no spoken voice.
 
 ## Tablet and wide screen
 
-When the screen is wide (a tablet on its side, a wide window on Windows), the cockatiel is **big on one side** and the game and menus are **on the other**. In the games her words appear beside her. Settings holds the **hand used to play**: with the right hand (default) the menus are on the right and the cockatiel on the left; with the left hand, the other way round. **Size** (small to huge) fits everything to screens with different densities. On a short screen the cockatiel shrinks and no longer sits on top of the buttons. The Accessories screen is centred, with no side.
+When the screen is wide (a tablet on its side, a wide window on Windows), the cockatiel is **big on one side** and the game and menus are **on the other**. In the games her words appear beside her. The **hand used to play** is set in Settings: with the right hand (default) the menus are on the right and the cockatiel on the left; with the left hand, the other way round. **Size** (small to huge) adapts the interface to different screen densities. On a short screen the cockatiel shrinks and no longer sits on top of the buttons. The Wardrobe is centred, with no side.
 
 <p align="center"><img src="screenshots/en/tablet.png" width="330" alt="Tablet"></p>
 
 ## Settings and themes
 
-Automatic, light, dark and AMOLED themes. Language: automatic, European Portuguese, English, Spanish or French. Girl or boy cockatiel. **Gentle hints from the cockatiel** (on or off). **Vibration** (off, low, medium or high, on phones). **Hand used to play** (right or left) and **Size** (small, normal, large or huge). **Look for new versions** (on or off, direct downloads only).
+Automatic, light, dark and AMOLED themes. Language: automatic, European Portuguese, English, Spanish or French. Girl or boy cockatiel. **Gentle hints from the cockatiel** (on or off). **Vibration** (off, low, medium or high, on phones). **Hand used to play** (right or left) and **Size** (small, normal, large or huge). Check for new versions on or off.
 
 <p align="center"><img src="screenshots/en/settings.png" width="190" alt="Settings"> <img src="screenshots/en/about.png" width="190" alt="About"></p>
 
@@ -102,26 +98,15 @@ Automatic, light, dark and AMOLED themes. Language: automatic, European Portugue
 
 - No ads, no accounts, no purchases, no data collected. Progress stays on the device, in one file.
 - **Parents menu:** press and hold the Settings button and answer a sum. It holds show solutions (off by default), the starting difficulty, **Unlock everything** (gives every accessory and every cockatiel and opens every season, just to look; erase progress undoes it) and erase progress.
-- Internet use is limited to the direct downloads: looking for a new version and downloading a confirmed one (see [Updates](#updates)). No user data is sent.
+- The only internet use is a daily check for a new version of this repository (it can be turned off in Settings). It sends no data.
 - European Portuguese, English, Spanish and French. It works offline.
 
 <p align="center"><img src="screenshots/en/parents.png" width="190" alt="Parents menu"></p>
 
 ## Where to play
 
-- **Android:** download the `.apk` from [Releases](https://github.com/pmsnascimento/almighty-24/releases/latest). The app checks for new versions and, after confirmation, downloads, verifies and installs the new one, with the progress shown.
-- **Windows:** install from the [Microsoft Store](https://apps.microsoft.com/detail/9P7JK92HXF5Q) (updated by the Store), or download the `.exe` from [Releases](https://github.com/pmsnascimento/almighty-24/releases/latest): one small file, no installation. The cockatiel draws her own title bar. The `.exe` checks for new versions and, after confirmation, downloads one, verifies its SHA-256 and restarts.
-
-## Updates
-
-Applies to the direct downloads (APK and `.exe`). The Microsoft Store and Google Play versions have no update check: the store delivers new versions.
-
-- **When:** at start, if more than 24 hours have passed since the last check, and on demand with **Check now**.
-- **What is contacted:** GitHub, to learn the latest version of this repository (api.github.com) and, after confirmation, to download the files of that version (github.com, this repository). No account, token or user data is sent. GitHub sees the IP address, as in any connection.
-- **Nothing is installed without confirmation:** a new version is announced and only downloaded after it is accepted. On Android, the system also asks for its own confirmation.
-- **Windows:** **Update now** downloads the new `.exe`, verifies its SHA-256 against the list published with the release, replaces the old file and restarts the game. The download progress is shown on the screen.
-- **Android:** **Update** downloads the APK and the list of checksums inside the game, with the progress shown, and verifies the SHA-256, the package name and the signing certificate, which must be the one of the installed version. Only then is it installed over the old version, with the confirmation that Android asks for.
-- **Turning it off:** set **Look for new versions** to **Off**, in **Settings > About and updates** on Windows, or in the **Updates** section of **Settings** on Android. **Check now** still works.
+- **Android (early access):** on Google Play, before the public release. Early access is requested on the [game page](https://pmsnascimento.github.io/almighty-24/#acesso). The `.apk` can also be downloaded from [Releases](https://github.com/pmsnascimento/almighty-24/releases).
+- **Windows:** download the `.exe` from [Releases](https://github.com/pmsnascimento/almighty-24/releases): one small file, no install. The game draws its own title bar. It updates itself (SHA-256 checked) when a new version exists. There is also a **Microsoft Store** build, which the Store updates.
 
 ## Licence
 
