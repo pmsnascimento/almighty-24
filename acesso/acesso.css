@@ -1,0 +1,53 @@
+:root { --blue:#2f6fed; --ink:#1b1e24; --sub:#5b6270; --bg:#f5f6f8; --yellow:#ffc933; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+[lang="pt"] [data-l="en"], [lang="en"] [data-l="pt"] { display: none !important; }
+[hidden] { display: none !important; }
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid #dde0e6; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.brand img { border-radius: 8px; }
+#lang { min-width: 48px; min-height: 40px; border: 1px solid #c9d1e0; background: #fff; border-radius: 10px; font: inherit; font-weight: 700; color: var(--blue); }
+main { max-width: 560px; margin: 0 auto; padding: 0 18px 40px; }
+.top { text-align: center; padding: 28px 0 8px; }
+.shot { display: block; width: 62%; max-width: 250px; height: auto; margin: 0 auto 22px; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 10px 28px rgba(10,30,90,.18); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
+.lead { color: var(--sub); margin: 0 0 24px; }
+.go { display: block; background: var(--blue); color: #fff; text-decoration: none; font-weight: 700; font-size: 22px; padding: 18px 20px; border-radius: 16px; box-shadow: 0 6px 16px rgba(47,111,237,.35); }
+.go:active { transform: translateY(1px); }
+.ask { margin-top: 40px; background: #fff; border-radius: 20px; padding: 22px 18px 24px; box-shadow: 0 4px 18px rgba(10,30,90,.08); scroll-margin-top: 12px; }
+h2 { font-size: 24px; margin: 0 0 14px; }
+label { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 8px; }
+.help { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--blue); background: #fff; color: var(--blue); font-size: 18px; cursor: pointer; padding: 0; }
+.help[aria-expanded="true"] { background: var(--blue); color: #fff; }
+.helpbox { background: #f1f4fa; border-radius: 14px; padding: 14px; margin: 0 0 14px; }
+.helpbox p { margin: 0 0 8px; }
+.how { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.how li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; }
+.how img { width: 96px; height: auto; border-radius: 10px; }
+input[type="email"] { width: 100%; font: inherit; font-size: 20px; padding: 14px; border: 2px solid #c9d1e0; border-radius: 12px; }
+input[type="email"]:focus { outline: 3px solid rgba(47,111,237,.35); border-color: var(--blue); }
+.hp { position: absolute; left: -9999px; }
+.err { color: #b3261e; margin: 8px 0 0; font-size: 16px; }
+.send { display: block; width: 100%; margin-top: 16px; border: 0; background: var(--yellow); color: #1b1e24; font: inherit; font-weight: 700; font-size: 22px; padding: 16px; border-radius: 14px; cursor: pointer; }
+.send:disabled { opacity: .6; }
+.safe { text-align: center; color: var(--sub); font-size: 16px; margin: 12px 0 0; }
+.done { text-align: center; }
+.done h3 { font-size: 24px; margin: 0 0 10px; color: #14804a; }
+.note { background: #fff4cc; border-radius: 10px; padding: 8px 12px; font-size: 16px; }
+.why { margin-top: 34px; }
+.why ul { padding-left: 22px; }
+.why li { margin-bottom: 8px; }
+footer { text-align: center; color: var(--sub); font-size: 15px; padding: 0 18px 28px; }
+@media (min-width: 560px) { h1 { font-size: 32px; } }
+.plat { color: var(--sub); font-size: 16px; margin: 12px 0 0; }
+.hint { color: var(--sub); font-size: 16px; margin: 0 0 10px; }
+.how.big li { grid-template-columns: 110px 1fr; align-items: start; }
+.how.big img { width: 110px; }
+.how.big .send { margin-top: 10px; text-align: center; text-decoration: none; padding: 14px; font-size: 20px; }
+.helpbox summary { cursor: pointer; font-weight: 600; color: var(--blue); }
+.helpbox { margin: 12px 0; }
+
+.next { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: #E7F6EC; color: #14532D; font-weight: 600; }
+.how.big li.seen .send { background: #fff; border: 2px solid #FFC933; }
+footer .last { font-size: 14px; color: #5B6270; }

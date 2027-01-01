@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.web3forms.com https://formspree.io; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f6fed">
+<title>Almighty 24: Acesso Antecipado</title>
+<meta name="description" content="Almighty 24: o jogo do 24 e da tabuada para crianças, sem publicidade, sem internet e sem recolha de dados. Acesso Antecipado!">
+<meta property="og:title" content="Almighty 24: Acesso Antecipado">
+<meta property="og:description" content="O jogo do 24 e da tabuada para crianças, seguro e sem publicidade. / The game of 24 and times tables for children, safe and ad-free.">
+<meta property="og:image" content="../social.png">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="stylesheet" href="acesso.css">
+</head>
+<body>
+<header class="bar">
+  <span class="brand"><img src="../img/icon-192.png" alt="" width="32" height="32"> Almighty 24</span>
+  <button id="lang" type="button" aria-label="Português / English"><span data-l="pt">EN</span><span data-l="en">PT</span></button>
+</header>
+
+<main>
+<section class="top">
+  <img class="shot" data-l="pt" src="../img/pt-play.webp" alt="O jogo do 24 com a caturrinha" width="480" height="818">
+  <img class="shot" data-l="en" src="../img/en-play.webp" alt="The game of 24 with the cockatiel" width="480" height="818">
+  <h1><span data-l="pt">O jogo do 24 e da tabuada para crianças</span><span data-l="en">The game of 24 and times tables for children</span></h1>
+  <p class="lead"><span data-l="pt">Educa e diverte em segurança: sem publicidade, sem internet e sem recolha de dados. As ajudas pedem-se com uma pergunta de tabuada.</span><span data-l="en">It teaches and entertains safely: no ads, no internet and no data collected. Help is asked for with a times table question.</span></p>
+  <a class="go" href="#pedir"><span data-l="pt">Acesso Antecipado</span><span data-l="en">Early Access</span></a>
+  <p class="plat"><span data-l="pt">Para telemóvel ou tablet Android (Play Store)</span><span data-l="en">For an Android phone or tablet (Play Store)</span></p>
+</section>
+
+<section id="pedir" class="ask">
+  <h2><span data-l="pt">Pedir acesso</span><span data-l="en">Ask for access</span></h2>
+  <form id="form" novalidate>
+    <input type="hidden" name="subject" value="Almighty 24: pedido de acesso antecipado">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label for="email">
+      <span data-l="pt">Email da Play Store</span><span data-l="en">Play Store email</span>
+      <button type="button" class="help" id="help-btn" aria-expanded="false" aria-controls="help" aria-label="?"><b>?</b></button>
+    </label>
+    <p class="hint"><span data-l="pt">É o email da conta Google do telemóvel, o que aparece na Play Store. Tocar no <b>?</b> para ver onde.</span><span data-l="en">It is the email of the phone's Google account, the one shown in the Play Store. Touch the <b>?</b> to see where.</span></p>
+    <div id="help" class="helpbox" hidden>
+      <p><strong><span data-l="pt">Onde se vê este email?</span><span data-l="en">Where is this email shown?</span></strong></p>
+      <ol class="how">
+        <li><img src="help-1.svg" alt="" width="360" height="520"><span data-l="pt">No telemóvel, abrir a <b>Play Store</b>.</span><span data-l="en">On the phone, open the <b>Play Store</b>.</span></li>
+        <li><img src="help-2.svg" alt="" width="360" height="520"><span data-l="pt">Tocar na <b>imagem redonda</b>, em cima à direita.</span><span data-l="en">Touch the <b>round picture</b>, at the top right.</span></li>
+        <li><img src="help-3.svg" alt="" width="360" height="520"><span data-l="pt">O <b>email</b> aparece por baixo do nome. É esse que se escreve aqui.</span><span data-l="en">The <b>email</b> is shown under the name. Write that one here.</span></li>
+      </ol>
+    </div>
+    <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="nome@exemplo.com">
+    <p id="err" class="err" role="alert" hidden><span data-l="pt">O email não parece completo. Exemplo: nome@exemplo.com</span><span data-l="en">The email does not look complete. Example: name@example.com</span></p>
+    <button class="send" type="submit"><span data-l="pt">Pedir acesso</span><span data-l="en">Ask for access</span></button>
+    <p class="safe"><span data-l="pt">O email não é partilhado com ninguém.</span><span data-l="en">Your email is not shared with anyone.</span></p>
+  </form>
+
+  <div id="done" class="done" hidden>
+    <h3><span data-l="pt">Pedido enviado</span><span data-l="en">Request sent</span></h3>
+    <p><span data-l="pt">Quando o acesso estiver pronto, chega uma mensagem a esse email com o link para instalar o jogo na Play Store. Convém ver também a pasta de spam.</span><span data-l="en">When access is ready, a message arrives at that email with the link to install the game from the Play Store. Please also check the spam folder.</span></p>
+    <p id="preview" class="note" hidden><span data-l="pt">Pré-visualização desta página: nada foi enviado de verdade.</span><span data-l="en">Preview of this page: nothing was really sent.</span></p>
+  </div>
+</section>
+
+<section class="why">
+  <h2><span data-l="pt">O que é</span><span data-l="en">What it is</span></h2>
+  <ul>
+    <li><span data-l="pt"><b>Jogo do 24:</b> juntar quatro números até chegar ao 24.</span><span data-l="en"><b>Game of 24:</b> join four numbers to reach 24.</span></li>
+    <li><span data-l="pt"><b>Tabuada sem fim,</b> com presentes e festas.</span><span data-l="en"><b>Endless times tables,</b> with presents and parties.</span></li>
+    <li><span data-l="pt"><b>Colecionar</b> todas as caturrinhas e todos os adereços.</span><span data-l="en"><b>Collect</b> every cockatiel and every accessory.</span></li>
+  </ul>
+</section>
+</main>
+<footer><span data-l="pt">Almighty 24 · Sem publicidade, sem telemetria, sem recolha de informação.</span><span data-l="en">Almighty 24 · No ads, no telemetry, no collection of information.</span></footer>
+<script src="acesso.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520" role="img"><rect width="360" height="520" rx="28" fill="#F1F4FA"/><rect x="40" y="18" width="280" height="484" rx="30" fill="#fff" stroke="#C9D1E0" stroke-width="4"/><rect x="52" y="60" width="256" height="300" rx="22" fill="#fff" stroke="#DDE2EC" stroke-width="3"/>
+<circle cx="180" cy="116" r="28" fill="#2F6FED"/><text x="180" y="126" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#fff">A</text>
+<text x="180" y="174" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#1B1E24">Nome Exemplo</text>
+<rect x="66" y="188" width="228" height="42" rx="10" fill="#FFF4CC" stroke="#FFC933" stroke-width="4"/>
+<text x="180" y="216" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#1B1E24">nome.exemplo@exemplo.com</text>
+<rect x="76" y="258" width="208" height="14" rx="7" fill="#EEF1F7"/><rect x="76" y="288" width="208" height="14" rx="7" fill="#EEF1F7"/><rect x="76" y="318" width="150" height="14" rx="7" fill="#EEF1F7"/>
+<path d="M300 208 328 208" stroke="#FFC933" stroke-width="6" stroke-linecap="round"/>
+
+</svg>
